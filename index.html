@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+index_html = """<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
@@ -32,9 +32,9 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 84px;
+      padding-bottom: 88px;
     }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 14px; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 14px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -76,6 +76,25 @@
     .icon-box {
       width: 48px; height: 48px; margin: 0 auto 10px; border-radius: 14px;
       display: grid; place-items: center; color: #fff; font-size: 18px; font-weight: 700;
+    }
+    .folder-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .breadcrumb {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      font-size: 14px; font-weight: 700;
+    }
+    .breadcrumb button {
+      background: none; border: 0; color: var(--accent); font-weight: 700;
+      cursor: pointer; padding: 2px 4px; font-size: 14px;
+    }
+    .folder-upload-box {
+      border: 1.5px dashed var(--accent);
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
     }
     .files-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 12px; }
     .file-card {
@@ -130,7 +149,10 @@
 
     <section id="appView" class="hidden">
       <div class="card topbar">
-        <span class="pill"><span class="dot"></span><span id="userLabel">User</span></span>
+        <div class="row" style="flex:0 0 auto;">
+          <button class="pill" onclick="goHome()">Home</button>
+          <span class="pill"><span class="dot"></span><span id="userLabel">User</span></span>
+        </div>
         <div class="row" style="flex:0 0 auto;">
           <button class="pill" onclick="toggleDark()">Dark</button>
           <button class="pill hidden" id="installBtn" onclick="installPWA()">Install</button>
@@ -144,59 +166,64 @@
         <h1>Khushi Cloud</h1>
       </div>
 
-      <div class="card">
-        <label>Active Folder</label>
-        <select id="folderSelect" onchange="renderFiles()"></select>
-        <div class="row">
-          <input id="newFolderInput" type="text" placeholder="নতুন ফোল্ডারের নাম (যেমন: Family)" style="margin:0;" />
-          <button class="btn secondary" style="flex:0 0 auto;" onclick="addFolder()">+ Folder</button>
+      <!-- Home / Dashboard View -->
+      <div id="homeView">
+        <div class="card">
+          <label>Quick Folder Switch / Create</label>
+          <select id="folderSelect" onchange="openFolder(this.value)"></select>
+          <div class="row">
+            <input id="newFolderInput" type="text" placeholder="নতুন ফোল্ডারের নাম (যেমন: Family)" style="margin:0;" />
+            <button class="btn secondary" style="flex:0 0 auto;" onclick="addFolder()">+ Folder</button>
+          </div>
+        </div>
+
+        <div id="folderTiles" class="grid-2" style="margin-bottom:12px;"></div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Quick Upload</h3>
+          <label>Target Folder</label>
+          <select id="quickUploadFolder"></select>
+          <input id="quickFileInput" type="file" />
+          <button class="btn" onclick="uploadFile('quick')">Upload</button>
+          <p id="quickUploadMsg" class="muted"></p>
         </div>
       </div>
 
-      <div id="tabDashboard" class="grid-2" style="margin-bottom:12px;">
-        <div class="tile" onclick="selectFolderAndTab('Images', 'files')">
-          <div class="icon-box" style="background:#2563eb;">IMG</div>
-          <strong>Images</strong>
-          <div class="muted">ছবি ও প্রিভিউ</div>
+      <!-- Inside Folder View -->
+      <div id="folderView" class="card hidden">
+        <div class="folder-bar">
+          <div class="breadcrumb">
+            <button onclick="goHome()">← Home</button>
+            <span>/</span>
+            <span id="activeFolderName">Images</span>
+          </div>
+          <div class="row" style="flex:0 0 auto;">
+            <button class="btn secondary" onclick="goBackFolder()">Back</button>
+            <button class="btn secondary" onclick="fetchFiles()">Refresh</button>
+          </div>
         </div>
-        <div class="tile" onclick="selectFolderAndTab('Videos', 'files')">
-          <div class="icon-box" style="background:#dc2626;">VID</div>
-          <strong>Videos</strong>
-          <div class="muted">ভিডিও ফাইল</div>
-        </div>
-        <div class="tile" onclick="selectFolderAndTab('Documents', 'files')">
-          <div class="icon-box" style="background:#475569;">DOC</div>
-          <strong>Documents</strong>
-          <div class="muted">PDF ও ডকুমেন্ট</div>
-        </div>
-        <div class="tile" onclick="document.getElementById('fileInput').click()">
-          <div class="icon-box" style="background:#0f766e;">+</div>
-          <strong>Upload File</strong>
-          <div class="muted">সিলেক্টেড ফোল্ডারে</div>
-        </div>
-      </div>
 
-      <div id="tabUpload" class="card">
-        <h3 style="margin-top:0;">Upload to <span id="uploadFolderLabel">Images</span></h3>
-        <input id="fileInput" type="file" />
-        <button class="btn" onclick="uploadFile()">Upload</button>
-        <p id="uploadMsg" class="muted"></p>
-      </div>
-
-      <div id="tabFiles" class="card">
-        <div class="topbar" style="margin-bottom:12px;">
-          <h3 style="margin:0;">Files (<span id="currentFolderTitle">Images</span>)</h3>
-          <button class="btn secondary" onclick="fetchFiles()">Refresh</button>
+        <!-- Folder-specific Upload Box -->
+        <div class="folder-upload-box">
+          <strong style="display:block; margin-bottom:8px;">
+            <span id="folderUploadTitle">Images</span> ফোল্ডারে ফাইল আপলোড করুন
+          </strong>
+          <input id="folderFileInput" type="file" />
+          <div class="row">
+            <button class="btn" onclick="uploadFile('folder')">এই ফোল্ডারে Upload করো</button>
+          </div>
+          <p id="folderUploadMsg" class="muted" style="margin-bottom:0;"></p>
         </div>
+
         <div id="filesGrid" class="files-list"></div>
       </div>
     </section>
   </div>
 
   <nav id="bottomNav" class="bottom-nav hidden">
-    <button class="nav-btn active" onclick="showTab('dashboard', this)">Dashboard</button>
-    <button class="nav-btn" onclick="showTab('files', this)">Folders</button>
-    <button class="nav-btn" onclick="showTab('upload', this)">Upload</button>
+    <button class="nav-btn active" id="navHome" onclick="goHome()">Home</button>
+    <button class="nav-btn" id="navFolders" onclick="openFolder(currentFolder || 'Images')">Folders</button>
+    <button class="nav-btn" id="navUpload" onclick="focusFolderUpload()">Upload</button>
     <button class="nav-btn" onclick="logout()">Logout</button>
   </nav>
 
@@ -218,9 +245,18 @@
     };
 
     const DEFAULT_FOLDERS = ["Images", "Videos", "Documents"];
+    const FOLDER_META = {
+      Images: { label: "Images", sub: "ছবি ও প্রিভিউ", badge: "IMG", color: "#2563eb", accept: "image/*" },
+      Videos: { label: "Videos", sub: "ভিডিও ফাইল", badge: "VID", color: "#dc2626", accept: "video/*" },
+      Documents: { label: "Documents", sub: "PDF ও ডকুমেন্ট", badge: "DOC", color: "#475569", accept: ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip" }
+    };
+
     let idToken = "";
     let userEmail = "";
     let allFiles = [];
+    let currentView = "home"; // "home" | "folder"
+    let currentFolder = "";
+    let folderHistory = [];
     let deferredPrompt = null;
 
     if ("serviceWorker" in navigator) {
@@ -234,6 +270,17 @@
       if (btn) btn.classList.remove("hidden");
     });
 
+    // Handle Android/Browser Back button inside app without exiting
+    window.addEventListener("popstate", (e) => {
+      const state = e.state;
+      if (!idToken) return;
+      if (state && state.view === "folder" && state.folder) {
+        showFolderView(state.folder, false);
+      } else {
+        showHomeView(false);
+      }
+    });
+
     async function installPWA() {
       if (!deferredPrompt) return;
       deferredPrompt.prompt();
@@ -244,6 +291,14 @@
 
     function toggleDark() {
       document.body.classList.toggle("dark");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     async function login() {
@@ -272,6 +327,7 @@
       document.getElementById("appView").classList.remove("hidden");
       document.getElementById("bottomNav").classList.remove("hidden");
       loadFolders();
+      showHomeView(true);
       fetchFiles();
     }
 
@@ -279,6 +335,8 @@
       idToken = "";
       userEmail = "";
       allFiles = [];
+      folderHistory = [];
+      currentFolder = "";
       document.getElementById("appView").classList.add("hidden");
       document.getElementById("bottomNav").classList.add("hidden");
       document.getElementById("loginView").classList.remove("hidden");
@@ -288,11 +346,39 @@
       return JSON.parse(localStorage.getItem("khushi_folders") || "[]");
     }
 
+    function getAllFolders() {
+      return [...DEFAULT_FOLDERS, ...getCustomFolders()];
+    }
+
     function loadFolders() {
+      const folders = getAllFolders();
       const select = document.getElementById("folderSelect");
-      const folders = [...DEFAULT_FOLDERS, ...getCustomFolders()];
-      select.innerHTML = folders.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join("");
-      syncFolderLabels();
+      const quickSelect = document.getElementById("quickUploadFolder");
+      const options = folders.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join("");
+      select.innerHTML = `<option value="">-- ফোল্ডার বেছে নিন --</option>` + options;
+      quickSelect.innerHTML = options;
+      renderFolderTiles();
+    }
+
+    function renderFolderTiles() {
+      const folders = getAllFolders();
+      const tilesEl = document.getElementById("folderTiles");
+      tilesEl.innerHTML = folders.map(f => {
+        const meta = FOLDER_META[f] || {
+          label: f,
+          sub: "Custom Folder",
+          badge: f.slice(0, 3).toUpperCase(),
+          color: "#0f766e"
+        };
+        const count = countFilesInFolder(f);
+        return `
+          <div class="tile" onclick="openFolder('${escapeHtml(f)}')">
+            <div class="icon-box" style="background:${meta.color};">${escapeHtml(meta.badge)}</div>
+            <strong>${escapeHtml(meta.label)}</strong>
+            <div class="muted">${escapeHtml(meta.sub)} (${count})</div>
+          </div>
+        `;
+      }).join("");
     }
 
     function addFolder() {
@@ -306,44 +392,95 @@
       }
       input.value = "";
       loadFolders();
-      document.getElementById("folderSelect").value = name;
+      openFolder(name);
+    }
+
+    function openFolder(folder) {
+      if (!folder) return;
+      if (currentView === "folder" && currentFolder && currentFolder !== folder) {
+        folderHistory.push(currentFolder);
+      }
+      showFolderView(folder, true);
+    }
+
+    function goBackFolder() {
+      if (folderHistory.length > 0) {
+        const prev = folderHistory.pop();
+        showFolderView(prev, true);
+      } else {
+        goHome();
+      }
+    }
+
+    function goHome() {
+      folderHistory = [];
+      showHomeView(true);
+    }
+
+    function showHomeView(pushHistory) {
+      currentView = "home";
+      document.getElementById("homeView").classList.remove("hidden");
+      document.getElementById("folderView").classList.add("hidden");
+      document.getElementById("folderSelect").value = "";
+      setActiveNav("navHome");
+      renderFolderTiles();
+      if (pushHistory) {
+        history.pushState({ view: "home" }, "", "#home");
+      }
+    }
+
+    function showFolderView(folder, pushHistory) {
+      currentView = "folder";
+      currentFolder = folder;
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("folderView").classList.remove("hidden");
+      document.getElementById("activeFolderName").textContent = folder;
+      document.getElementById("folderUploadTitle").textContent = folder;
+      document.getElementById("folderUploadMsg").textContent = "";
+
+      const fileInput = document.getElementById("folderFileInput");
+      fileInput.value = "";
+      fileInput.accept = FOLDER_META[folder]?.accept || "";
+
+      setActiveNav("navFolders");
       renderFiles();
+      if (pushHistory) {
+        history.pushState({ view: "folder", folder }, "", `#folder-${encodeURIComponent(folder)}`);
+      }
     }
 
-    function syncFolderLabels() {
-      const f = document.getElementById("folderSelect").value || "Images";
-      document.getElementById("uploadFolderLabel").textContent = f;
-      document.getElementById("currentFolderTitle").textContent = f;
+    function focusFolderUpload() {
+      const target = currentFolder || "Images";
+      showFolderView(target, true);
+      setActiveNav("navUpload");
+      document.getElementById("folderFileInput").focus();
     }
 
-    function selectFolderAndTab(folder, tab) {
-      document.getElementById("folderSelect").value = folder;
-      renderFiles();
-      const navButtons = document.querySelectorAll(".nav-btn");
-      const idx = tab === "files" ? 1 : 0;
-      showTab(tab, navButtons[idx]);
-    }
-
-    function showTab(tab, btn) {
+    function setActiveNav(id) {
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      document.getElementById("tabDashboard").classList.toggle("hidden", tab !== "dashboard");
-      document.getElementById("tabFiles").classList.toggle("hidden", tab !== "files" && tab !== "dashboard");
-      document.getElementById("tabUpload").classList.toggle("hidden", tab !== "upload" && tab !== "dashboard");
+      const el = document.getElementById(id);
+      if (el) el.classList.add("active");
     }
 
-    async function uploadFile() {
-      const input = document.getElementById("fileInput");
-      const folder = document.getElementById("folderSelect").value || "Images";
-      const msg = document.getElementById("uploadMsg");
-      if (!input.files.length) return;
+    async function uploadFile(source) {
+      const isFolderSource = source === "folder";
+      const input = document.getElementById(isFolderSource ? "folderFileInput" : "quickFileInput");
+      const folder = isFolderSource
+        ? (currentFolder || "Images")
+        : (document.getElementById("quickUploadFolder").value || "Images");
+      const msg = document.getElementById(isFolderSource ? "folderUploadMsg" : "quickUploadMsg");
+
+      if (!input.files.length) {
+        msg.textContent = "আগে একটি ফাইল সিলেক্ট করুন";
+        return;
+      }
 
       const file = input.files[0];
       const fd = new FormData();
       fd.append("file", file);
       fd.append("folder", folder);
 
-      msg.textContent = "আপলোড হচ্ছে...";
+      msg.textContent = `${folder} ফোল্ডারে আপলোড হচ্ছে...`;
       const res = await fetch(`${WORKER_URL}/upload`, {
         method: "POST",
         headers: { Authorization: `Bearer ${idToken}` },
@@ -356,7 +493,10 @@
       }
       msg.textContent = `আপলোড সফল (${folder}): ${file.name}`;
       input.value = "";
-      fetchFiles();
+      await fetchFiles();
+      if (!isFolderSource) {
+        openFolder(folder);
+      }
     }
 
     async function fetchFiles() {
@@ -365,33 +505,32 @@
       });
       const data = await res.json();
       allFiles = data.files || [];
-      renderFiles();
+      renderFolderTiles();
+      if (currentView === "folder") {
+        renderFiles();
+      }
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function fileMatchesFolder(f, folder) {
+      if (f.folder) return f.folder === folder;
+      const mime = f.mimeType || "";
+      if (folder === "Images") return mime.startsWith("image/");
+      if (folder === "Videos") return mime.startsWith("video/");
+      if (folder === "Documents") return !mime.startsWith("image/") && !mime.startsWith("video/");
+      return false;
+    }
+
+    function countFilesInFolder(folder) {
+      return allFiles.filter(f => fileMatchesFolder(f, folder)).length;
     }
 
     function renderFiles() {
-      syncFolderLabels();
-      const folder = document.getElementById("folderSelect").value || "Images";
+      const folder = currentFolder || "Images";
       const grid = document.getElementById("filesGrid");
-
-      const filtered = allFiles.filter(f => {
-        if (f.folder) return f.folder === folder;
-        const mime = f.mimeType || "";
-        if (folder === "Images") return mime.startsWith("image/");
-        if (folder === "Videos") return mime.startsWith("video/");
-        if (folder === "Documents") return !mime.startsWith("image/") && !mime.startsWith("video/");
-        return false;
-      });
+      const filtered = allFiles.filter(f => fileMatchesFolder(f, folder));
 
       if (!filtered.length) {
-        grid.innerHTML = `<p class="muted">এই ফোল্ডারে কোনো ফাইল নেই</p>`;
+        grid.innerHTML = `<p class="muted">এই ফোল্ডারে কোনো ফাইল নেই। উপরের বক্স থেকে ফাইল আপলোড করুন।</p>`;
         return;
       }
 
@@ -430,3 +569,9 @@
   </script>
 </body>
 </html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(index_html)
+
+print("Updated index.html")

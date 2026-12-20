@@ -15,6 +15,7 @@
       --muted: #64748b;
       --border: #e2e8f0;
       --accent: #0f766e;
+      --danger: #dc2626;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
     body.dark {
@@ -24,6 +25,7 @@
       --muted: #94a3b8;
       --border: #24324a;
       --accent: #14b8a6;
+      --danger: #ef4444;
       --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; }
@@ -105,12 +107,17 @@
     }
     .file-meta { padding: 10px; }
     .file-name { font-size: 13px; font-weight: 600; word-break: break-word; margin-bottom: 8px; }
-    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .row > * { flex: 1; }
     .link-btn {
       display: inline-block; text-align: center; text-decoration: none;
-      padding: 7px 10px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      padding: 7px 8px; border-radius: 10px; font-size: 12px; font-weight: 600;
       background: var(--card); color: var(--text); border: 1px solid var(--border); cursor: pointer;
+    }
+    .link-btn.danger {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
     }
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0;
@@ -297,6 +304,10 @@
         .replace(/"/g, "&quot;");
     }
 
+    function escapeJsAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
     async function login() {
       const email = document.getElementById("emailInput").value.trim();
       const password = document.getElementById("passwordInput").value;
@@ -368,7 +379,7 @@
         };
         const count = countFilesInFolder(f);
         return `
-          <div class="tile" onclick="openFolder('${escapeHtml(f)}')">
+          <div class="tile" onclick="openFolder('${escapeJsAttr(f)}')">
             <div class="icon-box" style="background:${meta.color};">${escapeHtml(meta.badge)}</div>
             <strong>${escapeHtml(meta.label)}</strong>
             <div class="muted">${escapeHtml(meta.sub)} (${count})</div>
@@ -495,6 +506,56 @@
       }
     }
 
+    async function deleteFile(fileId, fileName) {
+      if (!fileId) return;
+      const ok = confirm(`"${fileName}" ফাইলটি স্থায়ীভাবে ডিলিট করতে চান? ডেটাবেস থেকে এটি মুছে যাবে।`);
+      if (!ok) return;
+
+      const msg = document.getElementById("folderUploadMsg");
+      msg.textContent = "ডিলিট হচ্ছে...";
+
+      const endpoints = [
+        { url: `${WORKER_URL}/delete/${encodeURIComponent(fileId)}`, method: "DELETE" },
+        { url: `${WORKER_URL}/file?file_id=${encodeURIComponent(fileId)}`, method: "DELETE" },
+        { url: `${WORKER_URL}/files/${encodeURIComponent(fileId)}`, method: "DELETE" }
+      ];
+
+      let deleted = false;
+      let lastError = "Delete failed";
+
+      for (const ep of endpoints) {
+        try {
+          const res = await fetch(ep.url, {
+            method: ep.method,
+            headers: { Authorization: `Bearer ${idToken}` }
+          });
+          if (res.ok) {
+            deleted = true;
+            break;
+          }
+          const data = await res.json().catch(() => ({}));
+          if (res.status !== 404 && res.status !== 405) {
+            lastError = data.error || `Delete failed (${res.status})`;
+            break;
+          }
+        } catch (err) {
+          lastError = err.message || "Network error";
+        }
+      }
+
+      if (!deleted) {
+        msg.textContent = `ডিলিট করা যায়নি: ${lastError}`;
+        alert(`ডিলিট করা যায়নি: ${lastError}`);
+        return;
+      }
+
+      allFiles = allFiles.filter(f => String(f.id) !== String(fileId));
+      msg.textContent = `"${fileName}" ডিলিট হয়েছে।`;
+      renderFolderTiles();
+      renderFiles();
+      fetchFiles().catch(() => {});
+    }
+
     async function fetchFiles() {
       const res = await fetch(`${WORKER_URL}/files`, {
         headers: { Authorization: `Bearer ${idToken}` }
@@ -535,17 +596,20 @@
         const previewUrl = `${WORKER_URL}/file?file_id=${encodeURIComponent(f.id)}`;
         const dlUrl = `${WORKER_URL}/download/${encodeURIComponent(f.id)}`;
         const safeName = escapeHtml(f.name);
+        const safeJsName = escapeJsAttr(f.name);
+        const safeId = escapeJsAttr(f.id);
         return `
           <div class="file-card">
             ${isImg
-              ? `<img class="file-thumb" src="${previewUrl}" alt="${safeName}" onclick="openPreview('${previewUrl}', '${safeName}')" />`
+              ? `<img class="file-thumb" src="${previewUrl}" alt="${safeName}" onclick="openPreview('${escapeJsAttr(previewUrl)}', '${safeJsName}')" />`
               : `<div class="file-thumb" style="display:grid;place-items:center;color:#fff;font-weight:700;">${escapeHtml((f.mimeType || "FILE").split("/")[0].toUpperCase())}</div>`
             }
             <div class="file-meta">
               <div class="file-name">${safeName}</div>
               <div class="row">
-                ${isImg ? `<button class="link-btn" onclick="openPreview('${previewUrl}', '${safeName}')">Preview</button>` : ""}
+                ${isImg ? `<button class="link-btn" onclick="openPreview('${escapeJsAttr(previewUrl)}', '${safeJsName}')">Preview</button>` : ""}
                 <a class="link-btn" href="${dlUrl}" target="_blank" rel="noopener">Download</a>
+                <button class="link-btn danger" onclick="deleteFile('${safeId}', '${safeJsName}')">Delete</button>
               </div>
             </div>
           </div>

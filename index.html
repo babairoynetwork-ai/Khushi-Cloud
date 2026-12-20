@@ -38,7 +38,7 @@
       --danger: #ef4444;
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -158,6 +158,10 @@
       color: var(--text);
       border: 1px solid var(--border);
     }
+    .btn.danger {
+      background: var(--danger);
+      color: #fff;
+    }
     .folder-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -172,25 +176,35 @@
       box-shadow: var(--shadow);
       cursor: pointer;
       text-align: left;
-      transition: transform 0.12s ease;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      position: relative;
     }
-    .folder-card:active { transform: scale(0.98); }
+    .folder-card.pressing {
+      transform: scale(0.96);
+      border-color: var(--accent);
+    }
     .folder-svg {
       width: 58px;
       height: 44px;
       margin-bottom: 12px;
       display: block;
+      pointer-events: none;
     }
     .folder-name {
       font-size: 17px;
       font-weight: 800;
       line-height: 1.25;
       margin-bottom: 4px;
+      pointer-events: none;
     }
     .folder-count {
       font-size: 13px;
       color: var(--muted);
       font-weight: 500;
+      pointer-events: none;
     }
     .muted { color: var(--muted); font-size: 13px; }
     label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
@@ -289,7 +303,7 @@
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
@@ -299,12 +313,24 @@
     .modal.open { display: flex; }
     .modal-box {
       background: var(--card);
-      border-radius: 18px;
-      padding: 14px;
-      max-width: 92vw;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      width: min(92vw, 380px);
       max-height: 90vh;
+      box-shadow: var(--shadow);
     }
     .modal-box img { max-width: 100%; max-height: 74vh; border-radius: 12px; display: block; }
+    .sheet-title {
+      margin: 0 0 4px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .sheet-actions {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -398,8 +424,42 @@
     </section>
   </div>
 
+  <!-- Long-Press Folder Popup Menu -->
+  <div id="folderActionModal" class="modal" onclick="closeFolderActionModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 class="sheet-title" id="actionFolderTitle">Folder</h3>
+      <p class="muted" id="actionFolderMeta" style="margin:0 0 8px;"></p>
+      <div class="sheet-actions">
+        <button class="btn secondary" onclick="openSelectedFolderFromMenu()">Open Folder</button>
+        <button class="btn" onclick="openRenameFolderModal()">Rename Folder</button>
+        <button class="btn danger" onclick="deleteSelectedFolder()">Delete Folder</button>
+        <button class="btn secondary" onclick="closeFolderActionModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rename Folder Modal -->
+  <div id="renameFolderModal" class="modal" onclick="closeRenameFolderModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 style="margin-top:0;">ফোল্ডার রিনেম করুন</h3>
+      <label>New Folder Name</label>
+      <input id="renameFolderInput" type="text" placeholder="নতুন নাম লিখুন" style="margin-bottom:10px;" />
+      <label>Color</label>
+      <select id="renameFolderColor" style="margin-bottom:12px;">
+        <option value="blue">Blue</option>
+        <option value="teal">Teal</option>
+        <option value="pink">Pink</option>
+      </select>
+      <div class="row">
+        <button class="btn secondary" onclick="closeRenameFolderModal()">Cancel</button>
+        <button class="btn" onclick="saveRenameFolder()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Folder Modal -->
   <div id="folderModal" class="modal" onclick="closeFolderModal()">
-    <div class="modal-box" style="width:min(92vw, 380px);" onclick="event.stopPropagation()">
+    <div class="modal-box" onclick="event.stopPropagation()">
       <h3 style="margin-top:0;">নতুন ফোল্ডার</h3>
       <label>Folder Name</label>
       <input id="newFolderInput" type="text" placeholder="যেমন: Eid 2026, Drama" style="margin-bottom:10px;" />
@@ -418,7 +478,7 @@
 
   <nav id="bottomNav" class="bottom-nav hidden">
     <button class="nav-btn active" id="navHome" onclick="goHome()">Home</button>
-    <button class="nav-btn" id="navFolders" onclick="openFolder(currentFolder || 'Office')">Folders</button>
+    <button class="nav-btn" id="navFolders" onclick="openFirstAvailableFolder()">Folders</button>
     <button class="nav-btn" id="navUpload" onclick="focusFolderUpload()">Upload</button>
     <button class="nav-btn" onclick="logout()">Logout</button>
   </nav>
@@ -443,6 +503,7 @@
     const SESSION_KEY = "khushi_auth_session_v1";
     const THEME_KEY = "khushi_theme_dark";
     const FOLDERS_KEY = "khushi_folders_v2";
+    const LONG_PRESS_MS = 480;
 
     const DEFAULT_FOLDERS = [
       { name: "Office", color: "blue", typeLabel: "files" },
@@ -469,6 +530,9 @@
     let currentFolder = "";
     let folderHistory = [];
     let deferredPrompt = null;
+    let selectedFolderForMenu = "";
+    let longPressTimer = null;
+    let longPressTriggered = false;
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -636,18 +700,35 @@
     function getFolders() {
       try {
         const saved = JSON.parse(localStorage.getItem(FOLDERS_KEY) || "null");
-        if (Array.isArray(saved) && saved.length) return saved;
+        if (Array.isArray(saved)) return saved;
       } catch {}
       localStorage.setItem(FOLDERS_KEY, JSON.stringify(DEFAULT_FOLDERS));
-      return DEFAULT_FOLDERS;
+      return DEFAULT_FOLDERS.slice();
     }
 
-    function populateFolderSelects() {
+    function saveFolders(folders) {
+      localStorage.setItem(FOLDERS_KEY, JSON.stringify(folders));
+    }
+
+    function populateFolderSelects(preferred = "") {
       const folders = getFolders();
       const quickSelect = document.getElementById("quickUploadFolder");
+      if (!folders.length) {
+        quickSelect.innerHTML = `<option value="Documents">Documents</option>`;
+        return;
+      }
       quickSelect.innerHTML = folders
         .map(f => `<option value="${escapeHtml(f.name)}">${escapeHtml(f.name)}</option>`)
         .join("");
+      if (preferred && folders.some(f => f.name === preferred)) {
+        quickSelect.value = preferred;
+      }
+    }
+
+    function openFirstAvailableFolder() {
+      const folders = getFolders();
+      const target = currentFolder || (folders[0] && folders[0].name) || "Documents";
+      openFolder(target);
     }
 
     function openCreateFolderModal() {
@@ -667,13 +748,131 @@
       const folders = getFolders();
       if (!folders.some(f => f.name.toLowerCase() === name.toLowerCase())) {
         folders.push({ name, color, typeLabel: "files" });
-        localStorage.setItem(FOLDERS_KEY, JSON.stringify(folders));
+        saveFolders(folders);
       }
       input.value = "";
       closeFolderModal();
-      populateFolderSelects();
+      populateFolderSelects(name);
       renderHome();
       openFolder(name);
+    }
+
+    // Long-press popup handlers
+    function startFolderPress(el, folderName) {
+      clearTimeout(longPressTimer);
+      longPressTriggered = false;
+      el.classList.add("pressing");
+      longPressTimer = setTimeout(() => {
+        longPressTriggered = true;
+        el.classList.remove("pressing");
+        if (navigator.vibrate) navigator.vibrate(25);
+        openFolderActionModal(folderName);
+      }, LONG_PRESS_MS);
+    }
+
+    function cancelFolderPress(el) {
+      clearTimeout(longPressTimer);
+      if (el) el.classList.remove("pressing");
+    }
+
+    function handleFolderClick(folderName) {
+      if (longPressTriggered) {
+        longPressTriggered = false;
+        return;
+      }
+      openFolder(folderName);
+    }
+
+    function openFolderActionModal(folderName) {
+      selectedFolderForMenu = folderName;
+      const count = countFilesInFolder(folderName);
+      document.getElementById("actionFolderTitle").textContent = folderName;
+      document.getElementById("actionFolderMeta").textContent = `${count} টি ফাইল আছে`;
+      document.getElementById("folderActionModal").classList.add("open");
+    }
+
+    function closeFolderActionModal() {
+      document.getElementById("folderActionModal").classList.remove("open");
+    }
+
+    function openSelectedFolderFromMenu() {
+      const target = selectedFolderForMenu;
+      closeFolderActionModal();
+      if (target) openFolder(target);
+    }
+
+    function openRenameFolderModal() {
+      const folders = getFolders();
+      const folderObj = folders.find(f => f.name === selectedFolderForMenu);
+      closeFolderActionModal();
+      document.getElementById("renameFolderInput").value = selectedFolderForMenu || "";
+      document.getElementById("renameFolderColor").value = (folderObj && folderObj.color) || "blue";
+      document.getElementById("renameFolderModal").classList.add("open");
+      document.getElementById("renameFolderInput").focus();
+    }
+
+    function closeRenameFolderModal() {
+      document.getElementById("renameFolderModal").classList.remove("open");
+    }
+
+    function saveRenameFolder() {
+      const oldName = selectedFolderForMenu;
+      const newName = document.getElementById("renameFolderInput").value.trim();
+      const newColor = document.getElementById("renameFolderColor").value || "blue";
+      if (!oldName || !newName) return;
+
+      const folders = getFolders();
+      const duplicate = folders.some(
+        f => f.name !== oldName && f.name.toLowerCase() === newName.toLowerCase()
+      );
+      if (duplicate) {
+        alert("এই নামে ইতিমধ্যে একটি ফোল্ডার আছে।");
+        return;
+      }
+
+      const updatedFolders = folders.map(f =>
+        f.name === oldName ? { ...f, name: newName, color: newColor } : f
+      );
+      saveFolders(updatedFolders);
+
+      // Update local file records' folder label
+      allFiles = allFiles.map(f =>
+        (f.folder || "Documents") === oldName ? { ...f, folder: newName } : f
+      );
+      folderHistory = folderHistory.map(h => (h === oldName ? newName : h));
+      if (currentFolder === oldName) {
+        currentFolder = newName;
+        document.getElementById("activeFolderName").textContent = newName;
+        document.getElementById("folderUploadTitle").textContent = newName;
+      }
+
+      closeRenameFolderModal();
+      populateFolderSelects(newName);
+      renderHome();
+      if (currentView === "folder") renderFiles();
+    }
+
+    function deleteSelectedFolder() {
+      const target = selectedFolderForMenu;
+      if (!target) return;
+      const fileCount = allFiles.filter(f => (f.folder || "Documents") === target).length;
+      const msg = fileCount
+        ? `"${target}" ফোল্ডারটি ডিলিট করতে চান? (এর ${fileCount}টি ফাইল লিস্ট থেকে লুকানো/সরিয়ে দেওয়া হবে)`
+        : `"${target}" ফোল্ডারটি ডিলিট করতে চান?`;
+      if (!confirm(msg)) return;
+
+      const folders = getFolders().filter(f => f.name !== target);
+      saveFolders(folders);
+      folderHistory = folderHistory.filter(h => h !== target);
+
+      closeFolderActionModal();
+      populateFolderSelects();
+      if (currentFolder === target) {
+        currentFolder = "";
+        goHome();
+      } else {
+        renderHome();
+      }
     }
 
     function toggleSearch() {
@@ -728,17 +927,28 @@
       const folders = getFolders().filter(f => !query || f.name.toLowerCase().includes(query));
       const grid = document.getElementById("folderGrid");
 
-      grid.innerHTML = folders.map(f => {
-        const count = countFilesInFolder(f.name);
-        const unit = currentFilter === "photos" ? "photos" : currentFilter === "videos" ? "videos" : (f.typeLabel || "files");
-        return `
-          <div class="folder-card" onclick="openFolder('${escapeJsAttr(f.name)}')">
-            ${folderSvg(f.color)}
-            <div class="folder-name">${escapeHtml(f.name)}</div>
-            <div class="folder-count">${count.toLocaleString()} ${unit}</div>
-          </div>
-        `;
-      }).join("");
+      if (!folders.length) {
+        grid.innerHTML = `<div class="card" style="grid-column: 1 / -1;"><p class="muted" style="margin:0;">কোনো ফোল্ডার নেই। "+ Folder" চাপুন।</p></div>`;
+      } else {
+        grid.innerHTML = folders.map(f => {
+          const count = countFilesInFolder(f.name);
+          const unit = currentFilter === "photos" ? "photos" : currentFilter === "videos" ? "videos" : (f.typeLabel || "files");
+          const safeName = escapeJsAttr(f.name);
+          return `
+            <div class="folder-card"
+                 onpointerdown="startFolderPress(this, '${safeName}')"
+                 onpointerup="cancelFolderPress(this)"
+                 onpointerleave="cancelFolderPress(this)"
+                 onpointercancel="cancelFolderPress(this)"
+                 oncontextmenu="event.preventDefault(); openFolderActionModal('${safeName}');"
+                 onclick="handleFolderClick('${safeName}')">
+              ${folderSvg(f.color)}
+              <div class="folder-name">${escapeHtml(f.name)}</div>
+              <div class="folder-count">${count.toLocaleString()} ${unit}</div>
+            </div>
+          `;
+        }).join("");
+      }
 
       const matchingFiles = allFiles.filter(f => {
         const filterOk = currentFilter === "all" || classifyFile(f) === currentFilter;
@@ -803,7 +1013,8 @@
     }
 
     function focusFolderUpload() {
-      const target = currentFolder || "Office";
+      const folders = getFolders();
+      const target = currentFolder || (folders[0] && folders[0].name) || "Documents";
       showFolderView(target, true);
       setActiveNav("navUpload");
       document.getElementById("folderFileInput").focus();
@@ -818,7 +1029,7 @@
     async function uploadFile(source) {
       const isFolder = source === "folder";
       const input = document.getElementById(isFolder ? "folderFileInput" : "quickFileInput");
-      const folder = isFolder ? (currentFolder || "Office") : (document.getElementById("quickUploadFolder").value || "Office");
+      const folder = isFolder ? (currentFolder || "Documents") : (document.getElementById("quickUploadFolder").value || "Documents");
       const msg = document.getElementById(isFolder ? "folderUploadMsg" : "quickUploadMsg");
 
       if (!input.files.length) {
@@ -924,7 +1135,7 @@
     }
 
     function renderFiles() {
-      const folder = currentFolder || "Office";
+      const folder = currentFolder || "Documents";
       const grid = document.getElementById("filesGrid");
       const filtered = allFiles.filter(f => (f.folder || "Documents") === folder);
       if (!filtered.length) {

@@ -3,165 +3,430 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
   <title>Khushi Cloud</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon-192.png" />
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; background: #0f172a; color: #e2e8f0; }
-    .card { background: #1e293b; padding: 20px; border-radius: 12px; margin-bottom: 16px; }
-    input, button { padding: 10px 14px; border-radius: 8px; border: 1px solid #334155; font-size: 14px; }
-    input { background: #0f172a; color: #fff; width: 100%; box-sizing: border-box; margin-bottom: 10px; }
-    button { background: #2563eb; color: #fff; border: none; cursor: pointer; }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #334155; }
-    .status { font-size: 13px; color: #94a3b8; margin-top: 8px; white-space: pre-wrap; }
-    a { color: #60a5fa; }
+    :root {
+      --bg: #eef2f5;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+    body.dark {
+      --bg: #0b1220;
+      --card: #131c2e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #24324a;
+      --accent: #14b8a6;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--bg); border: 1px solid var(--border);
+      font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
+    .header-card { text-align: center; padding: 18px; }
+    .header-card h1 { margin: 4px 0 0; font-size: 22px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    input, select {
+      width: 100%; padding: 11px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 14px; margin-bottom: 10px;
+    }
+    .btn {
+      border: 0; border-radius: 12px; padding: 10px 14px; font-weight: 600;
+      cursor: pointer; background: var(--accent); color: #fff; font-size: 14px;
+    }
+    .btn.secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .tile {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px 12px; text-align: center; box-shadow: var(--shadow); cursor: pointer;
+    }
+    .icon-box {
+      width: 48px; height: 48px; margin: 0 auto 10px; border-radius: 14px;
+      display: grid; place-items: center; color: #fff; font-size: 18px; font-weight: 700;
+    }
+    .files-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 12px; }
+    .file-card {
+      border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--bg);
+    }
+    .file-thumb {
+      width: 100%; height: 135px; object-fit: cover; display: block; background: #0f172a; cursor: pointer;
+    }
+    .file-meta { padding: 10px; }
+    .file-name { font-size: 13px; font-weight: 600; word-break: break-word; margin-bottom: 8px; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .row > * { flex: 1; }
+    .link-btn {
+      display: inline-block; text-align: center; text-decoration: none;
+      padding: 7px 10px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      background: var(--card); color: var(--text); border: 1px solid var(--border); cursor: pointer;
+    }
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: var(--card); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 4px; z-index: 20;
+    }
+    .nav-btn {
+      background: none; border: 0; color: var(--muted); font-size: 12px;
+      font-weight: 600; cursor: pointer; padding: 6px 4px;
+    }
+    .nav-btn.active { color: var(--accent); }
+    .modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.78);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: var(--card); border-radius: 16px; padding: 14px; max-width: 92vw; max-height: 90vh;
+    }
+    .modal-box img { max-width: 100%; max-height: 74vh; border-radius: 10px; display: block; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <h2>Khushi Cloud</h2>
+  <div class="wrap">
+    <section id="loginView" class="card" style="margin-top: 40px;">
+      <h2 style="margin-top:0;">Khushi Cloud Login</h2>
+      <p class="muted">ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন</p>
+      <label>Email</label>
+      <input id="emailInput" type="email" value="babairoy9407@gmail.com" />
+      <label>Password</label>
+      <input id="passwordInput" type="password" placeholder="Password" />
+      <button class="btn" style="width:100%;" onclick="login()">Sign In</button>
+      <p id="loginMsg" class="muted"></p>
+    </section>
 
-  <div class="card" id="authCard">
-    <h3>Firebase Login</h3>
-    <input type="email" id="email" placeholder="Email" />
-    <input type="password" id="password" placeholder="Password" />
-    <div class="row">
-      <button id="loginBtn">Login</button>
-      <button id="logoutBtn" style="background:#475569;display:none;">Logout</button>
+    <section id="appView" class="hidden">
+      <div class="card topbar">
+        <span class="pill"><span class="dot"></span><span id="userLabel">User</span></span>
+        <div class="row" style="flex:0 0 auto;">
+          <button class="pill" onclick="toggleDark()">Dark</button>
+          <button class="pill hidden" id="installBtn" onclick="installPWA()">Install</button>
+          <span class="pill">Synced</span>
+          <button class="pill" onclick="logout()">Logout</button>
+        </div>
+      </div>
+
+      <div class="card header-card">
+        <div class="muted">PRIVATE STORAGE</div>
+        <h1>Khushi Cloud</h1>
+      </div>
+
+      <div class="card">
+        <label>Active Folder</label>
+        <select id="folderSelect" onchange="renderFiles()"></select>
+        <div class="row">
+          <input id="newFolderInput" type="text" placeholder="নতুন ফোল্ডারের নাম (যেমন: Family)" style="margin:0;" />
+          <button class="btn secondary" style="flex:0 0 auto;" onclick="addFolder()">+ Folder</button>
+        </div>
+      </div>
+
+      <div id="tabDashboard" class="grid-2" style="margin-bottom:12px;">
+        <div class="tile" onclick="selectFolderAndTab('Images', 'files')">
+          <div class="icon-box" style="background:#2563eb;">IMG</div>
+          <strong>Images</strong>
+          <div class="muted">ছবি ও প্রিভিউ</div>
+        </div>
+        <div class="tile" onclick="selectFolderAndTab('Videos', 'files')">
+          <div class="icon-box" style="background:#dc2626;">VID</div>
+          <strong>Videos</strong>
+          <div class="muted">ভিডিও ফাইল</div>
+        </div>
+        <div class="tile" onclick="selectFolderAndTab('Documents', 'files')">
+          <div class="icon-box" style="background:#475569;">DOC</div>
+          <strong>Documents</strong>
+          <div class="muted">PDF ও ডকুমেন্ট</div>
+        </div>
+        <div class="tile" onclick="document.getElementById('fileInput').click()">
+          <div class="icon-box" style="background:#0f766e;">+</div>
+          <strong>Upload File</strong>
+          <div class="muted">সিলেক্টেড ফোল্ডারে</div>
+        </div>
+      </div>
+
+      <div id="tabUpload" class="card">
+        <h3 style="margin-top:0;">Upload to <span id="uploadFolderLabel">Images</span></h3>
+        <input id="fileInput" type="file" />
+        <button class="btn" onclick="uploadFile()">Upload</button>
+        <p id="uploadMsg" class="muted"></p>
+      </div>
+
+      <div id="tabFiles" class="card">
+        <div class="topbar" style="margin-bottom:12px;">
+          <h3 style="margin:0;">Files (<span id="currentFolderTitle">Images</span>)</h3>
+          <button class="btn secondary" onclick="fetchFiles()">Refresh</button>
+        </div>
+        <div id="filesGrid" class="files-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <nav id="bottomNav" class="bottom-nav hidden">
+    <button class="nav-btn active" onclick="showTab('dashboard', this)">Dashboard</button>
+    <button class="nav-btn" onclick="showTab('files', this)">Folders</button>
+    <button class="nav-btn" onclick="showTab('upload', this)">Upload</button>
+    <button class="nav-btn" onclick="logout()">Logout</button>
+  </nav>
+
+  <div id="previewModal" class="modal" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <img id="previewImg" src="" alt="Preview" />
+      <div class="topbar" style="margin-top:10px;">
+        <span id="previewTitle" class="muted"></span>
+        <button class="btn secondary" onclick="closeModal()">Close</button>
+      </div>
     </div>
-    <div class="status" id="authStatus">লগইন করা নেই</div>
   </div>
 
-  <div class="card" id="appCard" style="display:none;">
-    <h3>Upload File</h3>
-    <input type="file" id="fileInput" />
-    <button id="uploadBtn">Upload</button>
-    <div class="status" id="uploadStatus"></div>
-  </div>
-
-  <div class="card" id="filesCard" style="display:none;">
-    <h3>Files</h3>
-    <button id="refreshBtn" style="background:#334155;margin-bottom:10px;">Refresh</button>
-    <div id="fileList"></div>
-  </div>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
+  <script>
     const WORKER_URL = "https://httpskhushi-clou-tgd.babairoy-network.workers.dev";
-
-    const firebaseConfig = {
+    const FIREBASE_CONFIG = {
       apiKey: "AIzaSyD56-15W9iN8mZFnQLqJAT-IOI96JSU1GU",
-      authDomain: "khushi-cloud.firebaseapp.com",
       projectId: "khushi-cloud"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
+    const DEFAULT_FOLDERS = ["Images", "Videos", "Documents"];
+    let idToken = "";
+    let userEmail = "";
+    let allFiles = [];
+    let deferredPrompt = null;
 
-    const emailEl = document.getElementById("email");
-    const passwordEl = document.getElementById("password");
-    const loginBtn = document.getElementById("loginBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const authStatus = document.getElementById("authStatus");
-    const appCard = document.getElementById("appCard");
-    const filesCard = document.getElementById("filesCard");
-    const fileInput = document.getElementById("fileInput");
-    const uploadBtn = document.getElementById("uploadBtn");
-    const uploadStatus = document.getElementById("uploadStatus");
-    const refreshBtn = document.getElementById("refreshBtn");
-    const fileList = document.getElementById("fileList");
-
-    async function getToken() {
-      const user = auth.currentUser;
-      if (!user) throw new Error("আগে লগইন করো");
-      return await user.getIdToken();
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
-    loginBtn.onclick = async () => {
-      try {
-        await signInWithEmailAndPassword(auth, emailEl.value.trim(), passwordEl.value);
-      } catch (err) {
-        authStatus.textContent = "লগইন ব্যর্থ: " + err.message;
-      }
-    };
-
-    logoutBtn.onclick = () => signOut(auth);
-
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        authStatus.textContent = "লগইন আছে: " + user.email;
-        logoutBtn.style.display = "inline-block";
-        appCard.style.display = "block";
-        filesCard.style.display = "block";
-        loadFiles();
-      } else {
-        authStatus.textContent = "লগইন করা নেই";
-        logoutBtn.style.display = "none";
-        appCard.style.display = "none";
-        filesCard.style.display = "none";
-      }
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById("installBtn");
+      if (btn) btn.classList.remove("hidden");
     });
 
-    uploadBtn.onclick = async () => {
-      const file = fileInput.files[0];
-      if (!file) return alert("ফাইল সিলেক্ট করো");
-
-      uploadBtn.disabled = true;
-      uploadStatus.textContent = "আপলোড হচ্ছে...";
-
-      try {
-        const token = await getToken();
-        const formData = new FormData();
-        formData.append("file", file);
-
-        const res = await fetch(`${WORKER_URL}/upload`, {
-          method: "POST",
-          headers: { Authorization: `Bearer ${token}` },
-          body: formData
-        });
-
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Upload failed");
-
-        uploadStatus.textContent = "আপলোড সফল: " + file.name;
-        fileInput.value = "";
-        loadFiles();
-      } catch (err) {
-        uploadStatus.textContent = "ত্রুটি: " + err.message;
-      } finally {
-        uploadBtn.disabled = false;
-      }
-    };
-
-    async function loadFiles() {
-      fileList.innerHTML = "লোড হচ্ছে...";
-      try {
-        const token = await getToken();
-        const res = await fetch(`${WORKER_URL}/files`, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Failed to load files");
-
-        const items = data.files || [];
-        if (!items.length) {
-          fileList.innerHTML = "কোনো ফাইল নেই";
-          return;
-        }
-
-        fileList.innerHTML = items.map(f => `
-          <div class="list-item">
-            <span>${f.name || f.id}</span>
-            <a href="${WORKER_URL}/download/${encodeURIComponent(f.id)}" target="_blank">Download</a>
-          </div>
-        `).join("");
-      } catch (err) {
-        fileList.innerHTML = "লোড করা যায়নি: " + err.message;
-      }
+    async function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById("installBtn").classList.add("hidden");
     }
 
-    refreshBtn.onclick = loadFiles;
+    function toggleDark() {
+      document.body.classList.toggle("dark");
+    }
+
+    async function login() {
+      const email = document.getElementById("emailInput").value.trim();
+      const password = document.getElementById("passwordInput").value;
+      const msg = document.getElementById("loginMsg");
+      msg.textContent = "লগইন হচ্ছে...";
+
+      const res = await fetch(
+        `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FIREBASE_CONFIG.apiKey}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password, returnSecureToken: true })
+        }
+      );
+      const data = await res.json();
+      if (!res.ok) {
+        msg.textContent = data.error?.message || "Login failed";
+        return;
+      }
+      idToken = data.idToken;
+      userEmail = data.email;
+      document.getElementById("userLabel").textContent = userEmail;
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+      document.getElementById("bottomNav").classList.remove("hidden");
+      loadFolders();
+      fetchFiles();
+    }
+
+    function logout() {
+      idToken = "";
+      userEmail = "";
+      allFiles = [];
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("bottomNav").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+    }
+
+    function getCustomFolders() {
+      return JSON.parse(localStorage.getItem("khushi_folders") || "[]");
+    }
+
+    function loadFolders() {
+      const select = document.getElementById("folderSelect");
+      const folders = [...DEFAULT_FOLDERS, ...getCustomFolders()];
+      select.innerHTML = folders.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join("");
+      syncFolderLabels();
+    }
+
+    function addFolder() {
+      const input = document.getElementById("newFolderInput");
+      const name = input.value.trim();
+      if (!name) return;
+      const custom = getCustomFolders();
+      if (!DEFAULT_FOLDERS.includes(name) && !custom.includes(name)) {
+        custom.push(name);
+        localStorage.setItem("khushi_folders", JSON.stringify(custom));
+      }
+      input.value = "";
+      loadFolders();
+      document.getElementById("folderSelect").value = name;
+      renderFiles();
+    }
+
+    function syncFolderLabels() {
+      const f = document.getElementById("folderSelect").value || "Images";
+      document.getElementById("uploadFolderLabel").textContent = f;
+      document.getElementById("currentFolderTitle").textContent = f;
+    }
+
+    function selectFolderAndTab(folder, tab) {
+      document.getElementById("folderSelect").value = folder;
+      renderFiles();
+      const navButtons = document.querySelectorAll(".nav-btn");
+      const idx = tab === "files" ? 1 : 0;
+      showTab(tab, navButtons[idx]);
+    }
+
+    function showTab(tab, btn) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.getElementById("tabDashboard").classList.toggle("hidden", tab !== "dashboard");
+      document.getElementById("tabFiles").classList.toggle("hidden", tab !== "files" && tab !== "dashboard");
+      document.getElementById("tabUpload").classList.toggle("hidden", tab !== "upload" && tab !== "dashboard");
+    }
+
+    async function uploadFile() {
+      const input = document.getElementById("fileInput");
+      const folder = document.getElementById("folderSelect").value || "Images";
+      const msg = document.getElementById("uploadMsg");
+      if (!input.files.length) return;
+
+      const file = input.files[0];
+      const fd = new FormData();
+      fd.append("file", file);
+      fd.append("folder", folder);
+
+      msg.textContent = "আপলোড হচ্ছে...";
+      const res = await fetch(`${WORKER_URL}/upload`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${idToken}` },
+        body: fd
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        msg.textContent = data.error || "Upload failed";
+        return;
+      }
+      msg.textContent = `আপলোড সফল (${folder}): ${file.name}`;
+      input.value = "";
+      fetchFiles();
+    }
+
+    async function fetchFiles() {
+      const res = await fetch(`${WORKER_URL}/files`, {
+        headers: { Authorization: `Bearer ${idToken}` }
+      });
+      const data = await res.json();
+      allFiles = data.files || [];
+      renderFiles();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderFiles() {
+      syncFolderLabels();
+      const folder = document.getElementById("folderSelect").value || "Images";
+      const grid = document.getElementById("filesGrid");
+
+      const filtered = allFiles.filter(f => {
+        if (f.folder) return f.folder === folder;
+        const mime = f.mimeType || "";
+        if (folder === "Images") return mime.startsWith("image/");
+        if (folder === "Videos") return mime.startsWith("video/");
+        if (folder === "Documents") return !mime.startsWith("image/") && !mime.startsWith("video/");
+        return false;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p class="muted">এই ফোল্ডারে কোনো ফাইল নেই</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(f => {
+        const isImg = (f.mimeType || "").startsWith("image/");
+        const previewUrl = `${WORKER_URL}/file?file_id=${encodeURIComponent(f.id)}`;
+        const dlUrl = `${WORKER_URL}/download/${encodeURIComponent(f.id)}`;
+        const safeName = escapeHtml(f.name);
+        return `
+          <div class="file-card">
+            ${isImg
+              ? `<img class="file-thumb" src="${previewUrl}" alt="${safeName}" onclick="openPreview('${previewUrl}', '${safeName}')" />`
+              : `<div class="file-thumb" style="display:grid;place-items:center;color:#fff;font-weight:700;">${escapeHtml((f.mimeType || "FILE").split("/")[0].toUpperCase())}</div>`
+            }
+            <div class="file-meta">
+              <div class="file-name">${safeName}</div>
+              <div class="row">
+                ${isImg ? `<button class="link-btn" onclick="openPreview('${previewUrl}', '${safeName}')">Preview</button>` : ""}
+                <a class="link-btn" href="${dlUrl}" target="_blank" rel="noopener">Download</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openPreview(url, name) {
+      document.getElementById("previewImg").src = url;
+      document.getElementById("previewTitle").textContent = name;
+      document.getElementById("previewModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("previewModal").classList.remove("open");
+    }
   </script>
 </body>
 </html>

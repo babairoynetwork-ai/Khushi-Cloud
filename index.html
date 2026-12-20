@@ -3,480 +3,165 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Khushi Cloud — Firebase + BYOT</title>
+  <title>Khushi Cloud</title>
   <style>
-    :root {
-      --bg: #f4f7fb;
-      --surface: #ffffff;
-      --surface-soft: #eef2f7;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --primary: #0284c7;
-      --primary-hover: #0369a1;
-      --ok: #15803d;
-      --warn: #b45309;
-      --danger: #b91c1c;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand { font-weight: 700; font-size: 18px; }
-    .badge {
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #e0f2fe;
-      color: #0369a1;
-      font-weight: 600;
-    }
-    .container {
-      max-width: 1080px;
-      margin: 18px auto;
-      padding: 0 14px 48px;
-      display: grid;
-      gap: 16px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-    }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 14px;
-      background: var(--surface);
-      color: var(--text);
-    }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    button {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-    button.primary:hover { background: var(--primary-hover); }
-    button.danger { border-color: #fecaca; color: var(--danger); background: #fef2f2; }
-    .kpi {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-    .kpi .num { font-size: 22px; font-weight: 700; margin-top: 4px; }
-    .files {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .file-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      background: var(--surface-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .meta { font-size: 12px; color: var(--muted); }
-    .warn { color: var(--warn); font-size: 13px; }
-    .hidden { display: none; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; background: #0f172a; color: #e2e8f0; }
+    .card { background: #1e293b; padding: 20px; border-radius: 12px; margin-bottom: 16px; }
+    input, button { padding: 10px 14px; border-radius: 8px; border: 1px solid #334155; font-size: 14px; }
+    input { background: #0f172a; color: #fff; width: 100%; box-sizing: border-box; margin-bottom: 10px; }
+    button { background: #2563eb; color: #fff; border: none; cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #334155; }
+    .status { font-size: 13px; color: #94a3b8; margin-top: 8px; white-space: pre-wrap; }
+    a { color: #60a5fa; }
   </style>
 </head>
 <body>
-  <header>
+  <h2>Khushi Cloud</h2>
+
+  <div class="card" id="authCard">
+    <h3>Firebase Login</h3>
+    <input type="email" id="email" placeholder="Email" />
+    <input type="password" id="password" placeholder="Password" />
     <div class="row">
-      <span class="brand">☁️ Khushi Cloud</span>
-      <span class="badge" id="serverBadge">Firebase Server</span>
+      <button id="loginBtn">Login</button>
+      <button id="logoutBtn" style="background:#475569;display:none;">Logout</button>
     </div>
-    <div class="row" id="authBar">
-      <span id="userLabel" class="meta">Signed out</span>
-      <button id="btnSignOut" class="hidden">Sign Out</button>
-    </div>
-  </header>
+    <div class="status" id="authStatus">লগইন করা নেই</div>
+  </div>
 
-  <main class="container">
-    <section class="card" id="authCard">
-      <h2 style="margin:0 0 6px;font-size:18px;">Firebase Server Login</h2>
-      <p class="meta" style="margin:0 0 12px;">
-        সার্ভার ইনডেক্স ও রোল Firebase-এ সংরক্ষিত থাকবে; ফাইল থাকবে ইউজারের নিজের Telegram-এ।
-      </p>
-      <div class="grid-2">
-        <div>
-          <label for="email">Email</label>
-          <input id="email" type="email" placeholder="user@example.com" />
-        </div>
-        <div>
-          <label for="password">Password</label>
-          <input id="password" type="password" placeholder="••••••••" />
-        </div>
-      </div>
-      <div class="row" style="margin-top:12px;">
-        <button class="primary" id="btnSignIn">Sign In</button>
-        <button id="btnRegister">Create Account</button>
-        <span id="authStatus" class="warn"></span>
-      </div>
-    </section>
+  <div class="card" id="appCard" style="display:none;">
+    <h3>Upload File</h3>
+    <input type="file" id="fileInput" />
+    <button id="uploadBtn">Upload</button>
+    <div class="status" id="uploadStatus"></div>
+  </div>
 
-    <section class="card hidden" id="policyCard">
-      <h2 style="margin:0 0 6px;font-size:18px;">কড়া ব্যবহার নীতিমালা (Mandatory)</h2>
-      <p class="meta">
-        অ্যাকাউন্ট শেয়ারিং, অবৈধ ফাইল বা সিস্টেম ট্যাম্পারিং করলে ব্লক করা হবে। ডেটা ব্যাকআপের দায়িত্ব ইউজারের।
-      </p>
-      <button class="primary" id="btnAcceptPolicy">Accept & Continue</button>
-    </section>
-
-    <section class="card hidden" id="appCard">
-      <div class="grid-3">
-        <div class="kpi"><div class="meta">Role</div><div class="num" id="kpiRole">-</div></div>
-        <div class="kpi"><div class="meta">Status</div><div class="num" id="kpiStatus">-</div></div>
-        <div class="kpi"><div class="meta">Indexed Files</div><div class="num" id="kpiFiles">0</div></div>
-      </div>
-
-      <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;" />
-
-      <div class="grid-2">
-        <div>
-          <label for="tgTarget">User Telegram Target (Local Only)</label>
-          <input id="tgTarget" type="text" placeholder="Saved Messages / Private Channel" />
-        </div>
-        <div class="row" style="align-items:flex-end;">
-          <button id="btnSaveTgLocal">Save Telegram Label</button>
-          <span id="tgStatus" class="meta"></span>
-        </div>
-      </div>
-
-      <div class="row" style="margin-top:14px;justify-content:space-between;">
-        <div class="row">
-          <select id="folderFilter" style="width:auto;">
-            <option value="All">All Folders</option>
-            <option value="Photos">Photos</option>
-            <option value="Documents">Documents</option>
-            <option value="Videos">Videos</option>
-            <option value="Archives">Archives</option>
-          </select>
-          <input id="searchInput" type="search" placeholder="ফাইল খুঁজুন..." style="width:200px;" />
-        </div>
-        <div class="row">
-          <input id="fileInput" type="file" multiple style="width:auto;" />
-          <button class="primary" id="btnSyncFile">Index to Firebase</button>
-        </div>
-      </div>
-
-      <div class="files" id="fileList"></div>
-    </section>
-
-    <section class="card hidden" id="adminCard">
-      <h2 style="margin:0 0 10px;font-size:18px;">Admin Monitoring (Firestore)</h2>
-      <div style="overflow:auto;">
-        <table>
-          <thead>
-            <tr><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr>
-          </thead>
-          <tbody id="usersTable"></tbody>
-        </table>
-      </div>
-      <h3 style="margin:16px 0 8px;font-size:15px;">Recent Audit Logs</h3>
-      <div style="overflow:auto;">
-        <table>
-          <thead>
-            <tr><th>Action</th><th>Actor UID</th><th>Detail</th></tr>
-          </thead>
-          <tbody id="logsTable"></tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+  <div class="card" id="filesCard" style="display:none;">
+    <h3>Files</h3>
+    <button id="refreshBtn" style="background:#334155;margin-bottom:10px;">Refresh</button>
+    <div id="fileList"></div>
+  </div>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import {
-      getAuth, onAuthStateChanged, signInWithEmailAndPassword,
-      createUserWithEmailAndPassword, signOut
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import {
-      getFirestore, doc, getDoc, setDoc, updateDoc, collection,
-      addDoc, query, where, orderBy, onSnapshot, deleteDoc, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-    const FIREBASE_CONFIG = {
+    const WORKER_URL = "https://httpskhushi-clou-tgd.babairoy-network.workers.dev";
+
+    const firebaseConfig = {
       apiKey: "AIzaSyD56-15W9iN8mZFnQLqJAT-IOI96JSU1GU",
       authDomain: "khushi-cloud.firebaseapp.com",
-      projectId: "khushi-cloud",
-      storageBucket: "khushi-cloud.firebasestorage.app",
-      messagingSenderId: "744614096520",
-      appId: "1:744614096520:web:656093c4071685c400b93d"
+      projectId: "khushi-cloud"
     };
 
-    const $ = (id) => document.getElementById(id);
-    const app = initializeApp(FIREBASE_CONFIG);
+    const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
-    const db = getFirestore(app);
 
-    let currentUser = null;
-    let currentProfile = null;
-    let unsubFiles = null;
-    let unsubUsers = null;
-    let unsubLogs = null;
+    const emailEl = document.getElementById("email");
+    const passwordEl = document.getElementById("password");
+    const loginBtn = document.getElementById("loginBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const authStatus = document.getElementById("authStatus");
+    const appCard = document.getElementById("appCard");
+    const filesCard = document.getElementById("filesCard");
+    const fileInput = document.getElementById("fileInput");
+    const uploadBtn = document.getElementById("uploadBtn");
+    const uploadStatus = document.getElementById("uploadStatus");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const fileList = document.getElementById("fileList");
 
-    const TG_KEY = "khushi_tg_target_local";
-
-    function guessFolder(mime = "") {
-      if (mime.startsWith("image/")) return "Photos";
-      if (mime.startsWith("video/")) return "Videos";
-      if (mime.includes("zip") || mime.includes("rar")) return "Archives";
-      return "Documents";
+    async function getToken() {
+      const user = auth.currentUser;
+      if (!user) throw new Error("আগে লগইন করো");
+      return await user.getIdToken();
     }
 
-    async function writeLog(action, detail = "") {
-      if (!currentUser) return;
-      await addDoc(collection(db, "audit_logs"), {
-        actorUid: currentUser.uid,
-        action,
-        detail,
-        createdAt: serverTimestamp()
-      });
-    }
-
-    async function ensureUserProfile(user) {
-      const ref = doc(db, "users", user.uid);
-      const snap = await getDoc(ref);
-      if (!snap.exists()) {
-        const profile = {
-          email: user.email || "",
-          role: "user",
-          status: "active",
-          policyAccepted: false,
-          lastLoginAt: serverTimestamp()
-        };
-        await setDoc(ref, profile);
-        currentProfile = profile;
-      } else {
-        currentProfile = snap.data();
-        await updateDoc(ref, { lastLoginAt: serverTimestamp() });
-      }
-    }
-
-    function cleanupListeners() {
-      [unsubFiles, unsubUsers, unsubLogs].forEach((fn) => fn && fn());
-      unsubFiles = unsubUsers = unsubLogs = null;
-    }
-
-    function subscribeFiles() {
-      const isAdmin = currentProfile?.role === "admin";
-      const q = isAdmin
-        ? query(collection(db, "files"), orderBy("createdAt", "desc"))
-        : query(collection(db, "files"), where("ownerUid", "==", currentUser.uid));
-
-      unsubFiles = onSnapshot(q, (snap) => {
-        const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        $("kpiFiles").textContent = String(items.length);
-        renderFiles(items);
-      });
-    }
-
-    function renderFiles(allItems) {
-      const folder = $("folderFilter").value;
-      const term = $("searchInput").value.trim().toLowerCase();
-      const items = allItems.filter((it) =>
-        (folder === "All" || it.folder === folder) &&
-        (!term || (it.name || "").toLowerCase().includes(term))
-      );
-
-      const box = $("fileList");
-      if (!items.length) {
-        box.innerHTML = `<p class="meta">কোনো ফাইল নেই।</p>`;
-        return;
-      }
-      const isAdmin = currentProfile?.role === "admin";
-      box.innerHTML = items.map((it) => `
-        <div class="file-card">
-          <strong>${escapeHtml(it.name)}</strong>
-          <span class="meta">${escapeHtml(it.folder || "Documents")} • ${((it.size || 0) / 1024).toFixed(1)} KB</span>
-          <span class="meta">Target: ${escapeHtml(it.tgTarget || "Saved Messages")}</span>
-          <div class="row">
-            ${(isAdmin || it.ownerUid === currentUser.uid)
-              ? `<button class="danger" data-del="${it.id}">Delete Index</button>`
-              : ""}
-          </div>
-        </div>
-      `).join("");
-
-      box.querySelectorAll("[data-del]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const id = btn.getAttribute("data-del");
-          await deleteDoc(doc(db, "files", id));
-          await writeLog("delete", `file:${id}`);
-        });
-      });
-    }
-
-    function subscribeAdmin() {
-      const isAdmin = currentProfile?.role === "admin" && currentProfile?.status === "active";
-      $("adminCard").classList.toggle("hidden", !isAdmin);
-      if (!isAdmin) return;
-
-      unsubUsers = onSnapshot(collection(db, "users"), (snap) => {
-        const rows = snap.docs.map((d) => ({ uid: d.id, ...d.data() }));
-        $("usersTable").innerHTML = rows.map((r) => `
-          <tr>
-            <td>${escapeHtml(r.email || r.uid)}</td>
-            <td>${escapeHtml(r.role || "user")}</td>
-            <td>${escapeHtml(r.status || "active")}</td>
-            <td>
-              <button data-toggle="${r.uid}" data-next="${r.status === "blocked" ? "active" : "blocked"}">
-                ${r.status === "blocked" ? "Unblock" : "Block"}
-              </button>
-            </td>
-          </tr>
-        `).join("");
-
-        $("usersTable").querySelectorAll("[data-toggle]").forEach((b) => {
-          b.addEventListener("click", async () => {
-            await updateDoc(doc(db, "users", b.dataset.toggle), { status: b.dataset.next });
-          });
-        });
-      });
-
-      unsubLogs = onSnapshot(query(collection(db, "audit_logs"), orderBy("createdAt", "desc")), (snap) => {
-        const logs = snap.docs.slice(0, 20).map((d) => d.data());
-        $("logsTable").innerHTML = logs.map((l) => `
-          <tr>
-            <td>${escapeHtml(l.action || "")}</td>
-            <td>${escapeHtml(l.actorUid || "")}</td>
-            <td>${escapeHtml(l.detail || "")}</td>
-          </tr>
-        `).join("");
-      });
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    $("btnSignIn").addEventListener("click", async () => {
+    loginBtn.onclick = async () => {
       try {
-        await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
-      } catch (e) { $("authStatus").textContent = e.message; }
-    });
-
-    $("btnRegister").addEventListener("click", async () => {
-      try {
-        await createUserWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
-      } catch (e) { $("authStatus").textContent = e.message; }
-    });
-
-    $("btnSignOut").addEventListener("click", () => signOut(auth));
-
-    $("btnAcceptPolicy").addEventListener("click", async () => {
-      await updateDoc(doc(db, "users", currentUser.uid), { policyAccepted: true });
-      await writeLog("policy_accept", "accepted");
-      currentProfile.policyAccepted = true;
-      renderState();
-    });
-
-    $("btnSaveTgLocal").addEventListener("click", () => {
-      const val = $("tgTarget").value.trim() || "Saved Messages";
-      localStorage.setItem(TG_KEY, val);
-      $("tgStatus").textContent = "Saved locally";
-    });
-
-    $("btnSyncFile").addEventListener("click", async () => {
-      if (currentProfile?.status !== "active" || !currentProfile?.policyAccepted) return;
-      const files = Array.from($("fileInput").files || []);
-      const tgTarget = localStorage.getItem(TG_KEY) || "Saved Messages";
-      for (const f of files) {
-        const ref = await addDoc(collection(db, "files"), {
-          ownerUid: currentUser.uid,
-          name: f.name,
-          size: f.size,
-          folder: guessFolder(f.type),
-          tgTarget,
-          createdAt: serverTimestamp()
-        });
-        await writeLog("upload", `${f.name} (${ref.id})`);
+        await signInWithEmailAndPassword(auth, emailEl.value.trim(), passwordEl.value);
+      } catch (err) {
+        authStatus.textContent = "লগইন ব্যর্থ: " + err.message;
       }
-      $("fileInput").value = "";
-    });
+    };
 
-    $("folderFilter").addEventListener("change", () => currentUser && subscribeFiles());
-    $("searchInput").addEventListener("input", () => currentUser && subscribeFiles());
+    logoutBtn.onclick = () => signOut(auth);
 
-    function renderState() {
-      const signedIn = Boolean(currentUser);
-      $("authCard").classList.toggle("hidden", signedIn);
-      $("btnSignOut").classList.toggle("hidden", !signedIn);
-      $("userLabel").textContent = signedIn ? currentUser.email : "Signed out";
-
-      if (!signedIn) {
-        $("policyCard").classList.add("hidden");
-        $("appCard").classList.add("hidden");
-        $("adminCard").classList.add("hidden");
-        cleanupListeners();
-        return;
-      }
-
-      const active = currentProfile?.status === "active";
-      const accepted = Boolean(currentProfile?.policyAccepted);
-
-      $("policyCard").classList.toggle("hidden", !active || accepted);
-      $("appCard").classList.toggle("hidden", !active || !accepted);
-      $("kpiRole").textContent = currentProfile?.role || "user";
-      $("kpiStatus").textContent = currentProfile?.status || "active";
-      $("tgTarget").value = localStorage.getItem(TG_KEY) || "Saved Messages";
-
-      cleanupListeners();
-      if (active && accepted) {
-        subscribeFiles();
-        subscribeAdmin();
-      }
-    }
-
-    onAuthStateChanged(auth, async (user) => {
-      currentUser = user;
+    onAuthStateChanged(auth, (user) => {
       if (user) {
-        await ensureUserProfile(user);
-        await writeLog("login", user.email || user.uid);
+        authStatus.textContent = "লগইন আছে: " + user.email;
+        logoutBtn.style.display = "inline-block";
+        appCard.style.display = "block";
+        filesCard.style.display = "block";
+        loadFiles();
       } else {
-        currentProfile = null;
+        authStatus.textContent = "লগইন করা নেই";
+        logoutBtn.style.display = "none";
+        appCard.style.display = "none";
+        filesCard.style.display = "none";
       }
-      renderState();
     });
+
+    uploadBtn.onclick = async () => {
+      const file = fileInput.files[0];
+      if (!file) return alert("ফাইল সিলেক্ট করো");
+
+      uploadBtn.disabled = true;
+      uploadStatus.textContent = "আপলোড হচ্ছে...";
+
+      try {
+        const token = await getToken();
+        const formData = new FormData();
+        formData.append("file", file);
+
+        const res = await fetch(`${WORKER_URL}/upload`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${token}` },
+          body: formData
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Upload failed");
+
+        uploadStatus.textContent = "আপলোড সফল: " + file.name;
+        fileInput.value = "";
+        loadFiles();
+      } catch (err) {
+        uploadStatus.textContent = "ত্রুটি: " + err.message;
+      } finally {
+        uploadBtn.disabled = false;
+      }
+    };
+
+    async function loadFiles() {
+      fileList.innerHTML = "লোড হচ্ছে...";
+      try {
+        const token = await getToken();
+        const res = await fetch(`${WORKER_URL}/files`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Failed to load files");
+
+        const items = data.files || [];
+        if (!items.length) {
+          fileList.innerHTML = "কোনো ফাইল নেই";
+          return;
+        }
+
+        fileList.innerHTML = items.map(f => `
+          <div class="list-item">
+            <span>${f.name || f.id}</span>
+            <a href="${WORKER_URL}/download/${encodeURIComponent(f.id)}" target="_blank">Download</a>
+          </div>
+        `).join("");
+      } catch (err) {
+        fileList.innerHTML = "লোড করা যায়নি: " + err.message;
+      }
+    }
+
+    refreshBtn.onclick = loadFiles;
   </script>
 </body>
 </html>

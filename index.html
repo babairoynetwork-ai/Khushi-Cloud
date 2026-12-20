@@ -1,4 +1,4 @@
-index_html = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
@@ -166,7 +166,6 @@ index_html = """<!DOCTYPE html>
         <h1>Khushi Cloud</h1>
       </div>
 
-      <!-- Home / Dashboard View -->
       <div id="homeView">
         <div class="card">
           <label>Quick Folder Switch / Create</label>
@@ -189,7 +188,6 @@ index_html = """<!DOCTYPE html>
         </div>
       </div>
 
-      <!-- Inside Folder View -->
       <div id="folderView" class="card hidden">
         <div class="folder-bar">
           <div class="breadcrumb">
@@ -203,7 +201,6 @@ index_html = """<!DOCTYPE html>
           </div>
         </div>
 
-        <!-- Folder-specific Upload Box -->
         <div class="folder-upload-box">
           <strong style="display:block; margin-bottom:8px;">
             <span id="folderUploadTitle">Images</span> ফোল্ডারে ফাইল আপলোড করুন
@@ -254,7 +251,7 @@ index_html = """<!DOCTYPE html>
     let idToken = "";
     let userEmail = "";
     let allFiles = [];
-    let currentView = "home"; // "home" | "folder"
+    let currentView = "home";
     let currentFolder = "";
     let folderHistory = [];
     let deferredPrompt = null;
@@ -270,7 +267,6 @@ index_html = """<!DOCTYPE html>
       if (btn) btn.classList.remove("hidden");
     });
 
-    // Handle Android/Browser Back button inside app without exiting
     window.addEventListener("popstate", (e) => {
       const state = e.state;
       if (!idToken) return;
@@ -569,9 +565,3 @@ index_html = """<!DOCTYPE html>
   </script>
 </body>
 </html>
-"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(index_html)
-
-print("Updated index.html")

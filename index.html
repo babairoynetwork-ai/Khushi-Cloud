@@ -248,6 +248,8 @@
       projectId: "khushi-cloud"
     };
 
+    const SESSION_KEY = "khushi_auth_session_v1";
+    const THEME_KEY = "khushi_theme_dark";
     const DEFAULT_FOLDERS = ["Images", "Videos", "Documents"];
     const FOLDER_META = {
       Images: { label: "Images", sub: "ছবি ও প্রিভিউ", badge: "IMG", color: "#2563eb", accept: "image/*" },
@@ -256,6 +258,8 @@
     };
 
     let idToken = "";
+    let refreshToken = "";
+    let tokenExpiry = 0;
     let userEmail = "";
     let allFiles = [];
     let currentView = "home";
@@ -292,8 +296,15 @@
       document.getElementById("installBtn").classList.add("hidden");
     }
 
+    function applySavedTheme() {
+      if (localStorage.getItem(THEME_KEY) === "1") {
+        document.body.classList.add("dark");
+      }
+    }
+
     function toggleDark() {
-      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.toggle("dark");
+      localStorage.setItem(THEME_KEY, isDark ? "1" : "0");
     }
 
     function escapeHtml(str) {
@@ -306,6 +317,81 @@
 
     function escapeJsAttr(str) {
       return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    function saveSession(session) {
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    }
+
+    function loadSavedSession() {
+      try {
+        return JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+      } catch {
+        return null;
+      }
+    }
+
+    function clearSavedSession() {
+      localStorage.removeItem(SESSION_KEY);
+    }
+
+    async function refreshIdTokenIfNeeded() {
+      if (!refreshToken) return false;
+      const now = Date.now();
+      if (idToken && tokenExpiry && now < tokenExpiry - 60000) {
+        return true;
+      }
+      const res = await fetch(
+        `https://securetoken.googleapis.com/v1/token?key=${FIREBASE_CONFIG.apiKey}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({
+            grant_type: "refresh_token",
+            refresh_token: refreshToken
+          })
+        }
+      );
+      const data = await res.json();
+      if (!res.ok || !data.id_token) {
+        return false;
+      }
+      idToken = data.id_token;
+      refreshToken = data.refresh_token || refreshToken;
+      tokenExpiry = Date.now() + (Number(data.expires_in || 3600) * 1000);
+      saveSession({
+        idToken,
+        refreshToken,
+        tokenExpiry,
+        email: userEmail
+      });
+      return true;
+    }
+
+    async function getAuthHeaders() {
+      await refreshIdTokenIfNeeded();
+      return idToken ? { Authorization: `Bearer ${idToken}` } : {};
+    }
+
+    function enterAppUI() {
+      document.getElementById("userLabel").textContent = userEmail || "User";
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+      document.getElementById("bottomNav").classList.remove("hidden");
+      loadFolders();
+
+      const hash = window.location.hash || "";
+      if (hash.startsWith("#folder-")) {
+        const folderFromHash = decodeURIComponent(hash.replace("#folder-", ""));
+        if (folderFromHash) {
+          showFolderView(folderFromHash, false);
+        } else {
+          showHomeView(false);
+        }
+      } else {
+        showHomeView(false);
+      }
+      fetchFiles();
     }
 
     async function login() {
@@ -328,22 +414,31 @@
         return;
       }
       idToken = data.idToken;
+      refreshToken = data.refreshToken || "";
+      tokenExpiry = Date.now() + (Number(data.expiresIn || 3600) * 1000);
       userEmail = data.email;
-      document.getElementById("userLabel").textContent = userEmail;
-      document.getElementById("loginView").classList.add("hidden");
-      document.getElementById("appView").classList.remove("hidden");
-      document.getElementById("bottomNav").classList.remove("hidden");
-      loadFolders();
-      showHomeView(true);
-      fetchFiles();
+
+      saveSession({
+        idToken,
+        refreshToken,
+        tokenExpiry,
+        email: userEmail
+      });
+
+      document.getElementById("passwordInput").value = "";
+      msg.textContent = "";
+      enterAppUI();
     }
 
     function logout() {
       idToken = "";
+      refreshToken = "";
+      tokenExpiry = 0;
       userEmail = "";
       allFiles = [];
       folderHistory = [];
       currentFolder = "";
+      clearSavedSession();
       document.getElementById("appView").classList.add("hidden");
       document.getElementById("bottomNav").classList.add("hidden");
       document.getElementById("loginView").classList.remove("hidden");
@@ -488,9 +583,10 @@
       fd.append("folder", folder);
 
       msg.textContent = `${folder} ফোল্ডারে আপলোড হচ্ছে...`;
+      const headers = await getAuthHeaders();
       const res = await fetch(`${WORKER_URL}/upload`, {
         method: "POST",
-        headers: { Authorization: `Bearer ${idToken}` },
+        headers,
         body: fd
       });
       const data = await res.json();
@@ -513,6 +609,7 @@
 
       const msg = document.getElementById("folderUploadMsg");
       msg.textContent = "ডিলিট হচ্ছে...";
+      const headers = await getAuthHeaders();
 
       const endpoints = [
         { url: `${WORKER_URL}/delete/${encodeURIComponent(fileId)}`, method: "DELETE" },
@@ -527,7 +624,7 @@
         try {
           const res = await fetch(ep.url, {
             method: ep.method,
-            headers: { Authorization: `Bearer ${idToken}` }
+            headers
           });
           if (res.ok) {
             deleted = true;
@@ -557,9 +654,9 @@
     }
 
     async function fetchFiles() {
-      const res = await fetch(`${WORKER_URL}/files`, {
-        headers: { Authorization: `Bearer ${idToken}` }
-      });
+      const headers = await getAuthHeaders();
+      const res = await fetch(`${WORKER_URL}/files`, { headers });
+      if (!res.ok) return;
       const data = await res.json();
       allFiles = data.files || [];
       renderFolderTiles();
@@ -626,6 +723,23 @@
     function closeModal() {
       document.getElementById("previewModal").classList.remove("open");
     }
+
+    (async function initSession() {
+      applySavedTheme();
+      const saved = loadSavedSession();
+      if (!saved || !saved.refreshToken) return;
+
+      idToken = saved.idToken || "";
+      refreshToken = saved.refreshToken;
+      tokenExpiry = saved.tokenExpiry || 0;
+      userEmail = saved.email || "";
+
+      enterAppUI();
+      const ok = await refreshIdTokenIfNeeded();
+      if (ok) {
+        fetchFiles();
+      }
+    })();
   </script>
 </body>
 </html>

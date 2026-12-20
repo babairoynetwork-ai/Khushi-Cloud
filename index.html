@@ -449,7 +449,7 @@
           <h3 style="margin-top:0;">Quick Upload</h3>
           <label>Target Folder</label>
           <select id="quickUploadFolder" style="margin-bottom:10px;"></select>
-          <input id="quickFileInput" type="file" style="margin-bottom:10px;" />
+          <input id="quickFileInput" type="file" multiple style="margin-bottom:10px;" />
           <button class="btn" style="width:100%;" onclick="uploadFile('quick')">Upload</button>
           <p id="quickUploadMsg" class="muted" style="margin-bottom:0;"></p>
         </div>
@@ -476,8 +476,8 @@
           <strong style="display:block; margin-bottom:8px;">
             <span id="folderUploadTitle">Office</span> ফোল্ডারে ফাইল আপলোড করুন
           </strong>
-          <input id="folderFileInput" type="file" style="margin-bottom:10px;" />
-          <button class="btn" style="width:100%;" onclick="uploadFile('folder')">এই ফোল্ডারে Upload করো</button>
+          <input id="folderFileInput" type="file" multiple style="margin-bottom:10px;" />
+          <button class="btn" style="width:100%;" onclick="uploadFile('folder')">এই ফোল্ডারে Upload করো (একাধিক ফাইল)</button>
           <p id="folderUploadMsg" class="muted" style="margin-bottom:0;"></p>
         </div>
 
@@ -758,6 +758,7 @@
         showHomeView(false);
       }
       fetchFiles();
+      syncFoldersFromWorker();
     }
 
     async function login() {
@@ -826,6 +827,40 @@
       return DEFAULT_FOLDERS.slice();
     }
 
+    
+    // Cloudflare Worker KV folder sync
+    let folderSyncTimer = null;
+    async function syncFoldersFromWorker() {
+      try {
+        const headers = await getAuthHeaders();
+        if (!headers.Authorization) return;
+        const res = await fetch(`${WORKER_URL}/folders`, { headers });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.folders) && data.folders.length) {
+          saveFolders(data.folders);
+          populateFolderSelects(currentFolderPath);
+          renderHome();
+          if (currentView === "folder") renderFolderViewContent();
+        }
+      } catch {}
+    }
+
+    function pushFoldersToWorker(folders) {
+      clearTimeout(folderSyncTimer);
+      folderSyncTimer = setTimeout(async () => {
+        try {
+          const headers = await getAuthHeaders();
+          if (!headers.Authorization) return;
+          await fetch(`${WORKER_URL}/folders`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json", ...headers },
+            body: JSON.stringify({ folders })
+          });
+        } catch {}
+      }, 250);
+    }
+
     function saveFolders(folders) {
       const clean = [];
       const seen = new Set();
@@ -838,6 +873,7 @@
         clean.push(n);
       }
       localStorage.setItem(FOLDERS_KEY, JSON.stringify(clean));
+      pushFoldersToWorker(clean);
     }
 
     function ensureFolderExists(path, color = "blue") {
@@ -1407,29 +1443,49 @@
       const folder = normalizePath(isFolder ? (currentFolderPath || "Documents") : (document.getElementById("quickUploadFolder").value || "Documents"));
       const msg = document.getElementById(isFolder ? "folderUploadMsg" : "quickUploadMsg");
 
-      if (!input.files.length) {
-        msg.textContent = "আগে একটি ফাইল সিলেক্ট করুন";
+      const files = Array.from(input.files || []);
+      if (!files.length) {
+        msg.textContent = "আগে এক বা একাধিক ফাইল সিলেক্ট করুন";
         return;
       }
 
-      const file = input.files[0];
-      const fd = new FormData();
-      fd.append("file", file);
-      fd.append("folder", folder);
-
-      msg.textContent = `${folder} ফোল্ডারে আপলোড হচ্ছে...`;
       const headers = await getAuthHeaders();
-      const res = await fetch(`${WORKER_URL}/upload`, { method: "POST", headers, body: fd });
-      const data = await res.json();
-      if (!res.ok) {
-        msg.textContent = data.error || "Upload failed";
-        return;
+      let successCount = 0;
+      const failedNames = [];
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        msg.textContent = `${folder} ফোল্ডারে আপলোড হচ্ছে (${i + 1}/${files.length}): ${file.name}...`;
+
+        const fd = new FormData();
+        fd.append("file", file);
+        fd.append("folder", folder);
+
+        try {
+          const res = await fetch(`${WORKER_URL}/upload`, { method: "POST", headers, body: fd });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            failedNames.push(`${file.name} (${data.error || res.status})`);
+            continue;
+          }
+          successCount++;
+          ensureFolderExists(folder);
+        } catch (err) {
+          failedNames.push(`${file.name} (${err.message || "Network error"})`);
+        }
       }
-      ensureFolderExists(folder);
-      msg.textContent = `আপলোড সফল (${folder}): ${file.name}`;
-      input.value = "";
-      await fetchFiles();
-      if (!isFolder) openFolder(folder);
+
+      if (successCount > 0) {
+        msg.textContent = failedNames.length
+          ? `${successCount}/${files.length}টি ফাইল আপলোড হয়েছে। ব্যর্থ: ${failedNames.join(", ")}`
+          : `${successCount}টি ফাইল সফলভাবে আপলোড হয়েছে (${folder})!`;
+        input.value = "";
+        await fetchFiles();
+        syncFoldersFromWorker();
+        if (!isFolder) openFolder(folder);
+      } else {
+        msg.textContent = `আপলোড ব্যর্থ: ${failedNames.join(", ")}`;
+      }
     }
 
     async function deleteFile(fileId, fileName) {
@@ -1549,6 +1605,7 @@
       userEmail = saved.email || "";
       enterAppUI();
       if (await refreshIdTokenIfNeeded()) fetchFiles();
+      syncFoldersFromWorker();
     })();
   </script>
 </body>

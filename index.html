@@ -9,14 +9,19 @@
   <link rel="icon" href="./icon-192.png" />
   <style>
     :root {
-      --bg: #eef2f5;
+      --bg: #f4f6f9;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #e2e8f0;
-      --accent: #0f766e;
+      --border: #e5e7eb;
+      --pill-bg: #eef2f6;
+      --pill-active-bg: #0f172a;
+      --pill-active-text: #ffffff;
+      --accent: #2563eb;
+      --teal: #14b8a6;
+      --pink: #fb7185;
       --danger: #dc2626;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
     }
     body.dark {
       --bg: #0b1220;
@@ -24,9 +29,14 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --border: #24324a;
-      --accent: #14b8a6;
+      --pill-bg: #1e293b;
+      --pill-active-bg: #f1f5f9;
+      --pill-active-text: #0f172a;
+      --accent: #3b82f6;
+      --teal: #2dd4bf;
+      --pink: #f43f5e;
       --danger: #ef4444;
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; }
     body {
@@ -34,85 +44,222 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 88px;
+      padding-bottom: 92px;
     }
-    .wrap { max-width: 780px; margin: 0 auto; padding: 14px; }
+    .wrap { max-width: 540px; margin: 0 auto; padding: 14px 16px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 16px;
       box-shadow: var(--shadow);
       margin-bottom: 12px;
     }
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    .cloud-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 2px 10px;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .mini-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       flex-wrap: wrap;
     }
     .pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 12px; border-radius: 999px;
-      background: var(--bg); border: 1px solid var(--border);
-      font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
     }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
-    .header-card { text-align: center; padding: 18px; }
-    .header-card h1 { margin: 4px 0 0; font-size: 22px; }
-    .muted { color: var(--muted); font-size: 13px; }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; }
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 12px;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .filter-chip {
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--pill-bg);
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-chip.active {
+      background: var(--pill-active-bg);
+      color: var(--pill-active-text);
+    }
+    .search-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
     input, select {
-      width: 100%; padding: 11px 12px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text);
-      font-size: 14px; margin-bottom: 10px;
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
     }
     .btn {
-      border: 0; border-radius: 12px; padding: 10px 14px; font-weight: 600;
-      cursor: pointer; background: var(--accent); color: #fff; font-size: 14px;
+      border: 0;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
     }
-    .btn.secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .tile {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      padding: 18px 12px; text-align: center; box-shadow: var(--shadow); cursor: pointer;
+    .btn.secondary {
+      background: var(--pill-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
-    .icon-box {
-      width: 48px; height: 48px; margin: 0 auto 10px; border-radius: 14px;
-      display: grid; place-items: center; color: #fff; font-size: 18px; font-weight: 700;
+    .folder-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
     }
+    .folder-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 16px 16px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.12s ease;
+    }
+    .folder-card:active { transform: scale(0.98); }
+    .folder-svg {
+      width: 58px;
+      height: 44px;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .folder-name {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .folder-count {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .row > * { flex: 1; }
     .folder-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      flex-wrap: wrap; margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
     .breadcrumb {
-      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-      font-size: 14px; font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 800;
     }
     .breadcrumb button {
-      background: none; border: 0; color: var(--accent); font-weight: 700;
-      cursor: pointer; padding: 2px 4px; font-size: 14px;
+      background: none;
+      border: 0;
+      color: var(--accent);
+      font-weight: 800;
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 15px;
     }
     .folder-upload-box {
-      border: 1.5px dashed var(--accent);
+      border: 1.5px dashed var(--border);
       background: var(--bg);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 12px;
       margin-bottom: 14px;
     }
-    .files-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 12px; }
+    .files-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
     .file-card {
-      border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--card);
     }
     .file-thumb {
-      width: 100%; height: 135px; object-fit: cover; display: block; background: #0f172a; cursor: pointer;
+      width: 100%;
+      height: 128px;
+      object-fit: cover;
+      display: block;
+      background: #0f172a;
+      cursor: pointer;
     }
     .file-meta { padding: 10px; }
-    .file-name { font-size: 13px; font-weight: 600; word-break: break-word; margin-bottom: 8px; }
-    .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .row > * { flex: 1; }
+    .file-name { font-size: 12px; font-weight: 700; word-break: break-word; margin-bottom: 8px; }
     .link-btn {
-      display: inline-block; text-align: center; text-decoration: none;
-      padding: 7px 8px; border-radius: 10px; font-size: 12px; font-weight: 600;
-      background: var(--card); color: var(--text); border: 1px solid var(--border); cursor: pointer;
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      padding: 6px 7px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--pill-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      cursor: pointer;
     }
     .link-btn.danger {
       background: var(--danger);
@@ -120,24 +267,44 @@
       border-color: var(--danger);
     }
     .bottom-nav {
-      position: fixed; left: 0; right: 0; bottom: 0;
-      background: var(--card); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 4px; z-index: 20;
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 4px;
+      z-index: 20;
     }
     .nav-btn {
-      background: none; border: 0; color: var(--muted); font-size: 12px;
-      font-weight: 600; cursor: pointer; padding: 6px 4px;
+      background: none;
+      border: 0;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 4px;
     }
     .nav-btn.active { color: var(--accent); }
     .modal {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.78);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
     }
     .modal.open { display: flex; }
     .modal-box {
-      background: var(--card); border-radius: 16px; padding: 14px; max-width: 92vw; max-height: 90vh;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 14px;
+      max-width: 92vw;
+      max-height: 90vh;
     }
-    .modal-box img { max-width: 100%; max-height: 74vh; border-radius: 10px; display: block; }
+    .modal-box img { max-width: 100%; max-height: 74vh; border-radius: 12px; display: block; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -147,51 +314,60 @@
       <h2 style="margin-top:0;">Khushi Cloud Login</h2>
       <p class="muted">ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন</p>
       <label>Email</label>
-      <input id="emailInput" type="email" value="babairoy9407@gmail.com" />
+      <input id="emailInput" type="email" value="babairoy9407@gmail.com" style="margin-bottom:10px;" />
       <label>Password</label>
-      <input id="passwordInput" type="password" placeholder="Password" />
+      <input id="passwordInput" type="password" placeholder="Password" style="margin-bottom:12px;" />
       <button class="btn" style="width:100%;" onclick="login()">Sign In</button>
       <p id="loginMsg" class="muted"></p>
     </section>
 
     <section id="appView" class="hidden">
-      <div class="card topbar">
-        <div class="row" style="flex:0 0 auto;">
-          <button class="pill" onclick="goHome()">Home</button>
-          <span class="pill"><span class="dot"></span><span id="userLabel">User</span></span>
+      <div class="cloud-header">
+        <div class="brand-left">
+          <svg width="30" height="24" viewBox="0 0 64 50" fill="none" aria-hidden="true">
+            <path d="M4 10C4 7.2 6.2 5 9 5H24L29 11H55C57.8 11 60 13.2 60 16V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V10Z" fill="#2563eb"/>
+            <path d="M2 18C2 15.8 3.8 14 6 14H58C60.2 14 62 15.8 62 18V41C62 43.8 59.8 46 57 46H7C4.2 46 2 43.8 2 41V18Z" fill="#3b82f6"/>
+          </svg>
+          <h1 class="brand-title">Khushi Cloud</h1>
         </div>
-        <div class="row" style="flex:0 0 auto;">
-          <button class="pill" onclick="toggleDark()">Dark</button>
-          <button class="pill hidden" id="installBtn" onclick="installPWA()">Install</button>
-          <span class="pill">Synced</span>
-          <button class="pill" onclick="logout()">Logout</button>
-        </div>
+        <button class="icon-btn" onclick="toggleSearch()" title="Search">🔍</button>
       </div>
 
-      <div class="card header-card">
-        <div class="muted">PRIVATE STORAGE</div>
-        <h1>Khushi Cloud</h1>
+      <div class="mini-actions" style="margin-bottom:10px;">
+        <span class="pill"><span class="dot"></span><span id="userLabel">User</span></span>
+        <button class="pill" onclick="toggleDark()">Dark</button>
+        <button class="pill hidden" id="installBtn" onclick="installPWA()">Install</button>
+        <button class="pill" onclick="openCreateFolderModal()">+ Folder</button>
+        <button class="pill" onclick="logout()">Logout</button>
+      </div>
+
+      <div id="searchWrap" class="search-box hidden">
+        <input id="searchInput" type="text" placeholder="ফাইল বা ফোল্ডার খুঁজুন..." oninput="renderHome()" />
+        <button class="btn secondary" onclick="clearSearch()">Clear</button>
+      </div>
+
+      <div class="filter-row" id="filterRow">
+        <button class="filter-chip active" data-filter="all" onclick="setFilter('all')">All</button>
+        <button class="filter-chip" data-filter="photos" onclick="setFilter('photos')">Photos</button>
+        <button class="filter-chip" data-filter="videos" onclick="setFilter('videos')">Videos</button>
+        <button class="filter-chip" data-filter="docs" onclick="setFilter('docs')">Docs</button>
       </div>
 
       <div id="homeView">
-        <div class="card">
-          <label>Quick Folder Switch / Create</label>
-          <select id="folderSelect" onchange="openFolder(this.value)"></select>
-          <div class="row">
-            <input id="newFolderInput" type="text" placeholder="নতুন ফোল্ডারের নাম (যেমন: Family)" style="margin:0;" />
-            <button class="btn secondary" style="flex:0 0 auto;" onclick="addFolder()">+ Folder</button>
-          </div>
-        </div>
+        <div id="folderGrid" class="folder-grid"></div>
 
-        <div id="folderTiles" class="grid-2" style="margin-bottom:12px;"></div>
+        <div id="filteredFilesCard" class="card hidden">
+          <h3 style="margin-top:0;" id="filteredTitle">Matching Files</h3>
+          <div id="filteredFilesGrid" class="files-list"></div>
+        </div>
 
         <div class="card">
           <h3 style="margin-top:0;">Quick Upload</h3>
           <label>Target Folder</label>
-          <select id="quickUploadFolder"></select>
-          <input id="quickFileInput" type="file" />
-          <button class="btn" onclick="uploadFile('quick')">Upload</button>
-          <p id="quickUploadMsg" class="muted"></p>
+          <select id="quickUploadFolder" style="margin-bottom:10px;"></select>
+          <input id="quickFileInput" type="file" style="margin-bottom:10px;" />
+          <button class="btn" style="width:100%;" onclick="uploadFile('quick')">Upload</button>
+          <p id="quickUploadMsg" class="muted" style="margin-bottom:0;"></p>
         </div>
       </div>
 
@@ -200,7 +376,7 @@
           <div class="breadcrumb">
             <button onclick="goHome()">← Home</button>
             <span>/</span>
-            <span id="activeFolderName">Images</span>
+            <span id="activeFolderName">Office</span>
           </div>
           <div class="row" style="flex:0 0 auto;">
             <button class="btn secondary" onclick="goBackFolder()">Back</button>
@@ -210,12 +386,10 @@
 
         <div class="folder-upload-box">
           <strong style="display:block; margin-bottom:8px;">
-            <span id="folderUploadTitle">Images</span> ফোল্ডারে ফাইল আপলোড করুন
+            <span id="folderUploadTitle">Office</span> ফোল্ডারে ফাইল আপলোড করুন
           </strong>
-          <input id="folderFileInput" type="file" />
-          <div class="row">
-            <button class="btn" onclick="uploadFile('folder')">এই ফোল্ডারে Upload করো</button>
-          </div>
+          <input id="folderFileInput" type="file" style="margin-bottom:10px;" />
+          <button class="btn" style="width:100%;" onclick="uploadFile('folder')">এই ফোল্ডারে Upload করো</button>
           <p id="folderUploadMsg" class="muted" style="margin-bottom:0;"></p>
         </div>
 
@@ -224,9 +398,27 @@
     </section>
   </div>
 
+  <div id="folderModal" class="modal" onclick="closeFolderModal()">
+    <div class="modal-box" style="width:min(92vw, 380px);" onclick="event.stopPropagation()">
+      <h3 style="margin-top:0;">নতুন ফোল্ডার</h3>
+      <label>Folder Name</label>
+      <input id="newFolderInput" type="text" placeholder="যেমন: Eid 2026, Drama" style="margin-bottom:10px;" />
+      <label>Color</label>
+      <select id="newFolderColor" style="margin-bottom:12px;">
+        <option value="blue">Blue</option>
+        <option value="teal">Teal</option>
+        <option value="pink">Pink</option>
+      </select>
+      <div class="row">
+        <button class="btn secondary" onclick="closeFolderModal()">Cancel</button>
+        <button class="btn" onclick="addFolder()">Create</button>
+      </div>
+    </div>
+  </div>
+
   <nav id="bottomNav" class="bottom-nav hidden">
     <button class="nav-btn active" id="navHome" onclick="goHome()">Home</button>
-    <button class="nav-btn" id="navFolders" onclick="openFolder(currentFolder || 'Images')">Folders</button>
+    <button class="nav-btn" id="navFolders" onclick="openFolder(currentFolder || 'Office')">Folders</button>
     <button class="nav-btn" id="navUpload" onclick="focusFolderUpload()">Upload</button>
     <button class="nav-btn" onclick="logout()">Logout</button>
   </nav>
@@ -234,7 +426,7 @@
   <div id="previewModal" class="modal" onclick="closeModal()">
     <div class="modal-box" onclick="event.stopPropagation()">
       <img id="previewImg" src="" alt="Preview" />
-      <div class="topbar" style="margin-top:10px;">
+      <div class="cloud-header" style="padding:10px 0 0;">
         <span id="previewTitle" class="muted"></span>
         <button class="btn secondary" onclick="closeModal()">Close</button>
       </div>
@@ -250,11 +442,21 @@
 
     const SESSION_KEY = "khushi_auth_session_v1";
     const THEME_KEY = "khushi_theme_dark";
-    const DEFAULT_FOLDERS = ["Images", "Videos", "Documents"];
-    const FOLDER_META = {
-      Images: { label: "Images", sub: "ছবি ও প্রিভিউ", badge: "IMG", color: "#2563eb", accept: "image/*" },
-      Videos: { label: "Videos", sub: "ভিডিও ফাইল", badge: "VID", color: "#dc2626", accept: "video/*" },
-      Documents: { label: "Documents", sub: "PDF ও ডকুমেন্ট", badge: "DOC", color: "#475569", accept: ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip" }
+    const FOLDERS_KEY = "khushi_folders_v2";
+
+    const DEFAULT_FOLDERS = [
+      { name: "Office", color: "blue", typeLabel: "files" },
+      { name: "Family", color: "teal", typeLabel: "photos" },
+      { name: "Movies", color: "pink", typeLabel: "videos" },
+      { name: "Documents", color: "blue", typeLabel: "files" },
+      { name: "Eid 2026", color: "teal", typeLabel: "photos" },
+      { name: "Drama", color: "pink", typeLabel: "videos" }
+    ];
+
+    const COLOR_MAP = {
+      blue: { back: "#1d4ed8", front: "#3b82f6" },
+      teal: { back: "#0f766e", front: "#14b8a6" },
+      pink: { back: "#e11d48", front: "#fb7185" }
     };
 
     let idToken = "";
@@ -262,6 +464,7 @@
     let tokenExpiry = 0;
     let userEmail = "";
     let allFiles = [];
+    let currentFilter = "all";
     let currentView = "home";
     let currentFolder = "";
     let folderHistory = [];
@@ -353,18 +556,11 @@
         }
       );
       const data = await res.json();
-      if (!res.ok || !data.id_token) {
-        return false;
-      }
+      if (!res.ok || !data.id_token) return false;
       idToken = data.id_token;
       refreshToken = data.refresh_token || refreshToken;
       tokenExpiry = Date.now() + (Number(data.expires_in || 3600) * 1000);
-      saveSession({
-        idToken,
-        refreshToken,
-        tokenExpiry,
-        email: userEmail
-      });
+      saveSession({ idToken, refreshToken, tokenExpiry, email: userEmail });
       return true;
     }
 
@@ -378,7 +574,7 @@
       document.getElementById("loginView").classList.add("hidden");
       document.getElementById("appView").classList.remove("hidden");
       document.getElementById("bottomNav").classList.remove("hidden");
-      loadFolders();
+      populateFolderSelects();
 
       const hash = window.location.hash || "";
       if (hash.startsWith("#folder-")) {
@@ -417,14 +613,7 @@
       refreshToken = data.refreshToken || "";
       tokenExpiry = Date.now() + (Number(data.expiresIn || 3600) * 1000);
       userEmail = data.email;
-
-      saveSession({
-        idToken,
-        refreshToken,
-        tokenExpiry,
-        email: userEmail
-      });
-
+      saveSession({ idToken, refreshToken, tokenExpiry, email: userEmail });
       document.getElementById("passwordInput").value = "";
       msg.textContent = "";
       enterAppUI();
@@ -444,57 +633,128 @@
       document.getElementById("loginView").classList.remove("hidden");
     }
 
-    function getCustomFolders() {
-      return JSON.parse(localStorage.getItem("khushi_folders") || "[]");
+    function getFolders() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(FOLDERS_KEY) || "null");
+        if (Array.isArray(saved) && saved.length) return saved;
+      } catch {}
+      localStorage.setItem(FOLDERS_KEY, JSON.stringify(DEFAULT_FOLDERS));
+      return DEFAULT_FOLDERS;
     }
 
-    function getAllFolders() {
-      return [...DEFAULT_FOLDERS, ...getCustomFolders()];
-    }
-
-    function loadFolders() {
-      const folders = getAllFolders();
-      const select = document.getElementById("folderSelect");
+    function populateFolderSelects() {
+      const folders = getFolders();
       const quickSelect = document.getElementById("quickUploadFolder");
-      const options = folders.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join("");
-      select.innerHTML = `<option value="">-- ফোল্ডার বেছে নিন --</option>` + options;
-      quickSelect.innerHTML = options;
-      renderFolderTiles();
+      quickSelect.innerHTML = folders
+        .map(f => `<option value="${escapeHtml(f.name)}">${escapeHtml(f.name)}</option>`)
+        .join("");
     }
 
-    function renderFolderTiles() {
-      const folders = getAllFolders();
-      const tilesEl = document.getElementById("folderTiles");
-      tilesEl.innerHTML = folders.map(f => {
-        const meta = FOLDER_META[f] || {
-          label: f,
-          sub: "Custom Folder",
-          badge: f.slice(0, 3).toUpperCase(),
-          color: "#0f766e"
-        };
-        const count = countFilesInFolder(f);
-        return `
-          <div class="tile" onclick="openFolder('${escapeJsAttr(f)}')">
-            <div class="icon-box" style="background:${meta.color};">${escapeHtml(meta.badge)}</div>
-            <strong>${escapeHtml(meta.label)}</strong>
-            <div class="muted">${escapeHtml(meta.sub)} (${count})</div>
-          </div>
-        `;
-      }).join("");
+    function openCreateFolderModal() {
+      document.getElementById("folderModal").classList.add("open");
+      document.getElementById("newFolderInput").focus();
+    }
+
+    function closeFolderModal() {
+      document.getElementById("folderModal").classList.remove("open");
     }
 
     function addFolder() {
       const input = document.getElementById("newFolderInput");
+      const color = document.getElementById("newFolderColor").value || "blue";
       const name = input.value.trim();
       if (!name) return;
-      const custom = getCustomFolders();
-      if (!DEFAULT_FOLDERS.includes(name) && !custom.includes(name)) {
-        custom.push(name);
-        localStorage.setItem("khushi_folders", JSON.stringify(custom));
+      const folders = getFolders();
+      if (!folders.some(f => f.name.toLowerCase() === name.toLowerCase())) {
+        folders.push({ name, color, typeLabel: "files" });
+        localStorage.setItem(FOLDERS_KEY, JSON.stringify(folders));
       }
       input.value = "";
-      loadFolders();
+      closeFolderModal();
+      populateFolderSelects();
+      renderHome();
       openFolder(name);
+    }
+
+    function toggleSearch() {
+      const wrap = document.getElementById("searchWrap");
+      wrap.classList.toggle("hidden");
+      if (!wrap.classList.contains("hidden")) {
+        document.getElementById("searchInput").focus();
+      }
+    }
+
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      renderHome();
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll(".filter-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === filter);
+      });
+      renderHome();
+    }
+
+    function classifyFile(f) {
+      const mime = (f.mimeType || "").toLowerCase();
+      if (mime.startsWith("image/")) return "photos";
+      if (mime.startsWith("video/")) return "videos";
+      return "docs";
+    }
+
+    function countFilesInFolder(folderName) {
+      return allFiles.filter(f => {
+        const matchFolder = (f.folder || "Documents") === folderName;
+        if (!matchFolder) return false;
+        if (currentFilter === "all") return true;
+        return classifyFile(f) === currentFilter;
+      }).length;
+    }
+
+    function folderSvg(colorKey) {
+      const c = COLOR_MAP[colorKey] || COLOR_MAP.blue;
+      return `
+        <svg class="folder-svg" viewBox="0 0 64 50" fill="none" aria-hidden="true">
+          <path d="M4 10C4 7.2 6.2 5 9 5H24L29 11H55C57.8 11 60 13.2 60 16V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V10Z" fill="${c.back}"/>
+          <path d="M2 18C2 15.8 3.8 14 6 14H58C60.2 14 62 15.8 62 18V41C62 43.8 59.8 46 57 46H7C4.2 46 2 43.8 2 41V18Z" fill="${c.front}"/>
+        </svg>
+      `;
+    }
+
+    function renderHome() {
+      const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const folders = getFolders().filter(f => !query || f.name.toLowerCase().includes(query));
+      const grid = document.getElementById("folderGrid");
+
+      grid.innerHTML = folders.map(f => {
+        const count = countFilesInFolder(f.name);
+        const unit = currentFilter === "photos" ? "photos" : currentFilter === "videos" ? "videos" : (f.typeLabel || "files");
+        return `
+          <div class="folder-card" onclick="openFolder('${escapeJsAttr(f.name)}')">
+            ${folderSvg(f.color)}
+            <div class="folder-name">${escapeHtml(f.name)}</div>
+            <div class="folder-count">${count.toLocaleString()} ${unit}</div>
+          </div>
+        `;
+      }).join("");
+
+      const matchingFiles = allFiles.filter(f => {
+        const filterOk = currentFilter === "all" || classifyFile(f) === currentFilter;
+        const searchOk = !query || (f.name || "").toLowerCase().includes(query);
+        return (currentFilter !== "all" || query) && filterOk && searchOk;
+      });
+
+      const card = document.getElementById("filteredFilesCard");
+      const list = document.getElementById("filteredFilesGrid");
+      if (matchingFiles.length) {
+        card.classList.remove("hidden");
+        document.getElementById("filteredTitle").textContent = `Files (${matchingFiles.length})`;
+        list.innerHTML = matchingFiles.map(renderFileCardHtml).join("");
+      } else {
+        card.classList.add("hidden");
+      }
     }
 
     function openFolder(folder) {
@@ -523,12 +783,9 @@
       currentView = "home";
       document.getElementById("homeView").classList.remove("hidden");
       document.getElementById("folderView").classList.add("hidden");
-      document.getElementById("folderSelect").value = "";
       setActiveNav("navHome");
-      renderFolderTiles();
-      if (pushHistory) {
-        history.pushState({ view: "home" }, "", "#home");
-      }
+      renderHome();
+      if (pushHistory) history.pushState({ view: "home" }, "", "#home");
     }
 
     function showFolderView(folder, pushHistory) {
@@ -539,20 +796,14 @@
       document.getElementById("activeFolderName").textContent = folder;
       document.getElementById("folderUploadTitle").textContent = folder;
       document.getElementById("folderUploadMsg").textContent = "";
-
-      const fileInput = document.getElementById("folderFileInput");
-      fileInput.value = "";
-      fileInput.accept = FOLDER_META[folder]?.accept || "";
-
+      document.getElementById("folderFileInput").value = "";
       setActiveNav("navFolders");
       renderFiles();
-      if (pushHistory) {
-        history.pushState({ view: "folder", folder }, "", `#folder-${encodeURIComponent(folder)}`);
-      }
+      if (pushHistory) history.pushState({ view: "folder", folder }, "", `#folder-${encodeURIComponent(folder)}`);
     }
 
     function focusFolderUpload() {
-      const target = currentFolder || "Images";
+      const target = currentFolder || "Office";
       showFolderView(target, true);
       setActiveNav("navUpload");
       document.getElementById("folderFileInput").focus();
@@ -565,12 +816,10 @@
     }
 
     async function uploadFile(source) {
-      const isFolderSource = source === "folder";
-      const input = document.getElementById(isFolderSource ? "folderFileInput" : "quickFileInput");
-      const folder = isFolderSource
-        ? (currentFolder || "Images")
-        : (document.getElementById("quickUploadFolder").value || "Images");
-      const msg = document.getElementById(isFolderSource ? "folderUploadMsg" : "quickUploadMsg");
+      const isFolder = source === "folder";
+      const input = document.getElementById(isFolder ? "folderFileInput" : "quickFileInput");
+      const folder = isFolder ? (currentFolder || "Office") : (document.getElementById("quickUploadFolder").value || "Office");
+      const msg = document.getElementById(isFolder ? "folderUploadMsg" : "quickUploadMsg");
 
       if (!input.files.length) {
         msg.textContent = "আগে একটি ফাইল সিলেক্ট করুন";
@@ -584,11 +833,7 @@
 
       msg.textContent = `${folder} ফোল্ডারে আপলোড হচ্ছে...`;
       const headers = await getAuthHeaders();
-      const res = await fetch(`${WORKER_URL}/upload`, {
-        method: "POST",
-        headers,
-        body: fd
-      });
+      const res = await fetch(`${WORKER_URL}/upload`, { method: "POST", headers, body: fd });
       const data = await res.json();
       if (!res.ok) {
         msg.textContent = data.error || "Upload failed";
@@ -597,15 +842,12 @@
       msg.textContent = `আপলোড সফল (${folder}): ${file.name}`;
       input.value = "";
       await fetchFiles();
-      if (!isFolderSource) {
-        openFolder(folder);
-      }
+      if (!isFolder) openFolder(folder);
     }
 
     async function deleteFile(fileId, fileName) {
       if (!fileId) return;
-      const ok = confirm(`"${fileName}" ফাইলটি স্থায়ীভাবে ডিলিট করতে চান? ডেটাবেস থেকে এটি মুছে যাবে।`);
-      if (!ok) return;
+      if (!confirm(`"${fileName}" ফাইলটি স্থায়ীভাবে ডিলিট করতে চান?`)) return;
 
       const msg = document.getElementById("folderUploadMsg");
       msg.textContent = "ডিলিট হচ্ছে...";
@@ -619,17 +861,10 @@
 
       let deleted = false;
       let lastError = "Delete failed";
-
       for (const ep of endpoints) {
         try {
-          const res = await fetch(ep.url, {
-            method: ep.method,
-            headers
-          });
-          if (res.ok) {
-            deleted = true;
-            break;
-          }
+          const res = await fetch(ep.url, { method: ep.method, headers });
+          if (res.ok) { deleted = true; break; }
           const data = await res.json().catch(() => ({}));
           if (res.status !== 404 && res.status !== 405) {
             lastError = data.error || `Delete failed (${res.status})`;
@@ -648,7 +883,7 @@
 
       allFiles = allFiles.filter(f => String(f.id) !== String(fileId));
       msg.textContent = `"${fileName}" ডিলিট হয়েছে।`;
-      renderFolderTiles();
+      renderHome();
       renderFiles();
       fetchFiles().catch(() => {});
     }
@@ -659,59 +894,44 @@
       if (!res.ok) return;
       const data = await res.json();
       allFiles = data.files || [];
-      renderFolderTiles();
-      if (currentView === "folder") {
-        renderFiles();
-      }
+      renderHome();
+      if (currentView === "folder") renderFiles();
     }
 
-    function fileMatchesFolder(f, folder) {
-      if (f.folder) return f.folder === folder;
-      const mime = f.mimeType || "";
-      if (folder === "Images") return mime.startsWith("image/");
-      if (folder === "Videos") return mime.startsWith("video/");
-      if (folder === "Documents") return !mime.startsWith("image/") && !mime.startsWith("video/");
-      return false;
-    }
-
-    function countFilesInFolder(folder) {
-      return allFiles.filter(f => fileMatchesFolder(f, folder)).length;
+    function renderFileCardHtml(f) {
+      const isImg = (f.mimeType || "").startsWith("image/");
+      const previewUrl = `${WORKER_URL}/file?file_id=${encodeURIComponent(f.id)}`;
+      const dlUrl = `${WORKER_URL}/download/${encodeURIComponent(f.id)}`;
+      const safeName = escapeHtml(f.name);
+      const safeJsName = escapeJsAttr(f.name);
+      const safeId = escapeJsAttr(f.id);
+      return `
+        <div class="file-card">
+          ${isImg
+            ? `<img class="file-thumb" src="${previewUrl}" alt="${safeName}" onclick="openPreview('${escapeJsAttr(previewUrl)}', '${safeJsName}')" />`
+            : `<div class="file-thumb" style="display:grid;place-items:center;color:#fff;font-weight:700;">${escapeHtml((f.mimeType || "FILE").split("/")[0].toUpperCase())}</div>`
+          }
+          <div class="file-meta">
+            <div class="file-name">${safeName}</div>
+            <div class="row">
+              ${isImg ? `<button class="link-btn" onclick="openPreview('${escapeJsAttr(previewUrl)}', '${safeJsName}')">Preview</button>` : ""}
+              <a class="link-btn" href="${dlUrl}" target="_blank" rel="noopener">Download</a>
+              <button class="link-btn danger" onclick="deleteFile('${safeId}', '${safeJsName}')">Delete</button>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     function renderFiles() {
-      const folder = currentFolder || "Images";
+      const folder = currentFolder || "Office";
       const grid = document.getElementById("filesGrid");
-      const filtered = allFiles.filter(f => fileMatchesFolder(f, folder));
-
+      const filtered = allFiles.filter(f => (f.folder || "Documents") === folder);
       if (!filtered.length) {
         grid.innerHTML = `<p class="muted">এই ফোল্ডারে কোনো ফাইল নেই। উপরের বক্স থেকে ফাইল আপলোড করুন।</p>`;
         return;
       }
-
-      grid.innerHTML = filtered.map(f => {
-        const isImg = (f.mimeType || "").startsWith("image/");
-        const previewUrl = `${WORKER_URL}/file?file_id=${encodeURIComponent(f.id)}`;
-        const dlUrl = `${WORKER_URL}/download/${encodeURIComponent(f.id)}`;
-        const safeName = escapeHtml(f.name);
-        const safeJsName = escapeJsAttr(f.name);
-        const safeId = escapeJsAttr(f.id);
-        return `
-          <div class="file-card">
-            ${isImg
-              ? `<img class="file-thumb" src="${previewUrl}" alt="${safeName}" onclick="openPreview('${escapeJsAttr(previewUrl)}', '${safeJsName}')" />`
-              : `<div class="file-thumb" style="display:grid;place-items:center;color:#fff;font-weight:700;">${escapeHtml((f.mimeType || "FILE").split("/")[0].toUpperCase())}</div>`
-            }
-            <div class="file-meta">
-              <div class="file-name">${safeName}</div>
-              <div class="row">
-                ${isImg ? `<button class="link-btn" onclick="openPreview('${escapeJsAttr(previewUrl)}', '${safeJsName}')">Preview</button>` : ""}
-                <a class="link-btn" href="${dlUrl}" target="_blank" rel="noopener">Download</a>
-                <button class="link-btn danger" onclick="deleteFile('${safeId}', '${safeJsName}')">Delete</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
+      grid.innerHTML = filtered.map(renderFileCardHtml).join("");
     }
 
     function openPreview(url, name) {
@@ -728,17 +948,12 @@
       applySavedTheme();
       const saved = loadSavedSession();
       if (!saved || !saved.refreshToken) return;
-
       idToken = saved.idToken || "";
       refreshToken = saved.refreshToken;
       tokenExpiry = saved.tokenExpiry || 0;
       userEmail = saved.email || "";
-
       enterAppUI();
-      const ok = await refreshIdTokenIfNeeded();
-      if (ok) {
-        fetchFiles();
-      }
+      if (await refreshIdTokenIfNeeded()) fetchFiles();
     })();
   </script>
 </body>

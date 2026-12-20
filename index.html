@@ -331,6 +331,23 @@
       gap: 8px;
       margin-top: 12px;
     }
+    .backup-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .backup-item {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -364,6 +381,7 @@
         <button class="pill" onclick="toggleDark()">Dark</button>
         <button class="pill hidden" id="installBtn" onclick="installPWA()">Install</button>
         <button class="pill" onclick="openCreateFolderModal()">+ Folder</button>
+        <button class="pill" onclick="openBackupModal()">Backup</button>
         <button class="pill" onclick="logout()">Logout</button>
       </div>
 
@@ -422,6 +440,23 @@
         <div id="filesGrid" class="files-list"></div>
       </div>
     </section>
+  </div>
+
+  <!-- Backup & Restore Modal -->
+  <div id="backupModal" class="modal" onclick="closeBackupModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 style="margin-top:0;">Backup & Restore</h3>
+      <p class="muted" style="margin-top:0;">ফোল্ডার, থিম ও ফাইলের মেটাডেটার ব্যাকআপ সেভ বা রিস্টোর করো।</p>
+      <div class="row" style="margin-bottom:8px;">
+        <button class="btn" onclick="createLocalBackup()">ব্যাকআপ সেভ করো</button>
+        <button class="btn secondary" onclick="exportBackupJson()">JSON ডাউনলোড</button>
+      </div>
+      <label style="margin-top:8px;">ফাইল থেকে Restore</label>
+      <input id="backupFileInput" type="file" accept=".json,application/json" onchange="importBackupJson(this)" style="margin-bottom:10px;" />
+      <div id="backupMsg" class="muted"></div>
+      <div id="backupList" class="backup-list"></div>
+      <button class="btn secondary" style="width:100%; margin-top:12px;" onclick="closeBackupModal()">Close</button>
+    </div>
   </div>
 
   <!-- Long-Press Folder Popup Menu -->
@@ -503,6 +538,7 @@
     const SESSION_KEY = "khushi_auth_session_v1";
     const THEME_KEY = "khushi_theme_dark";
     const FOLDERS_KEY = "khushi_folders_v2";
+    const BACKUPS_KEY = "khushi_cloud_backups_v1";
     const LONG_PRESS_MS = 480;
 
     const DEFAULT_FOLDERS = [
@@ -697,6 +733,143 @@
       document.getElementById("loginView").classList.remove("hidden");
     }
 
+    // Backup & Restore helpers
+    function buildBackupPayload() {
+      return {
+        app: "Khushi Cloud",
+        version: 1,
+        createdAt: new Date().toISOString(),
+        userEmail,
+        darkTheme: localStorage.getItem(THEME_KEY) === "1",
+        folders: getFolders(),
+        filesSnapshot: allFiles
+      };
+    }
+
+    function getSavedBackups() {
+      try {
+        const list = JSON.parse(localStorage.getItem(BACKUPS_KEY) || "[]");
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function setSavedBackups(list) {
+      localStorage.setItem(BACKUPS_KEY, JSON.stringify(list.slice(0, 10)));
+    }
+
+    function openBackupModal() {
+      document.getElementById("backupMsg").textContent = "";
+      renderBackupList();
+      document.getElementById("backupModal").classList.add("open");
+    }
+
+    function closeBackupModal() {
+      document.getElementById("backupModal").classList.remove("open");
+    }
+
+    function createLocalBackup() {
+      const payload = buildBackupPayload();
+      const backups = getSavedBackups();
+      backups.unshift({
+        id: "bk_" + Date.now(),
+        createdAt: payload.createdAt,
+        folderCount: payload.folders.length,
+        fileCount: payload.filesSnapshot.length,
+        payload
+      });
+      setSavedBackups(backups);
+      document.getElementById("backupMsg").textContent = "ব্যাকআপ সেভ হয়েছে!";
+      renderBackupList();
+    }
+
+    function exportBackupJson() {
+      const payload = buildBackupPayload();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
+      a.href = url;
+      a.download = `khushi-cloud-backup-${stamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      document.getElementById("backupMsg").textContent = "JSON ব্যাকআপ ডাউনলোড শুরু হয়েছে।";
+    }
+
+    function applyBackupPayload(payload) {
+      if (!payload || !Array.isArray(payload.folders)) {
+        alert("সঠিক ব্যাকআপ ফাইল নয়।");
+        return;
+      }
+      saveFolders(payload.folders);
+      if (Array.isArray(payload.filesSnapshot)) {
+        allFiles = payload.filesSnapshot;
+      }
+      const isDark = !!payload.darkTheme;
+      document.body.classList.toggle("dark", isDark);
+      localStorage.setItem(THEME_KEY, isDark ? "1" : "0");
+      populateFolderSelects();
+      renderHome();
+      if (currentView === "folder") renderFiles();
+      document.getElementById("backupMsg").textContent = "ব্যাকআপ রিস্টোর সফল হয়েছে!";
+    }
+
+    function restoreSavedBackup(id) {
+      const item = getSavedBackups().find(b => b.id === id);
+      if (!item || !item.payload) return;
+      if (!confirm("এই ব্যাকআপ থেকে ফোল্ডার ও স্ন্যাপশট রিস্টোর করতে চান?")) return;
+      applyBackupPayload(item.payload);
+    }
+
+    function deleteSavedBackup(id) {
+      const updated = getSavedBackups().filter(b => b.id !== id);
+      setSavedBackups(updated);
+      renderBackupList();
+    }
+
+    function importBackupJson(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          applyBackupPayload(parsed);
+        } catch {
+          alert("JSON ফাইল পড়া যায়নি।");
+        }
+      };
+      reader.readAsText(file);
+      input.value = "";
+    }
+
+    function renderBackupList() {
+      const list = getSavedBackups();
+      const el = document.getElementById("backupList");
+      if (!list.length) {
+        el.innerHTML = `<p class="muted" style="margin:0;">কোনো সেভ করা ব্যাকআপ নেই।</p>`;
+        return;
+      }
+      el.innerHTML = list.map(b => {
+        const dt = new Date(b.createdAt).toLocaleString();
+        return `
+          <div class="backup-item">
+            <div>
+              <div style="font-size:13px;font-weight:700;">${escapeHtml(dt)}</div>
+              <div class="muted">${b.folderCount} folders • ${b.fileCount} files</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="link-btn" onclick="restoreSavedBackup('${escapeJsAttr(b.id)}')">Restore</button>
+              <button class="link-btn danger" onclick="deleteSavedBackup('${escapeJsAttr(b.id)}')">Del</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
     function getFolders() {
       try {
         const saved = JSON.parse(localStorage.getItem(FOLDERS_KEY) || "null");
@@ -835,7 +1008,6 @@
       );
       saveFolders(updatedFolders);
 
-      // Update local file records' folder label
       allFiles = allFiles.map(f =>
         (f.folder || "Documents") === oldName ? { ...f, folder: newName } : f
       );

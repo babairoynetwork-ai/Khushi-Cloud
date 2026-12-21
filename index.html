@@ -388,6 +388,174 @@
       justify-content: space-between;
       gap: 8px;
     }
+
+    /* macOS Quick Look Preview Modal */
+    .ql-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.58);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+    .ql-modal.open { display: flex; }
+    .ql-window {
+      width: min(96vw, 760px);
+      height: min(88vh, 660px);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 22px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.38);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      color: var(--text);
+    }
+    body.dark .ql-window {
+      background: rgba(19, 28, 46, 0.84);
+      border-color: rgba(148, 163, 184, 0.22);
+    }
+    .ql-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.35);
+    }
+    body.dark .ql-topbar {
+      background: rgba(15, 23, 42, 0.45);
+    }
+    .ql-lights {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .ql-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 0;
+      cursor: pointer;
+      padding: 0;
+    }
+    .ql-dot.red { background: #ff5f56; }
+    .ql-dot.yellow { background: #ffbd2e; }
+    .ql-dot.green { background: #27c93f; }
+    .ql-title-wrap {
+      min-width: 0;
+      flex: 1;
+      text-align: center;
+    }
+    .ql-title {
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ql-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .ql-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .ql-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ql-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 16px;
+      background: radial-gradient(circle at center, rgba(37, 99, 235, 0.08), transparent 70%);
+    }
+    .ql-img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 14px;
+      object-fit: contain;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+      transition: transform 0.18s ease;
+      cursor: zoom-in;
+      user-select: none;
+    }
+    .ql-img.zoomed { cursor: zoom-out; }
+    .ql-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(15, 23, 42, 0.62);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(8px);
+    }
+    .ql-nav.prev { left: 12px; }
+    .ql-nav.next { right: 12px; }
+    .ql-filmstrip {
+      display: flex;
+      gap: 7px;
+      padding: 9px 12px;
+      overflow-x: auto;
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.35);
+      scrollbar-width: none;
+    }
+    body.dark .ql-filmstrip {
+      background: rgba(15, 23, 42, 0.5);
+    }
+    .ql-filmstrip::-webkit-scrollbar { display: none; }
+    .ql-thumb {
+      width: 52px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+      opacity: 0.55;
+      border: 2px solid transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .ql-thumb.active {
+      opacity: 1;
+      border-color: var(--accent);
+      transform: scale(1.06);
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -579,13 +747,32 @@
     <button class="nav-btn" onclick="logout()">Logout</button>
   </nav>
 
-  <div id="previewModal" class="modal" onclick="closeModal()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <img id="previewImg" src="" alt="Preview" />
-      <div class="cloud-header" style="padding:10px 0 0;">
-        <span id="previewTitle" class="muted"></span>
-        <button class="btn secondary" onclick="closeModal()">Close</button>
+  <div id="previewModal" class="ql-modal" onclick="closeModal()">
+    <div class="ql-window" onclick="event.stopPropagation()">
+      <div class="ql-topbar">
+        <div class="ql-lights">
+          <button class="ql-dot red" onclick="closeModal()" title="Close"></button>
+          <button class="ql-dot yellow" onclick="resetQuickLookZoom()" title="Reset Zoom"></button>
+          <button class="ql-dot green" onclick="toggleQuickLookExpand()" title="Expand"></button>
+        </div>
+        <div class="ql-title-wrap">
+          <div class="ql-title" id="previewTitle">Preview</div>
+          <div class="ql-sub" id="qlCounter">1 / 1</div>
+        </div>
+        <div class="ql-controls">
+          <button class="ql-btn" onclick="stepQuickLookZoom(-0.25)" title="Zoom Out">-</button>
+          <button class="ql-btn" id="qlZoomLabel" onclick="resetQuickLookZoom()" title="Reset Zoom">100%</button>
+          <button class="ql-btn" onclick="stepQuickLookZoom(0.25)" title="Zoom In">+</button>
+          <a class="ql-btn" id="qlDownloadLink" href="#" target="_blank" rel="noopener" title="Download">↓</a>
+          <button class="ql-btn" onclick="closeModal()" title="Close">✕</button>
+        </div>
       </div>
+      <div class="ql-stage" id="qlStage">
+        <button class="ql-nav prev" id="qlPrevBtn" onclick="navigateQuickLook(-1)" title="Previous">‹</button>
+        <img id="previewImg" class="ql-img" src="" alt="Preview" ondblclick="toggleQuickLookZoom()" />
+        <button class="ql-nav next" id="qlNextBtn" onclick="navigateQuickLook(1)" title="Next">›</button>
+      </div>
+      <div id="qlFilmstrip" class="ql-filmstrip"></div>
     </div>
   </div>
 
@@ -1621,13 +1808,13 @@
       return `
         <div class="file-card">
           ${isImg
-            ? `<img class="file-thumb" src="${previewUrl}" alt="${safeName}" onclick="openPreview('${escapeJsAttr(previewUrl)}', '${safeJsName}')" />`
+            ? `<img class="file-thumb" src="${previewUrl}" alt="${safeName}" onclick="openPreviewById('${safeId}')" />`
             : `<div class="file-thumb" style="display:grid;place-items:center;color:#fff;font-weight:700;">${escapeHtml((f.mimeType || "FILE").split("/")[0].toUpperCase())}</div>`
           }
           <div class="file-meta">
             <div class="file-name">${safeName}</div>
             <div class="row">
-              ${isImg ? `<button class="link-btn" onclick="openPreview('${escapeJsAttr(previewUrl)}', '${safeJsName}')">Preview</button>` : ""}
+              ${isImg ? `<button class="link-btn" onclick="openPreviewById('${safeId}')">Preview</button>` : ""}
               <a class="link-btn" href="${dlUrl}" target="_blank" rel="noopener">Download</a>
               <button class="link-btn danger" onclick="deleteFile('${safeId}', '${safeJsName}')">Delete</button>
             </div>
@@ -1651,15 +1838,147 @@
       grid.innerHTML = filtered.map(renderFileCardHtml).join("");
     }
 
-    function openPreview(url, name) {
-      document.getElementById("previewImg").src = url;
-      document.getElementById("previewTitle").textContent = name;
+    let qlItems = [];
+    let qlIndex = 0;
+    let qlZoom = 1;
+    let qlExpanded = false;
+
+    function buildQuickLookItems(targetId) {
+      const folder = normalizePath(currentFolderPath || "");
+      const imgFiles = allFiles.filter(f => (f.mimeType || "").startsWith("image/"));
+      const scoped = currentView === "folder" && folder
+        ? imgFiles.filter(f => normalizePath(f.folder || "Documents") === folder)
+        : imgFiles;
+      const pool = scoped.length ? scoped : imgFiles;
+      qlItems = pool.map(f => ({
+        id: String(f.id),
+        name: f.name || "Image",
+        folder: f.folder || "Documents",
+        previewUrl: `${WORKER_URL}/file?file_id=${encodeURIComponent(f.id)}`,
+        downloadUrl: `${WORKER_URL}/download/${encodeURIComponent(f.id)}`
+      }));
+      const found = qlItems.findIndex(item => item.id === String(targetId));
+      qlIndex = found >= 0 ? found : 0;
+    }
+
+    function renderQuickLook() {
+      const current = qlItems[qlIndex];
+      if (!current) return;
+      qlZoom = 1;
+      const img = document.getElementById("previewImg");
+      img.src = current.previewUrl;
+      img.style.transform = "scale(1)";
+      img.classList.remove("zoomed");
+
+      document.getElementById("previewTitle").textContent = current.name;
+      document.getElementById("qlCounter").textContent = `${current.folder} • ${qlIndex + 1} / ${qlItems.length}`;
+      document.getElementById("qlZoomLabel").textContent = "100%";
+      document.getElementById("qlDownloadLink").href = current.downloadUrl;
+
+      const hasMany = qlItems.length > 1;
+      document.getElementById("qlPrevBtn").classList.toggle("hidden", !hasMany);
+      document.getElementById("qlNextBtn").classList.toggle("hidden", !hasMany);
+
+      const strip = document.getElementById("qlFilmstrip");
+      strip.innerHTML = qlItems.map((item, idx) => `
+        <img class="ql-thumb ${idx === qlIndex ? "active" : ""}"
+             src="${escapeJsAttr(item.previewUrl)}"
+             alt="${escapeHtml(item.name)}"
+             onclick="jumpQuickLook(${idx})" />
+      `).join("");
+
+      const activeThumb = strip.children[qlIndex];
+      if (activeThumb) activeThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+
+    function openPreviewById(fileId) {
+      buildQuickLookItems(fileId);
+      if (!qlItems.length) return;
+      renderQuickLook();
       document.getElementById("previewModal").classList.add("open");
     }
 
+    function openPreview(url, name) {
+      const match = allFiles.find(f => `${WORKER_URL}/file?file_id=${encodeURIComponent(f.id)}` === url);
+      if (match) {
+        openPreviewById(match.id);
+        return;
+      }
+      qlItems = [{ id: "single", name: name || "Image", folder: currentFolderPath || "Cloud", previewUrl: url, downloadUrl: url }];
+      qlIndex = 0;
+      renderQuickLook();
+      document.getElementById("previewModal").classList.add("open");
+    }
+
+    function navigateQuickLook(delta) {
+      if (!qlItems.length) return;
+      qlIndex = (qlIndex + delta + qlItems.length) % qlItems.length;
+      renderQuickLook();
+    }
+
+    function jumpQuickLook(idx) {
+      if (idx < 0 || idx >= qlItems.length) return;
+      qlIndex = idx;
+      renderQuickLook();
+    }
+
+    function stepQuickLookZoom(delta) {
+      qlZoom = Math.min(3, Math.max(0.5, Number((qlZoom + delta).toFixed(2))));
+      const img = document.getElementById("previewImg");
+      img.style.transform = `scale(${qlZoom})`;
+      img.classList.toggle("zoomed", qlZoom > 1);
+      document.getElementById("qlZoomLabel").textContent = `${Math.round(qlZoom * 100)}%`;
+    }
+
+    function resetQuickLookZoom() {
+      qlZoom = 1;
+      const img = document.getElementById("previewImg");
+      img.style.transform = "scale(1)";
+      img.classList.remove("zoomed");
+      document.getElementById("qlZoomLabel").textContent = "100%";
+    }
+
+    function toggleQuickLookZoom() {
+      if (qlZoom > 1) {
+        resetQuickLookZoom();
+      } else {
+        qlZoom = 2;
+        const img = document.getElementById("previewImg");
+        img.style.transform = "scale(2)";
+        img.classList.add("zoomed");
+        document.getElementById("qlZoomLabel").textContent = "200%";
+      }
+    }
+
+    function toggleQuickLookExpand() {
+      const win = document.querySelector(".ql-window");
+      if (!win) return;
+      qlExpanded = !qlExpanded;
+      win.style.width = qlExpanded ? "99vw" : "";
+      win.style.height = qlExpanded ? "96vh" : "";
+    }
+
     function closeModal() {
+      qlExpanded = false;
+      const win = document.querySelector(".ql-window");
+      if (win) {
+        win.style.width = "";
+        win.style.height = "";
+      }
+      resetQuickLookZoom();
       document.getElementById("previewModal").classList.remove("open");
     }
+
+    document.addEventListener("keydown", (e) => {
+      const modal = document.getElementById("previewModal");
+      if (!modal || !modal.classList.contains("open")) return;
+      if (e.key === "Escape") closeModal();
+      else if (e.key === "ArrowLeft") navigateQuickLook(-1);
+      else if (e.key === "ArrowRight") navigateQuickLook(1);
+      else if (e.key === "+" || e.key === "=") stepQuickLookZoom(0.25);
+      else if (e.key === "-") stepQuickLookZoom(-0.25);
+      else if (e.key === "0") resetQuickLookZoom();
+    });
 
     (async function initSession() {
       applySavedTheme();

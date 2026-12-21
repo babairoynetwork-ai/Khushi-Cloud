@@ -450,7 +450,11 @@
           <label>Target Folder</label>
           <select id="quickUploadFolder" style="margin-bottom:10px;"></select>
           <input id="quickFileInput" type="file" multiple style="margin-bottom:10px;" />
-          <button class="btn" style="width:100%;" onclick="uploadFile('quick')">Upload</button>
+          <input id="quickCameraInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="uploadFromCamera('quick')" />
+          <div class="row" style="gap:8px;">
+            <button class="btn" onclick="uploadFile('quick')">Upload</button>
+            <button class="btn secondary" onclick="document.getElementById('quickCameraInput').click()">📷 Camera</button>
+          </div>
           <p id="quickUploadMsg" class="muted" style="margin-bottom:0;"></p>
         </div>
       </div>
@@ -477,7 +481,11 @@
             <span id="folderUploadTitle">Office</span> ফোল্ডারে ফাইল আপলোড করুন
           </strong>
           <input id="folderFileInput" type="file" multiple style="margin-bottom:10px;" />
-          <button class="btn" style="width:100%;" onclick="uploadFile('folder')">এই ফোল্ডারে Upload করো (একাধিক ফাইল)</button>
+          <input id="folderCameraInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="uploadFromCamera('folder')" />
+          <div class="row" style="gap:8px;">
+            <button class="btn" onclick="uploadFile('folder')">Upload (একাধিক ফাইল)</button>
+            <button class="btn secondary" onclick="document.getElementById('folderCameraInput').click()">📷 Camera</button>
+          </div>
           <p id="folderUploadMsg" class="muted" style="margin-bottom:0;"></p>
         </div>
 
@@ -514,6 +522,10 @@
       <div class="sheet-actions">
         <button class="btn secondary" onclick="openSelectedFolderFromMenu()">Open Folder</button>
         <button class="btn" onclick="openCreateSubfolderFromMenu()">+ Create Subfolder</button>
+        <div class="row" style="gap:8px;">
+          <button class="btn secondary" onclick="moveSelectedFolder(-1)">↑ Move Up</button>
+          <button class="btn secondary" onclick="moveSelectedFolder(1)">↓ Move Down</button>
+        </div>
         <button class="btn" onclick="openRenameFolderModal()">Rename Folder</button>
         <button class="btn danger" onclick="deleteSelectedFolder()">Delete Folder</button>
         <button class="btn secondary" onclick="closeFolderActionModal()">Cancel</button>
@@ -1237,6 +1249,32 @@
       }
     }
 
+
+    function moveSelectedFolder(direction) {
+      const targetPath = selectedFolderPathForMenu;
+      if (!targetPath) return;
+      const all = getFolders();
+      const target = all.find(f => f.path === targetPath);
+      if (!target) return;
+
+      const siblings = all.filter(f => f.parent === target.parent);
+      const others = all.filter(f => f.parent !== target.parent);
+      const idx = siblings.findIndex(f => f.path === targetPath);
+      const newIdx = idx + direction;
+      if (idx === -1 || newIdx < 0 || newIdx >= siblings.length) return;
+
+      // Swap positions in siblings array
+      const temp = siblings[idx];
+      siblings[idx] = siblings[newIdx];
+      siblings[newIdx] = temp;
+
+      const reordered = [...others, ...siblings];
+      saveFolders(reordered);
+      populateFolderSelects(currentFolderPath);
+      renderHome();
+      if (currentView === "folder") renderFolderViewContent();
+    }
+
     function toggleSearch() {
       const wrap = document.getElementById("searchWrap");
       wrap.classList.toggle("hidden");
@@ -1437,55 +1475,83 @@
       if (el) el.classList.add("active");
     }
 
-    async function uploadFile(source) {
-      const isFolder = source === "folder";
-      const input = document.getElementById(isFolder ? "folderFileInput" : "quickFileInput");
-      const folder = normalizePath(isFolder ? (currentFolderPath || "Documents") : (document.getElementById("quickUploadFolder").value || "Documents"));
-      const msg = document.getElementById(isFolder ? "folderUploadMsg" : "quickUploadMsg");
-
-      const files = Array.from(input.files || []);
+    async function uploadFilesList(files, folder, msg, isFolder, inputToClear) {
       if (!files.length) {
         msg.textContent = "আগে এক বা একাধিক ফাইল সিলেক্ট করুন";
         return;
       }
 
       const headers = await getAuthHeaders();
+      const concurrency = 3;
+      let nextIndex = 0;
+      let doneCount = 0;
       let successCount = 0;
       const failedNames = [];
 
-      for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        msg.textContent = `${folder} ফোল্ডারে আপলোড হচ্ছে (${i + 1}/${files.length}): ${file.name}...`;
+      msg.textContent = `${folder} ফোল্ডারে আপলোড হচ্ছে (0/${files.length})...`;
 
-        const fd = new FormData();
-        fd.append("file", file);
-        fd.append("folder", folder);
+      async function worker() {
+        while (nextIndex < files.length) {
+          const i = nextIndex++;
+          const file = files[i];
+          const fd = new FormData();
+          fd.append("file", file);
+          fd.append("folder", folder);
 
-        try {
-          const res = await fetch(`${WORKER_URL}/upload`, { method: "POST", headers, body: fd });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) {
-            failedNames.push(`${file.name} (${data.error || res.status})`);
-            continue;
+          try {
+            const res = await fetch(`${WORKER_URL}/upload`, { method: "POST", headers, body: fd });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              failedNames.push(`${file.name} (${data.error || res.status})`);
+            } else {
+              successCount++;
+              ensureFolderExists(folder);
+            }
+          } catch (err) {
+            failedNames.push(`${file.name} (${err.message || "Network error"})`);
+          } finally {
+            doneCount++;
+            msg.textContent = `${folder} ফোল্ডারে আপলোড হচ্ছে (${doneCount}/${files.length})...`;
           }
-          successCount++;
-          ensureFolderExists(folder);
-        } catch (err) {
-          failedNames.push(`${file.name} (${err.message || "Network error"})`);
         }
       }
+
+      const workers = [];
+      for (let w = 0; w < Math.min(concurrency, files.length); w++) {
+        workers.push(worker());
+      }
+      await Promise.all(workers);
 
       if (successCount > 0) {
         msg.textContent = failedNames.length
           ? `${successCount}/${files.length}টি ফাইল আপলোড হয়েছে। ব্যর্থ: ${failedNames.join(", ")}`
           : `${successCount}টি ফাইল সফলভাবে আপলোড হয়েছে (${folder})!`;
-        input.value = "";
+        if (inputToClear) inputToClear.value = "";
         await fetchFiles();
         syncFoldersFromWorker();
         if (!isFolder) openFolder(folder);
       } else {
         msg.textContent = `আপলোড ব্যর্থ: ${failedNames.join(", ")}`;
       }
+    }
+
+    async function uploadFile(source) {
+      const isFolder = source === "folder";
+      const input = document.getElementById(isFolder ? "folderFileInput" : "quickFileInput");
+      const folder = normalizePath(isFolder ? (currentFolderPath || "Documents") : (document.getElementById("quickUploadFolder").value || "Documents"));
+      const msg = document.getElementById(isFolder ? "folderUploadMsg" : "quickUploadMsg");
+      const files = Array.from(input.files || []);
+      await uploadFilesList(files, folder, msg, isFolder, input);
+    }
+
+    async function uploadFromCamera(source) {
+      const isFolder = source === "folder";
+      const input = document.getElementById(isFolder ? "folderCameraInput" : "quickCameraInput");
+      const folder = normalizePath(isFolder ? (currentFolderPath || "Documents") : (document.getElementById("quickUploadFolder").value || "Documents"));
+      const msg = document.getElementById(isFolder ? "folderUploadMsg" : "quickUploadMsg");
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+      await uploadFilesList(files, folder, msg, isFolder, input);
     }
 
     async function deleteFile(fileId, fileName) {

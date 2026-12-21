@@ -2,1996 +2,2838 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f766e" />
-  <title>Khushi Cloud</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="My Services" />
+  <title>My Services</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" href="./icon-192.png" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <style>
     :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
+      --indigo: #1e3a8a;
+      --blue: #2563eb;
+      --blue-light: #eff6ff;
+      --blue-border: #bfdbfe;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #e5e7eb;
-      --pill-bg: #eef2f6;
-      --pill-active-bg: #0f172a;
-      --pill-active-text: #ffffff;
-      --accent: #2563eb;
-      --teal: #14b8a6;
-      --pink: #fb7185;
-      --danger: #dc2626;
-      --shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
-    }
-    body.dark {
-      --bg: #0b1220;
-      --card: #131c2e;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #24324a;
-      --pill-bg: #1e293b;
-      --pill-active-bg: #f1f5f9;
-      --pill-active-text: #0f172a;
-      --accent: #3b82f6;
-      --teal: #2dd4bf;
-      --pink: #f43f5e;
-      --danger: #ef4444;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 92px;
-    }
-    .wrap { max-width: 540px; margin: 0 auto; padding: 14px 16px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 12px;
-    }
-    .cloud-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 2px 10px;
-    }
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand-title {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin: 0;
-    }
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      font-size: 16px;
-      font-weight: 700;
-    }
-    .mini-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--text);
-    }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; }
-    .filter-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 2px 2px 12px;
-      scrollbar-width: none;
-    }
-    .filter-row::-webkit-scrollbar { display: none; }
-    .filter-chip {
-      border: 0;
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      background: var(--pill-bg);
-      color: var(--text);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .filter-chip.active {
-      background: var(--pill-active-bg);
-      color: var(--pill-active-text);
-    }
-    .search-box {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    input, select {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 14px;
-    }
-    .btn {
-      border: 0;
-      border-radius: 14px;
-      padding: 11px 14px;
-      font-weight: 700;
-      cursor: pointer;
-      background: var(--accent);
-      color: #fff;
-      font-size: 14px;
-    }
-    .btn.small {
-      padding: 7px 11px;
-      font-size: 12px;
-      border-radius: 11px;
-    }
-    .btn.secondary {
-      background: var(--pill-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn.danger {
-      background: var(--danger);
-      color: #fff;
-    }
-    .folder-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-    .folder-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px 16px 16px;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      text-align: left;
-      transition: transform 0.12s ease, border-color 0.12s ease;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: manipulation;
-      position: relative;
-    }
-    .folder-card.compact {
-      padding: 14px 12px 12px;
-      border-radius: 18px;
-      background: var(--bg);
-      box-shadow: none;
-    }
-    .folder-card.pressing {
-      transform: scale(0.96);
-      border-color: var(--accent);
-    }
-    .folder-svg {
-      width: 58px;
-      height: 44px;
-      margin-bottom: 12px;
-      display: block;
-      pointer-events: none;
-    }
-    .folder-card.compact .folder-svg {
-      width: 44px;
-      height: 34px;
-      margin-bottom: 8px;
-    }
-    .folder-name {
-      font-size: 17px;
-      font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 4px;
-      pointer-events: none;
-      word-break: break-word;
-    }
-    .folder-card.compact .folder-name {
-      font-size: 15px;
-    }
-    .folder-count {
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 500;
-      pointer-events: none;
-    }
-    .muted { color: var(--muted); font-size: 13px; }
-    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
-    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .row > * { flex: 1; }
-    .folder-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .breadcrumb {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 4px;
-      font-size: 14px;
-      font-weight: 800;
-    }
-    .breadcrumb button {
-      background: none;
-      border: 0;
-      color: var(--accent);
-      font-weight: 800;
-      cursor: pointer;
-      padding: 2px 4px;
-      font-size: 14px;
-    }
-    .breadcrumb .crumb-current {
-      color: var(--text);
-      padding: 2px 4px;
-    }
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin: 10px 0 8px;
-    }
-    .section-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin: 0;
-    }
-    .folder-upload-box {
-      border: 1.5px dashed var(--border);
-      background: var(--bg);
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-    .files-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .file-card {
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      background: var(--card);
-    }
-    .file-thumb {
-      width: 100%;
-      height: 128px;
-      object-fit: cover;
-      display: block;
-      background: #0f172a;
-      cursor: pointer;
-    }
-    .file-meta { padding: 10px; }
-    .file-name { font-size: 12px; font-weight: 700; word-break: break-word; margin-bottom: 8px; }
-    .link-btn {
-      display: inline-block;
-      text-align: center;
-      text-decoration: none;
-      padding: 6px 7px;
-      border-radius: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--pill-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      cursor: pointer;
-    }
-    .link-btn.danger {
-      background: var(--danger);
-      color: #fff;
-      border-color: var(--danger);
-    }
-    .bottom-nav {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: var(--card);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 8px 4px;
-      z-index: 20;
-    }
-    .nav-btn {
-      background: none;
-      border: 0;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 6px 4px;
-    }
-    .nav-btn.active { color: var(--accent); }
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-    .modal.open { display: flex; }
-    .modal-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
-      width: min(92vw, 380px);
-      max-height: 90vh;
-      box-shadow: var(--shadow);
-    }
-    .modal-box img { max-width: 100%; max-height: 74vh; border-radius: 12px; display: block; }
-    .sheet-title {
-      margin: 0 0 4px;
-      font-size: 18px;
-      font-weight: 800;
-    }
-    .sheet-actions {
-      display: grid;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .backup-list {
-      display: grid;
-      gap: 8px;
-      margin-top: 10px;
-      max-height: 220px;
-      overflow-y: auto;
-    }
-    .backup-item {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      border-radius: 14px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      --border: #e2e8f0;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --green-border: #86efac;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #fcd34d;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --teal-border: #99f6e4;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --gold: #facc15;
+      --shadow-sm: 0 2px 10px -2px rgba(15, 23, 42, 0.08);
     }
 
-    /* macOS Quick Look Preview Modal */
-    .ql-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(9, 13, 22, 0.58);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 80;
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
-    .ql-modal.open { display: flex; }
-    .ql-window {
-      width: min(96vw, 760px);
-      height: min(88vh, 660px);
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(26px);
-      -webkit-backdrop-filter: blur(26px);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      border-radius: 22px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.38);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
       color: var(--text);
+      font-family: 'Inter', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.45;
     }
-    body.dark .ql-window {
-      background: rgba(19, 28, 46, 0.84);
-      border-color: rgba(148, 163, 184, 0.22);
+
+    button, input, textarea, select {
+      font-family: inherit;
     }
-    .ql-topbar {
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
+      padding-bottom: 92px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header */
+    .hero-header {
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--blue) 100%);
+      color: #ffffff;
+      padding: calc(16px + env(safe-area-inset-top)) 16px 20px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 10px 26px -10px rgba(30, 58, 138, 0.55);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .hero-header.compact {
+      padding-bottom: 14px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+
+    .header-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.35);
     }
-    body.dark .ql-topbar {
-      background: rgba(15, 23, 42, 0.45);
-    }
-    .ql-lights {
+
+    .brand {
       display: flex;
       align-items: center;
-      gap: 7px;
-      flex-shrink: 0;
-    }
-    .ql-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      border: 0;
-      cursor: pointer;
-      padding: 0;
-    }
-    .ql-dot.red { background: #ff5f56; }
-    .ql-dot.yellow { background: #ffbd2e; }
-    .ql-dot.green { background: #27c93f; }
-    .ql-title-wrap {
+      gap: 11px;
       min-width: 0;
-      flex: 1;
-      text-align: center;
     }
-    .ql-title {
-      font-size: 13px;
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+      background: #1e3a8a;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 19px;
       font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.84);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      max-width: 190px;
     }
-    .ql-sub {
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .ql-controls {
+
+    .header-actions {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 7px;
       flex-shrink: 0;
     }
-    .ql-btn {
-      border: 1px solid var(--border);
-      background: var(--card);
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .icon-btn.syncing svg {
+      animation: spin 0.8s linear infinite;
+    }
+
+    .content {
+      padding: 16px;
+    }
+
+    /* Loading & Login */
+    .loading-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--blue) 100%);
+      color: #fff;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3.5px solid rgba(255, 255, 255, 0.28);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(145deg, var(--indigo) 0%, #1d4ed8 55%, var(--blue) 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.45);
+    }
+
+    .login-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      display: block;
+      margin: 0 auto 14px;
+      box-shadow: 0 10px 24px -8px rgba(30, 58, 138, 0.5);
+    }
+
+    .login-card h2 {
+      margin: 0;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 800;
       color: var(--text);
-      border-radius: 9px;
-      padding: 5px 8px;
-      font-size: 11px;
+    }
+
+    .login-card p.login-sub {
+      margin: 6px 0 22px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input, .month-input, .textarea, .select-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      color: var(--text);
+      background: #f8fafc;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .input:focus, .month-input:focus, .textarea:focus, .select-input:focus {
+      border-color: var(--blue);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .pw-toggle {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      border-radius: 8px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--blue) 100%);
+      color: #fff;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       text-decoration: none;
+      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.55);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      border: 1.5px solid var(--blue-border);
+      background: var(--blue-light);
+      color: var(--indigo);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-ghost {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: #334155;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .error-banner {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .info-banner {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    /* Home Screen */
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      margin: 4px 2px 10px;
+    }
+
+    .home-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .service-card {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 16px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+
+    .service-card:active {
+      transform: scale(0.985);
+      border-color: var(--blue-border);
+    }
+
+    .service-top {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .service-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--blue) 100%);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px -6px rgba(30, 58, 138, 0.45);
+    }
+
+    .service-icon.notebook {
+      background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%);
+      color: #fff;
+      box-shadow: 0 8px 18px -6px rgba(180, 83, 9, 0.4);
+    }
+
+    .service-icon.vault {
+      background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
+      color: #fff;
+      box-shadow: 0 8px 18px -6px rgba(91, 33, 182, 0.4);
+    }
+
+    .service-icon.links {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #fff;
+      box-shadow: 0 8px 18px -6px rgba(15, 118, 110, 0.4);
+    }
+
+    .service-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .service-info h3 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .service-info p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--blue-light);
+      color: var(--indigo);
+      border: 1px solid var(--blue-border);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .count-badge.amber {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    .count-badge.purple {
+      background: var(--purple-bg);
+      color: var(--purple);
+      border-color: var(--purple-border);
+    }
+
+    .count-badge.teal {
+      background: var(--teal-bg);
+      color: var(--teal);
+      border-color: var(--teal-border);
+    }
+
+    .home-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      border-radius: 13px;
+      padding: 9px 8px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .stat-box.pending {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    .stat-box.paid {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .quick-links {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .quick-link {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--indigo);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Shared Toolbars & Chips */
+    .month-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 10px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    .month-nav {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--indigo);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .month-input-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .month-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .month-input {
+      border: none;
+      background: transparent;
+      padding: 2px 4px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--indigo);
+      box-shadow: none;
+    }
+
+    .month-input:focus {
+      box-shadow: none;
+      background: transparent;
+    }
+
+    .filter-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .chip-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: #334155;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.14s ease;
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--blue) 100%);
+      border-color: var(--indigo);
+      color: #fff;
+      box-shadow: 0 5px 14px -5px rgba(30, 58, 138, 0.45);
+    }
+
+    .pill-btn.active-pending {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #fff;
+    }
+
+    .pill-btn.active-paid {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 12px 11px 38px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      font-size: 14px;
+      outline: none;
+      color: var(--text);
+    }
+
+    .search-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .add-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 0 13px;
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--blue) 100%);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 6px 14px -5px rgba(30, 58, 138, 0.5);
+    }
+
+    /* Item Cards */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .consumer-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 14px 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .consumer-card.is-paid {
+      border-color: var(--green-border);
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+    }
+
+    .consumer-card.is-pinned {
+      border-color: var(--amber-border);
+      background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .card-id {
+      margin-top: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--indigo);
+      letter-spacing: 0.03em;
+      word-break: break-all;
+    }
+
+    .note-body {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      color: #334155;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.5;
+    }
+
+    .link-url {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--teal);
+      word-break: break-all;
+      font-weight: 500;
+    }
+
+    .pin-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--amber);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 999px;
+      padding: 2px 8px;
+      margin-bottom: 5px;
+    }
+
+    .card-tools {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mini-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #475569;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mini-icon-btn.pinned {
+      color: var(--amber);
+      border-color: var(--amber-border);
+      background: var(--amber-bg);
+    }
+
+    .mini-icon-btn.danger {
+      color: var(--red);
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .note-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      background: #f1f5f9;
+      border-radius: 999px;
+      padding: 4px 10px;
+      max-width: 100%;
+      word-break: break-word;
+    }
+
+    .date-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .paid-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid var(--amber-border);
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    .paid-toggle.paid {
+      border-color: var(--green-border);
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .card-actions button, .card-actions a {
+      padding: 10px 12px;
+      font-size: 13.5px;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 18px;
+      padding: 32px 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .empty-state strong {
+      display: block;
+      color: var(--text);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+      padding: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+      box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.45);
+      max-height: 92vh;
+      overflow-y: auto;
+      animation: slideUp 0.18s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(18px); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #475569;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
-    .ql-stage {
-      position: relative;
-      flex: 1;
+
+    .copy-id-box {
+      background: var(--blue-light);
+      border: 1.5px solid var(--blue-border);
+      border-radius: 14px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      padding: 16px;
-      background: radial-gradient(circle at center, rgba(37, 99, 235, 0.08), transparent 70%);
-    }
-    .ql-img {
-      max-width: 100%;
-      max-height: 100%;
-      border-radius: 14px;
-      object-fit: contain;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
-      transition: transform 0.18s ease;
-      cursor: zoom-in;
-      user-select: none;
-    }
-    .ql-img.zoomed { cursor: zoom-out; }
-    .ql-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 38px;
-      height: 38px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      background: rgba(15, 23, 42, 0.62);
-      color: #fff;
-      font-size: 20px;
-      font-weight: 700;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      backdrop-filter: blur(8px);
-    }
-    .ql-nav.prev { left: 12px; }
-    .ql-nav.next { right: 12px; }
-    .ql-filmstrip {
-      display: flex;
-      gap: 7px;
-      padding: 9px 12px;
-      overflow-x: auto;
-      border-top: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.35);
-      scrollbar-width: none;
-    }
-    body.dark .ql-filmstrip {
-      background: rgba(15, 23, 42, 0.5);
-    }
-    .ql-filmstrip::-webkit-scrollbar { display: none; }
-    .ql-thumb {
-      width: 52px;
-      height: 40px;
-      border-radius: 8px;
-      object-fit: cover;
-      opacity: 0.55;
-      border: 2px solid transparent;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: transform 0.12s ease, opacity 0.12s ease;
-    }
-    .ql-thumb.active {
-      opacity: 1;
-      border-color: var(--accent);
-      transform: scale(1.06);
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .hidden { display: none !important; }
+    .copy-id-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--indigo);
+      letter-spacing: 0.04em;
+    }
+
+    .steps-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    .steps-box ol {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .steps-box li {
+      margin-bottom: 4px;
+    }
+
+    .pay-links {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .copied-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--green-bg);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 4px 10px;
+      margin-bottom: 10px;
+    }
+
+    .modal-footer-btns {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    .backup-section {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .backup-section h4 {
+      margin: 0 0 4px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .backup-section p {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 4px;
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--amber);
+    }
+
+    /* Toasts */
+    .toast-container {
+      position: fixed;
+      left: 50%;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 500px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.35);
+      pointer-events: auto;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .undo-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .undo-btn {
+      background: var(--gold);
+      color: #0f172a;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .undo-progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3.5px;
+      background: var(--gold);
+      transition: width 1s linear;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <section id="loginView" class="card" style="margin-top: 40px;">
-      <h2 style="margin-top:0;">Khushi Cloud Login</h2>
-      <p class="muted">ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন</p>
-      <label>Email</label>
-      <input id="emailInput" type="email" value="babairoy9407@gmail.com" style="margin-bottom:10px;" />
-      <label>Password</label>
-      <input id="passwordInput" type="password" placeholder="Password" style="margin-bottom:12px;" />
-      <button class="btn" style="width:100%;" onclick="login()">Sign In</button>
-      <p id="loginMsg" class="muted"></p>
+  <!-- Loading -->
+  <div id="loadingScreen" class="loading-screen">
+    <img src="./icon-192.png" alt="My Services" style="width:64px;height:64px;border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,0.28);" />
+    <div class="spinner"></div>
+    <div style="font-size:14px;font-weight:600;opacity:0.9;">My Services লোড হচ্ছে...</div>
+  </div>
+
+  <!-- Login Screen (Single-user, NO public sign-up) -->
+  <div id="loginScreen" class="login-wrap hidden">
+    <div class="login-card">
+      <img src="./icon-192.png" alt="My Services" class="login-logo" />
+      <h2>My Services</h2>
+      <p class="login-sub">নিরাপদ ব্যক্তিগত লগইন</p>
+      <div id="loginError" class="error-banner hidden"></div>
+      <form id="loginForm" autocomplete="on">
+        <div class="field">
+          <label for="loginEmail">ইমেইল</label>
+          <input id="loginEmail" class="input" type="email" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">পাসওয়ার্ড</label>
+          <div class="input-box">
+            <input id="loginPassword" class="input" type="password" placeholder="••••••••" required autocomplete="current-password" style="padding-right:44px;" />
+            <button type="button" id="togglePwBtn" class="pw-toggle" aria-label="পাসওয়ার্ড দেখুন">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button id="loginSubmitBtn" type="submit" class="btn-primary"><span>লগইন করুন</span></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- SCREEN 1: HOME -->
+    <section id="homeScreen">
+      <header class="hero-header">
+        <div class="header-row">
+          <div class="brand">
+            <img src="./icon-192.png" alt="My Services" />
+            <div class="brand-text">
+              <h1>My Services</h1>
+              <div id="userEmailLabel" class="brand-sub"></div>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="icon-btn sync-trigger" title="Cloud Sync" aria-label="Cloud Sync">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </button>
+            <button type="button" class="icon-btn backup-trigger" title="Backup / Restore" aria-label="Backup / Restore">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="logoutBtn" title="Logout" aria-label="Logout">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="sync-pill">
+          <span class="sync-dot"></span>
+          <span id="syncStatusText">Cloud Sync চালু</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="section-title">আপনার সার্ভিসসমূহ</div>
+
+        <div class="home-stack">
+          <!-- 1. Electric Bill Payment -->
+          <button type="button" class="service-card" data-nav="electric">
+            <div class="service-top">
+              <div class="service-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+              </div>
+              <div class="service-info">
+                <h3>ইলেকট্রিক বিল পেমেন্ট</h3>
+                <p id="homeMonthSubtitle">WBSEDCL · চলতি মাস</p>
+              </div>
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <div class="home-stats">
+              <div class="stat-box">
+                <div id="homeTotalCount" class="stat-num">0</div>
+                <div class="stat-lbl">মোট কনজিউমার</div>
+              </div>
+              <div class="stat-box pending">
+                <div id="homePendingCount" class="stat-num">0</div>
+                <div class="stat-lbl">Pending</div>
+              </div>
+              <div class="stat-box paid">
+                <div id="homePaidCount" class="stat-num">0</div>
+                <div class="stat-lbl">Paid</div>
+              </div>
+            </div>
+          </button>
+
+          <!-- 2. Notebook -->
+          <button type="button" class="service-card" data-nav="notes">
+            <div class="service-top">
+              <div class="service-icon notebook">
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/></svg>
+              </div>
+              <div class="service-info">
+                <h3>নোটবুক</h3>
+                <p id="homeNotesSub">দরকারি লেখা ও পিন করা নোট</p>
+              </div>
+              <span id="homeNotesCount" class="count-badge amber">0 নোট</span>
+            </div>
+          </button>
+
+          <!-- 3. Quick Info Vault -->
+          <button type="button" class="service-card" data-nav="vault">
+            <div class="service-top">
+              <div class="service-icon vault">
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+              </div>
+              <div class="service-info">
+                <h3>জরুরি আইডি ও নম্বর ভল্ট</h3>
+                <p>গাড়ি, মিটার, ইমার্জেন্সি ও Wi-Fi তথ্য</p>
+              </div>
+              <span id="homeVaultCount" class="count-badge purple">0 টি</span>
+            </div>
+          </button>
+
+          <!-- 4. Quick Links Hub -->
+          <button type="button" class="service-card" data-nav="links">
+            <div class="service-top">
+              <div class="service-icon links">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </div>
+              <div class="service-info">
+                <h3>দরকারি পোর্টাল শর্টকাট</h3>
+                <p>গ্যাস, সরকারি পোর্টাল ও দরকারি লিংক</p>
+              </div>
+              <span id="homeLinksCount" class="count-badge teal">0 লিংক</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="quick-links">
+          <a class="quick-link" href="https://portal.wbsedcl.in/webdynpro/resources/wbsedcl/wbpaymentreceipt/ViewPaymentReceipt?payReceipt=N" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            <span>Payment Receipt</span>
+          </a>
+          <button type="button" class="quick-link" id="homeExportBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Export Backup</span>
+          </button>
+        </div>
+      </main>
     </section>
 
-    <section id="appView" class="hidden">
-      <div class="cloud-header">
-        <div class="brand-left">
-          <svg width="30" height="24" viewBox="0 0 64 50" fill="none" aria-hidden="true">
-            <path d="M4 10C4 7.2 6.2 5 9 5H24L29 11H55C57.8 11 60 13.2 60 16V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V10Z" fill="#2563eb"/>
-            <path d="M2 18C2 15.8 3.8 14 6 14H58C60.2 14 62 15.8 62 18V41C62 43.8 59.8 46 57 46H7C4.2 46 2 43.8 2 41V18Z" fill="#3b82f6"/>
-          </svg>
-          <h1 class="brand-title">Khushi Cloud</h1>
-        </div>
-        <button class="icon-btn" onclick="toggleSearch()" title="Search">🔍</button>
-      </div>
-
-      <div class="mini-actions" style="margin-bottom:10px;">
-        <span class="pill"><span class="dot"></span><span id="userLabel">User</span></span>
-        <button class="pill" onclick="toggleDark()">Dark</button>
-        <button class="pill hidden" id="installBtn" onclick="installPWA()">Install</button>
-        <button class="pill" onclick="openCreateFolderModal('')">+ Folder</button>
-        <button class="pill" onclick="openBackupModal()">Backup</button>
-        <button class="pill" onclick="logout()">Logout</button>
-      </div>
-
-      <div id="searchWrap" class="search-box hidden">
-        <input id="searchInput" type="text" placeholder="ফাইল বা ফোল্ডার খুঁজুন..." oninput="renderHome()" />
-        <button class="btn secondary" onclick="clearSearch()">Clear</button>
-      </div>
-
-      <div class="filter-row" id="filterRow">
-        <button class="filter-chip active" data-filter="all" onclick="setFilter('all')">All</button>
-        <button class="filter-chip" data-filter="photos" onclick="setFilter('photos')">Photos</button>
-        <button class="filter-chip" data-filter="videos" onclick="setFilter('videos')">Videos</button>
-        <button class="filter-chip" data-filter="docs" onclick="setFilter('docs')">Docs</button>
-      </div>
-
-      <div id="homeView">
-        <div id="folderGrid" class="folder-grid"></div>
-
-        <div id="filteredFilesCard" class="card hidden">
-          <h3 style="margin-top:0;" id="filteredTitle">Matching Files</h3>
-          <div id="filteredFilesGrid" class="files-list"></div>
-        </div>
-
-        <div class="card">
-          <h3 style="margin-top:0;">Quick Upload</h3>
-          <label>Target Folder</label>
-          <select id="quickUploadFolder" style="margin-bottom:10px;"></select>
-          <input id="quickFileInput" type="file" multiple style="margin-bottom:10px;" />
-          <input id="quickCameraInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="uploadFromCamera('quick')" />
-          <div class="row" style="gap:8px;">
-            <button class="btn" onclick="uploadFile('quick')">Upload</button>
-            <button class="btn secondary" onclick="document.getElementById('quickCameraInput').click()">📷 Camera</button>
+    <!-- SCREEN 2: ELECTRIC BILL CONSUMERS -->
+    <section id="electricScreen" class="hidden">
+      <header class="hero-header compact">
+        <div class="header-row">
+          <div class="brand">
+            <button type="button" class="icon-btn back-home" aria-label="ফিরে যান">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </button>
+            <div class="brand-text">
+              <h1 style="font-size:17.5px;">ইলেকট্রিক বিল পেমেন্ট</h1>
+              <div class="brand-sub">WBSEDCL কনজিউমার তালিকা</div>
+            </div>
           </div>
-          <p id="quickUploadMsg" class="muted" style="margin-bottom:0;"></p>
-        </div>
-      </div>
-
-      <div id="folderView" class="card hidden">
-        <div class="folder-bar">
-          <div class="breadcrumb" id="breadcrumbBar"></div>
-          <div class="row" style="flex:0 0 auto;">
-            <button class="btn small secondary" onclick="goBackFolder()">Back</button>
-            <button class="btn small" onclick="openCreateFolderModal(currentFolderPath)">+ Subfolder</button>
-            <button class="btn small secondary" onclick="fetchFiles()">Refresh</button>
+          <div class="header-actions">
+            <button type="button" class="icon-btn sync-trigger" title="Cloud Sync" aria-label="Cloud Sync">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </button>
+            <button type="button" class="icon-btn backup-trigger" title="Backup / Restore" aria-label="Backup / Restore">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
           </div>
         </div>
-
-        <div id="subfoldersSection" class="hidden">
-          <div class="section-head">
-            <h4 class="section-title">Subfolders</h4>
+      </header>
+      <main class="content">
+        <div class="month-bar">
+          <button type="button" class="month-nav" id="prevMonthBtn" aria-label="আগের মাস">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="month-input-wrap">
+            <span class="month-label">Billing Month</span>
+            <input type="month" id="monthSelector" class="month-input" />
           </div>
-          <div id="subfolderGrid" class="folder-grid"></div>
+          <button type="button" class="month-nav" id="nextMonthBtn" aria-label="পরের মাস">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
         </div>
 
-        <div class="folder-upload-box">
-          <strong style="display:block; margin-bottom:8px;">
-            <span id="folderUploadTitle">Office</span> ফোল্ডারে ফাইল আপলোড করুন
-          </strong>
-          <input id="folderFileInput" type="file" multiple style="margin-bottom:10px;" />
-          <input id="folderCameraInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="uploadFromCamera('folder')" />
-          <div class="row" style="gap:8px;">
-            <button class="btn" onclick="uploadFile('folder')">Upload (একাধিক ফাইল)</button>
-            <button class="btn secondary" onclick="document.getElementById('folderCameraInput').click()">📷 Camera</button>
+        <div class="filter-pills">
+          <button type="button" class="pill-btn active" data-filter="all">All (<span id="filterAllCount">0</span>)</button>
+          <button type="button" class="pill-btn" data-filter="pending">Pending (<span id="filterPendingCount">0</span>)</button>
+          <button type="button" class="pill-btn" data-filter="paid">Paid (<span id="filterPaidCount">0</span>)</button>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="searchInput" class="search-input" placeholder="নাম, Consumer ID বা নোট..." />
           </div>
-          <p id="folderUploadMsg" class="muted" style="margin-bottom:0;"></p>
+          <button type="button" class="add-btn" id="addConsumerBtn">+ নতুন যোগ করুন</button>
         </div>
 
-        <div class="section-head">
-          <h4 class="section-title">Files</h4>
+        <div id="consumerList" class="item-list"></div>
+      </main>
+    </section>
+
+    <!-- SCREEN 3: NOTEBOOK -->
+    <section id="notesScreen" class="hidden">
+      <header class="hero-header compact">
+        <div class="header-row">
+          <div class="brand">
+            <button type="button" class="icon-btn back-home" aria-label="ফিরে যান">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </button>
+            <div class="brand-text">
+              <h1 style="font-size:17.5px;">নোটবুক</h1>
+              <div class="brand-sub">সার্চ, Pin ও অটো Cloud Sync</div>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="icon-btn sync-trigger" title="Cloud Sync" aria-label="Cloud Sync">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </button>
+            <button type="button" class="icon-btn backup-trigger" title="Backup / Restore" aria-label="Backup / Restore">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+          </div>
         </div>
-        <div id="filesGrid" class="files-list"></div>
-      </div>
+      </header>
+      <main class="content">
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="noteSearchInput" class="search-input" placeholder="নোট খুঁজুন..." />
+          </div>
+          <button type="button" class="add-btn" id="addNoteBtn">+ নতুন নোট</button>
+        </div>
+        <div id="notesList" class="item-list"></div>
+      </main>
+    </section>
+
+    <!-- SCREEN 4: QUICK INFO VAULT -->
+    <section id="vaultScreen" class="hidden">
+      <header class="hero-header compact">
+        <div class="header-row">
+          <div class="brand">
+            <button type="button" class="icon-btn back-home" aria-label="ফিরে যান">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </button>
+            <div class="brand-text">
+              <h1 style="font-size:17.5px;">জরুরি আইডি ও নম্বর ভল্ট</h1>
+              <div class="brand-sub">এক ট্যাপে Copy করুন</div>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="icon-btn sync-trigger" title="Cloud Sync" aria-label="Cloud Sync">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </button>
+            <button type="button" class="icon-btn backup-trigger" title="Backup / Restore" aria-label="Backup / Restore">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+      <main class="content">
+        <div class="info-banner">নিরাপত্তার জন্য ব্যাংক পাসওয়ার্ড, কার্ড ডিটেইল বা UPI PIN এখানে সেভ করবেন না।</div>
+        <div class="chip-scroll" id="vaultCatChips">
+          <button type="button" class="pill-btn active" data-vcat="সব">সব</button>
+          <button type="button" class="pill-btn" data-vcat="গাড়ি">গাড়ি</button>
+          <button type="button" class="pill-btn" data-vcat="মিটার">মিটার</button>
+          <button type="button" class="pill-btn" data-vcat="ইমার্জেন্সি">ইমার্জেন্সি</button>
+          <button type="button" class="pill-btn" data-vcat="Wi-Fi">Wi-Fi</button>
+          <button type="button" class="pill-btn" data-vcat="অন্যান্য">অন্যান্য</button>
+        </div>
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="vaultSearchInput" class="search-input" placeholder="নাম, নম্বর বা নোট..." />
+          </div>
+          <button type="button" class="add-btn" id="addVaultBtn">+ নতুন যোগ করুন</button>
+        </div>
+        <div id="vaultList" class="item-list"></div>
+      </main>
+    </section>
+
+    <!-- SCREEN 5: QUICK LINKS HUB -->
+    <section id="linksScreen" class="hidden">
+      <header class="hero-header compact">
+        <div class="header-row">
+          <div class="brand">
+            <button type="button" class="icon-btn back-home" aria-label="ফিরে যান">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </button>
+            <div class="brand-text">
+              <h1 style="font-size:17.5px;">দরকারি পোর্টাল শর্টকাট</h1>
+              <div class="brand-sub">অফিসিয়াল ওয়েবসাইট ও লিংক</div>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="icon-btn sync-trigger" title="Cloud Sync" aria-label="Cloud Sync">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </button>
+            <button type="button" class="icon-btn backup-trigger" title="Backup / Restore" aria-label="Backup / Restore">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+      <main class="content">
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="linkSearchInput" class="search-input" placeholder="সাইটের নাম বা ক্যাটাগরি..." />
+          </div>
+          <button type="button" class="add-btn" id="addLinkBtn">+ নতুন লিংক</button>
+        </div>
+        <div id="linksList" class="item-list"></div>
+      </main>
     </section>
   </div>
 
-  <!-- Backup & Restore Modal -->
-  <div id="backupModal" class="modal" onclick="closeBackupModal()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <h3 style="margin-top:0;">Backup & Restore</h3>
-      <p class="muted" style="margin-top:0;">ফোল্ডার, সাব-ফোল্ডার, থিম ও ফাইলের মেটাডেটার ব্যাকআপ সেভ বা রিস্টোর করো।</p>
-      <div class="row" style="margin-bottom:8px;">
-        <button class="btn" onclick="createLocalBackup()">ব্যাকআপ সেভ করো</button>
-        <button class="btn secondary" onclick="exportBackupJson()">JSON ডাউনলোড</button>
+  <!-- MODAL: Add/Edit Consumer -->
+  <div id="consumerModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="consumerModalTitle">নতুন কনজিউমার যোগ করুন</h3>
+        <button type="button" class="close-btn" data-close="consumerModal" aria-label="বন্ধ করুন">✕</button>
       </div>
-      <label style="margin-top:8px;">ফাইল থেকে Restore</label>
-      <input id="backupFileInput" type="file" accept=".json,application/json" onchange="importBackupJson(this)" style="margin-bottom:10px;" />
-      <div id="backupMsg" class="muted"></div>
-      <div id="backupList" class="backup-list"></div>
-      <button class="btn secondary" style="width:100%; margin-top:12px;" onclick="closeBackupModal()">Close</button>
-    </div>
-  </div>
-
-  <!-- Long-Press Folder Popup Menu -->
-  <div id="folderActionModal" class="modal" onclick="closeFolderActionModal()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <h3 class="sheet-title" id="actionFolderTitle">Folder</h3>
-      <p class="muted" id="actionFolderMeta" style="margin:0 0 8px;"></p>
-      <div class="sheet-actions">
-        <button class="btn secondary" onclick="openSelectedFolderFromMenu()">Open Folder</button>
-        <button class="btn" onclick="openCreateSubfolderFromMenu()">+ Create Subfolder</button>
-        <div class="row" style="gap:8px;">
-          <button class="btn secondary" onclick="moveSelectedFolder(-1)">↑ Move Up</button>
-          <button class="btn secondary" onclick="moveSelectedFolder(1)">↓ Move Down</button>
+      <form id="consumerForm">
+        <input type="hidden" id="editDocId" />
+        <div class="field">
+          <label for="consumerName">কনজিউমারের নাম *</label>
+          <input id="consumerName" class="input" type="text" placeholder="যেমন: বাড়ি / বাবা / দোকান" required maxlength="80" />
         </div>
-        <button class="btn" onclick="openRenameFolderModal()">Rename Folder</button>
-        <button class="btn danger" onclick="deleteSelectedFolder()">Delete Folder</button>
-        <button class="btn secondary" onclick="closeFolderActionModal()">Cancel</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Rename Folder Modal -->
-  <div id="renameFolderModal" class="modal" onclick="closeRenameFolderModal()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <h3 style="margin-top:0;">ফোল্ডার রিনেম করুন</h3>
-      <label>New Folder Name</label>
-      <input id="renameFolderInput" type="text" placeholder="নতুন নাম লিখুন" style="margin-bottom:10px;" />
-      <label>Color</label>
-      <select id="renameFolderColor" style="margin-bottom:12px;">
-        <option value="blue">Blue</option>
-        <option value="teal">Teal</option>
-        <option value="pink">Pink</option>
-      </select>
-      <div class="row">
-        <button class="btn secondary" onclick="closeRenameFolderModal()">Cancel</button>
-        <button class="btn" onclick="saveRenameFolder()">Save</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Create Folder / Subfolder Modal -->
-  <div id="folderModal" class="modal" onclick="closeFolderModal()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <h3 style="margin-top:0;" id="createFolderModalTitle">নতুন ফোল্ডার</h3>
-      <p class="muted" id="createFolderParentHint" style="margin-top:0;"></p>
-      <label>Folder Name</label>
-      <input id="newFolderInput" type="text" placeholder="যেমন: Eid 2026, 2026 Photos" style="margin-bottom:10px;" />
-      <label>Color</label>
-      <select id="newFolderColor" style="margin-bottom:12px;">
-        <option value="blue">Blue</option>
-        <option value="teal">Teal</option>
-        <option value="pink">Pink</option>
-      </select>
-      <div class="row">
-        <button class="btn secondary" onclick="closeFolderModal()">Cancel</button>
-        <button class="btn" onclick="addFolder()">Create</button>
-      </div>
-    </div>
-  </div>
-
-  <nav id="bottomNav" class="bottom-nav hidden">
-    <button class="nav-btn active" id="navHome" onclick="goHome()">Home</button>
-    <button class="nav-btn" id="navFolders" onclick="openFirstAvailableFolder()">Folders</button>
-    <button class="nav-btn" id="navUpload" onclick="focusFolderUpload()">Upload</button>
-    <button class="nav-btn" onclick="logout()">Logout</button>
-  </nav>
-
-  <div id="previewModal" class="ql-modal" onclick="closeModal()">
-    <div class="ql-window" onclick="event.stopPropagation()">
-      <div class="ql-topbar">
-        <div class="ql-lights">
-          <button class="ql-dot red" onclick="closeModal()" title="Close"></button>
-          <button class="ql-dot yellow" onclick="resetQuickLookZoom()" title="Reset Zoom"></button>
-          <button class="ql-dot green" onclick="toggleQuickLookExpand()" title="Expand"></button>
+        <div class="field">
+          <label for="consumerIdInput">Consumer ID *</label>
+          <input id="consumerIdInput" class="input" type="text" inputmode="numeric" placeholder="যেমন: 100234567" required maxlength="30" />
         </div>
-        <div class="ql-title-wrap">
-          <div class="ql-title" id="previewTitle">Preview</div>
-          <div class="ql-sub" id="qlCounter">1 / 1</div>
+        <div class="field">
+          <label for="consumerNote">নোট / ঠিকানা (ঐচ্ছিক)</label>
+          <input id="consumerNote" class="input" type="text" placeholder="যেমন: গ্রাউন্ড ফ্লোর / মিটার ২" maxlength="100" />
         </div>
-        <div class="ql-controls">
-          <button class="ql-btn" onclick="stepQuickLookZoom(-0.25)" title="Zoom Out">-</button>
-          <button class="ql-btn" id="qlZoomLabel" onclick="resetQuickLookZoom()" title="Reset Zoom">100%</button>
-          <button class="ql-btn" onclick="stepQuickLookZoom(0.25)" title="Zoom In">+</button>
-          <a class="ql-btn" id="qlDownloadLink" href="#" target="_blank" rel="noopener" title="Download">↓</a>
-          <button class="ql-btn" onclick="closeModal()" title="Close">✕</button>
+        <div class="modal-footer-btns">
+          <button type="button" class="btn-ghost" data-close="consumerModal">বাতিল</button>
+          <button type="submit" id="saveConsumerBtn" class="btn-primary">সেভ করুন</button>
         </div>
-      </div>
-      <div class="ql-stage" id="qlStage">
-        <button class="ql-nav prev" id="qlPrevBtn" onclick="navigateQuickLook(-1)" title="Previous">‹</button>
-        <img id="previewImg" class="ql-img" src="" alt="Preview" ondblclick="toggleQuickLookZoom()" />
-        <button class="ql-nav next" id="qlNextBtn" onclick="navigateQuickLook(1)" title="Next">›</button>
-      </div>
-      <div id="qlFilmstrip" class="ql-filmstrip"></div>
+      </form>
     </div>
   </div>
+
+  <!-- MODAL: Add/Edit Note -->
+  <div id="noteModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="noteModalTitle">নতুন নোট</h3>
+        <button type="button" class="close-btn" data-close="noteModal" aria-label="বন্ধ করুন">✕</button>
+      </div>
+      <form id="noteForm">
+        <input type="hidden" id="editNoteId" />
+        <div class="field">
+          <label for="noteTitleInput">টাইটেল *</label>
+          <input id="noteTitleInput" class="input" type="text" placeholder="যেমন: মিটার রিডিং / বাজারের তালিকা" required maxlength="100" />
+        </div>
+        <div class="field">
+          <label for="noteBodyInput">বিস্তারিত লেখা</label>
+          <textarea id="noteBodyInput" class="textarea" placeholder="এখানে তোমার নোট লেখো..."></textarea>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="notePinnedInput" />
+          <span>এই নোটটি উপরে Pin করে রাখো</span>
+        </label>
+        <div class="modal-footer-btns">
+          <button type="button" class="btn-ghost" data-close="noteModal">বাতিল</button>
+          <button type="submit" id="saveNoteBtn" class="btn-primary">সেভ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add/Edit Vault Item -->
+  <div id="vaultModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="vaultModalTitle">নতুন জরুরি তথ্য</h3>
+        <button type="button" class="close-btn" data-close="vaultModal" aria-label="বন্ধ করুন">✕</button>
+      </div>
+      <div class="info-banner" style="margin-bottom:12px;">ব্যাংক পাসওয়ার্ড, কার্ড ডিটেইল বা UPI PIN দেবেন না।</div>
+      <form id="vaultForm">
+        <input type="hidden" id="editVaultId" />
+        <div class="field">
+          <label for="vaultLabelInput">নাম / পরিচয় *</label>
+          <input id="vaultLabelInput" class="input" type="text" placeholder="যেমন: বাইকের নম্বর / বাড়ির Wi-Fi" required maxlength="80" />
+        </div>
+        <div class="field">
+          <label for="vaultCategoryInput">ক্যাটাগরি</label>
+          <select id="vaultCategoryInput" class="select-input">
+            <option value="গাড়ি">গাড়ি</option>
+            <option value="মিটার">মিটার</option>
+            <option value="ইমার্জেন্সি">ইমার্জেন্সি</option>
+            <option value="Wi-Fi">Wi-Fi</option>
+            <option value="অন্যান্য">অন্যান্য</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="vaultValueInput">নম্বর / তথ্য *</label>
+          <input id="vaultValueInput" class="input" type="text" placeholder="যেমন: WB-12AB-3456" required maxlength="120" />
+        </div>
+        <div class="field">
+          <label for="vaultNoteInput">নোট (ঐচ্ছিক)</label>
+          <input id="vaultNoteInput" class="input" type="text" placeholder="অতিরিক্ত কোনো তথ্য..." maxlength="120" />
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="vaultMaskInput" />
+          <span>স্ক্রিনে লুকিয়ে রাখো (ট্যাপ করলে দেখাবে)</span>
+        </label>
+        <div class="modal-footer-btns">
+          <button type="button" class="btn-ghost" data-close="vaultModal">বাতিল</button>
+          <button type="submit" id="saveVaultBtn" class="btn-primary">সেভ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add/Edit Quick Link -->
+  <div id="linkModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="linkModalTitle">নতুন পোর্টাল লিংক</h3>
+        <button type="button" class="close-btn" data-close="linkModal" aria-label="বন্ধ করুন">✕</button>
+      </div>
+      <form id="linkForm">
+        <input type="hidden" id="editLinkId" />
+        <div class="field">
+          <label for="linkTitleInput">পোর্টালের নাম *</label>
+          <input id="linkTitleInput" class="input" type="text" placeholder="যেমন: Indane Gas / WBSEDCL" required maxlength="80" />
+        </div>
+        <div class="field">
+          <label for="linkUrlInput">ওয়েবসাইট লিংক (URL) *</label>
+          <input id="linkUrlInput" class="input" type="url" inputmode="url" placeholder="https://..." required maxlength="300" />
+        </div>
+        <div class="field">
+          <label for="linkCategoryInput">ক্যাটাগরি / নোট (ঐচ্ছিক)</label>
+          <input id="linkCategoryInput" class="input" type="text" placeholder="যেমন: গ্যাস / সরকারি / বিল" maxlength="60" />
+        </div>
+        <div class="modal-footer-btns">
+          <button type="button" class="btn-ghost" data-close="linkModal">বাতিল</button>
+          <button type="submit" id="saveLinkBtn" class="btn-primary">সেভ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Pay Popup -->
+  <div id="payModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="payModalTitle">WBSEDCL বিল পেমেন্ট</h3>
+        <button type="button" class="close-btn" data-close="payModal" aria-label="বন্ধ করুন">✕</button>
+      </div>
+      <div id="payCopiedBadge" class="copied-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Consumer ID অটো কপি হয়ে গেছে</span>
+      </div>
+      <div class="copy-id-box">
+        <div>
+          <div style="font-size:11px;font-weight:700;color:#475569;">Consumer ID</div>
+          <div id="payConsumerIdText" class="copy-id-val"></div>
+        </div>
+        <button type="button" class="btn-secondary" id="payRecopyBtn" style="padding:8px 12px;font-size:13px;">Copy</button>
+      </div>
+      <div class="steps-box">
+        <strong>পেমেন্টের সহজ ৩ ধাপ:</strong>
+        <ol>
+          <li>WBSEDCL পেজে গিয়ে <strong>Paste</strong> করো Consumer ID</li>
+          <li><strong>Captcha</strong> দেখে লিখে দাও</li>
+          <li><strong>Proceed</strong>-এ ক্লিক করে বিল দেখে পেমেন্ট করো</li>
+        </ol>
+      </div>
+      <div class="pay-links">
+        <a class="btn-primary" href="https://portal.wbsedcl.in/onlinepay/OnlineBillPay.jsp" target="_blank" rel="noopener noreferrer">
+          <span>Open WBSEDCL</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a class="btn-secondary" href="https://portal.wbsedcl.in/webdynpro/resources/wbsedcl/wbpaymentreceipt/ViewPaymentReceipt?payReceipt=N" target="_blank" rel="noopener noreferrer">
+          <span>Payment Receipt দেখুন</span>
+        </a>
+        <a class="btn-ghost" style="font-size:13px;" href="https://portal.wbsedcl.in/irj/go/km/docs/bills/MDMPrepaidPayment/index.html" target="_blank" rel="noopener noreferrer">
+          <span>Smart Meter Prepaid Recharge</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Backup / Restore -->
+  <div id="backupModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Export ও Restore ব্যাকআপ</h3>
+        <button type="button" class="close-btn" data-close="backupModal" aria-label="বন্ধ করুন">✕</button>
+      </div>
+      <div class="backup-section">
+        <h4>Export Backup (JSON)</h4>
+        <p>কনজিউমার, পেইড তারিখ, নোটবুক, ভল্ট ও পোর্টাল লিংক—সব ডেটার একটাই নিরাপদ JSON ব্যাকআপ ডাউনলোড করে রাখো।</p>
+        <button type="button" id="exportJsonBtn" class="btn-primary">ডাউনলোড ব্যাকআপ (.json)</button>
+      </div>
+      <div class="backup-section" style="margin-bottom:0;">
+        <h4>Restore Backup (JSON)</h4>
+        <p>আগে সেভ করা ব্যাকআপ ফাইল থেকে ডেটা ফিরিয়ে আনো (পুরোনো `v1` ব্যাকআপও কাজ করবে)।</p>
+        <input type="file" id="restoreFileInput" accept=".json,application/json" class="hidden" />
+        <button type="button" id="triggerRestoreBtn" class="btn-secondary" style="width:100%;">ব্যাকআপ ফাইল বেছে নিন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts (including 30-second Undo Delete) -->
+  <div id="toastContainer" class="toast-container"></div>
 
   <script>
-    const WORKER_URL = "https://httpskhushi-clou-tgd.babairoy-network.workers.dev";
-    const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyD56-15W9iN8mZFnQLqJAT-IOI96JSU1GU",
-      projectId: "khushi-cloud"
+    // Instant-boot before Firebase module finishes loading
+    try {
+      const raw = localStorage.getItem('ms_instant_cache_v1');
+      if (raw) {
+        const c = JSON.parse(raw);
+        if (c && c.email) {
+          document.getElementById('loadingScreen').classList.add('hidden');
+          document.getElementById('appShell').classList.remove('hidden');
+          document.getElementById('userEmailLabel').textContent = c.email;
+          document.getElementById('syncStatusText').textContent = 'সিঙ্ক হচ্ছে...';
+          if (c.counts) {
+            document.getElementById('homeTotalCount').textContent = c.counts.total ?? 0;
+            document.getElementById('homePendingCount').textContent = c.counts.pending ?? 0;
+            document.getElementById('homePaidCount').textContent = c.counts.paid ?? 0;
+            document.getElementById('homeNotesCount').textContent = (c.counts.notes ?? 0) + ' নোট';
+            document.getElementById('homeVaultCount').textContent = (c.counts.vault ?? 0) + ' টি';
+            document.getElementById('homeLinksCount').textContent = (c.counts.links ?? 0) + ' লিংক';
+          }
+        }
+      }
+    } catch (e) {}
+  </script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut,
+      setPersistence,
+      browserLocalPersistence
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      setDoc,
+      onSnapshot,
+      getDocsFromServer,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyApOyiQCPPrpEfx8H5oxCvIbSigGrUisFA",
+      authDomain: "my-services-app-2208f.firebaseapp.com",
+      projectId: "my-services-app-2208f",
+      storageBucket: "my-services-app-2208f.firebasestorage.app",
+      messagingSenderId: "10333138126",
+      appId: "1:10333138126:web:0963b57fae0fa08ec7749f",
+      measurementId: "G-S41G6YB5ZK"
     };
 
-    const SESSION_KEY = "khushi_auth_session_v1";
-    const THEME_KEY = "khushi_theme_dark";
-    const FOLDERS_KEY = "khushi_folders_v2";
-    const BACKUPS_KEY = "khushi_cloud_backups_v1";
-    const LONG_PRESS_MS = 480;
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-    const DEFAULT_FOLDERS = [
-      { path: "Office", name: "Office", parent: "", color: "blue", typeLabel: "files" },
-      { path: "Family", name: "Family", parent: "", color: "teal", typeLabel: "photos" },
-      { path: "Movies", name: "Movies", parent: "", color: "pink", typeLabel: "videos" },
-      { path: "Documents", name: "Documents", parent: "", color: "blue", typeLabel: "files" },
-      { path: "Eid 2026", name: "Eid 2026", parent: "", color: "teal", typeLabel: "photos" },
-      { path: "Drama", name: "Drama", parent: "", color: "pink", typeLabel: "videos" }
-    ];
-
-    const COLOR_MAP = {
-      blue: { back: "#1d4ed8", front: "#3b82f6" },
-      teal: { back: "#0f766e", front: "#14b8a6" },
-      pink: { back: "#e11d48", front: "#fb7185" }
-    };
-
-    let idToken = "";
-    let refreshToken = "";
-    let tokenExpiry = 0;
-    let userEmail = "";
-    let allFiles = [];
-    let currentFilter = "all";
-    let currentView = "home";
-    let currentFolderPath = "";
-    let createFolderParentPath = "";
-    let selectedFolderPathForMenu = "";
-    let deferredPrompt = null;
-    let longPressTimer = null;
-    let longPressTriggered = false;
-
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    }
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      const btn = document.getElementById("installBtn");
-      if (btn) btn.classList.remove("hidden");
-    });
-
-    window.addEventListener("popstate", (e) => {
-      const state = e.state;
-      if (!idToken) return;
-      if (state && state.view === "folder" && state.folder) {
-        showFolderView(state.folder, false);
-      } else {
-        showHomeView(false);
-      }
-    });
-
-    async function installPWA() {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      document.getElementById("installBtn").classList.add("hidden");
-    }
-
-    function applySavedTheme() {
-      if (localStorage.getItem(THEME_KEY) === "1") {
-        document.body.classList.add("dark");
-      }
-    }
-
-    function toggleDark() {
-      const isDark = document.body.classList.toggle("dark");
-      localStorage.setItem(THEME_KEY, isDark ? "1" : "0");
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function escapeJsAttr(str) {
-      return escapeHtml(str).replace(/'/g, "&#39;");
-    }
-
-    function normalizePath(p) {
-      return String(p || "")
-        .split("/")
-        .map(s => s.trim())
-        .filter(Boolean)
-        .join("/");
-    }
-
-    function getParentPath(p) {
-      const norm = normalizePath(p);
-      const parts = norm.split("/");
-      parts.pop();
-      return parts.join("/");
-    }
-
-    function getFolderBaseName(p) {
-      const norm = normalizePath(p);
-      const parts = norm.split("/");
-      return parts[parts.length - 1] || "";
-    }
-
-    function saveSession(session) {
-      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-    }
-
-    function loadSavedSession() {
+    // State
+    let currentUser = null;
+    let unsubscribers = [];
+    const CACHE_KEY = 'ms_instant_cache_v1';
+    function loadLocalCache() {
       try {
-        return JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+        const raw = localStorage.getItem(CACHE_KEY);
+        return raw ? JSON.parse(raw) : null;
       } catch {
         return null;
       }
     }
-
-    function clearSavedSession() {
-      localStorage.removeItem(SESSION_KEY);
-    }
-
-    async function refreshIdTokenIfNeeded() {
-      if (!refreshToken) return false;
-      const now = Date.now();
-      if (idToken && tokenExpiry && now < tokenExpiry - 60000) {
-        return true;
-      }
-      const res = await fetch(
-        `https://securetoken.googleapis.com/v1/token?key=${FIREBASE_CONFIG.apiKey}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams({
-            grant_type: "refresh_token",
-            refresh_token: refreshToken
-          })
-        }
-      );
-      const data = await res.json();
-      if (!res.ok || !data.id_token) return false;
-      idToken = data.id_token;
-      refreshToken = data.refresh_token || refreshToken;
-      tokenExpiry = Date.now() + (Number(data.expires_in || 3600) * 1000);
-      saveSession({ idToken, refreshToken, tokenExpiry, email: userEmail });
-      return true;
-    }
-
-    async function getAuthHeaders() {
-      await refreshIdTokenIfNeeded();
-      return idToken ? { Authorization: `Bearer ${idToken}` } : {};
-    }
-
-    function enterAppUI() {
-      document.getElementById("userLabel").textContent = userEmail || "User";
-      document.getElementById("loginView").classList.add("hidden");
-      document.getElementById("appView").classList.remove("hidden");
-      document.getElementById("bottomNav").classList.remove("hidden");
-      populateFolderSelects();
-
-      const hash = window.location.hash || "";
-      if (hash.startsWith("#folder-")) {
-        const folderFromHash = normalizePath(decodeURIComponent(hash.replace("#folder-", "")));
-        if (folderFromHash) {
-          showFolderView(folderFromHash, false);
-        } else {
-          showHomeView(false);
-        }
-      } else {
-        showHomeView(false);
-      }
-      fetchFiles();
-      syncFoldersFromWorker();
-    }
-
-    async function login() {
-      const email = document.getElementById("emailInput").value.trim();
-      const password = document.getElementById("passwordInput").value;
-      const msg = document.getElementById("loginMsg");
-      msg.textContent = "লগইন হচ্ছে...";
-
-      const res = await fetch(
-        `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FIREBASE_CONFIG.apiKey}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, password, returnSecureToken: true })
-        }
-      );
-      const data = await res.json();
-      if (!res.ok) {
-        msg.textContent = data.error?.message || "Login failed";
-        return;
-      }
-      idToken = data.idToken;
-      refreshToken = data.refreshToken || "";
-      tokenExpiry = Date.now() + (Number(data.expiresIn || 3600) * 1000);
-      userEmail = data.email;
-      saveSession({ idToken, refreshToken, tokenExpiry, email: userEmail });
-      document.getElementById("passwordInput").value = "";
-      msg.textContent = "";
-      enterAppUI();
-    }
-
-    function logout() {
-      idToken = "";
-      refreshToken = "";
-      tokenExpiry = 0;
-      userEmail = "";
-      allFiles = [];
-      currentFolderPath = "";
-      clearSavedSession();
-      document.getElementById("appView").classList.add("hidden");
-      document.getElementById("bottomNav").classList.add("hidden");
-      document.getElementById("loginView").classList.remove("hidden");
-    }
-
-    // Folder normalization (backward-compatible with older {name, color} records)
-    function normalizeFolderRecord(f) {
-      const rawPath = normalizePath(f.path || (f.parent ? `${f.parent}/${f.name}` : f.name));
-      if (!rawPath) return null;
-      return {
-        path: rawPath,
-        name: getFolderBaseName(rawPath),
-        parent: getParentPath(rawPath),
-        color: f.color || "blue",
-        typeLabel: f.typeLabel || "files"
-      };
-    }
-
-    function getFolders() {
+    function saveLocalCache() {
+      if (!currentUser) return;
       try {
-        const saved = JSON.parse(localStorage.getItem(FOLDERS_KEY) || "null");
-        if (Array.isArray(saved)) {
-          return saved.map(normalizeFolderRecord).filter(Boolean);
-        }
-      } catch {}
-      saveFolders(DEFAULT_FOLDERS);
-      return DEFAULT_FOLDERS.slice();
-    }
-
-    
-    // Cloudflare Worker KV folder sync
-    let folderSyncTimer = null;
-    async function syncFoldersFromWorker() {
-      try {
-        const headers = await getAuthHeaders();
-        if (!headers.Authorization) return;
-        const res = await fetch(`${WORKER_URL}/folders`, { headers });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (Array.isArray(data.folders) && data.folders.length) {
-          saveFolders(data.folders);
-          populateFolderSelects(currentFolderPath);
-          renderHome();
-          if (currentView === "folder") renderFolderViewContent();
-        }
+        const thisMonth = getCurrentMonth();
+        const cList = visible('consumers', consumers);
+        const paidCount = cList.filter((c) => c.paidMonths && c.paidMonths[thisMonth]).length;
+        localStorage.setItem(CACHE_KEY, JSON.stringify({
+          email: currentUser.email || '',
+          consumers: cList.map(({ id, name, consumerId, note, paidMonths }) => ({ id, name, consumerId, note, paidMonths: paidMonths || {} })),
+          notes: visible('notes', notes).map(({ id, title, body, pinned, dateStr }) => ({ id, title, body, pinned: Boolean(pinned), dateStr: dateStr || '' })),
+          vault: visible('vault', vaultItems).map(({ id, label, category, value, note, masked }) => ({ id, label, category, value, note, masked: Boolean(masked) })),
+          links: visible('links', quickLinks).map(({ id, title, url, category }) => ({ id, title, url, category })),
+          counts: {
+            total: cList.length,
+            pending: cList.length - paidCount,
+            paid: paidCount,
+            notes: visible('notes', notes).length,
+            vault: visible('vault', vaultItems).length,
+            links: visible('links', quickLinks).length
+          }
+        }));
       } catch {}
     }
 
-    function pushFoldersToWorker(folders) {
-      clearTimeout(folderSyncTimer);
-      folderSyncTimer = setTimeout(async () => {
-        try {
-          const headers = await getAuthHeaders();
-          if (!headers.Authorization) return;
-          await fetch(`${WORKER_URL}/folders`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json", ...headers },
-            body: JSON.stringify({ folders })
-          });
-        } catch {}
-      }, 250);
+    const _bootCache = loadLocalCache();
+    let consumers = Array.isArray(_bootCache?.consumers) ? _bootCache.consumers : [];
+    let notes = Array.isArray(_bootCache?.notes) ? _bootCache.notes : [];
+    let vaultItems = Array.isArray(_bootCache?.vault) ? _bootCache.vault : [];
+    let quickLinks = Array.isArray(_bootCache?.links) ? _bootCache.links : [];
+    let currentFilter = 'all';
+    let currentVaultCat = 'সব';
+    let selectedMonth = getCurrentMonth();
+    let currentPayId = '';
+    const revealedVaultIds = new Set();
+    const pendingDeletes = new Map(); // key: `${col}:${id}` -> { col, id, timer, interval, toastEl }
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    function saveFolders(folders) {
-      const clean = [];
-      const seen = new Set();
-      for (const f of folders) {
-        const n = normalizeFolderRecord(f);
-        if (!n) continue;
-        const key = n.path.toLowerCase();
-        if (seen.has(key)) continue;
-        seen.add(key);
-        clean.push(n);
-      }
-      localStorage.setItem(FOLDERS_KEY, JSON.stringify(clean));
-      pushFoldersToWorker(clean);
-    }
-
-    function ensureFolderExists(path, color = "blue") {
-      const norm = normalizePath(path);
-      if (!norm) return;
-      const folders = getFolders();
-      const parts = norm.split("/");
-      let acc = "";
-      let changed = false;
-      for (const part of parts) {
-        acc = acc ? `${acc}/${part}` : part;
-        if (!folders.some(f => f.path.toLowerCase() === acc.toLowerCase())) {
-          folders.push({
-            path: acc,
-            name: part,
-            parent: getParentPath(acc),
-            color,
-            typeLabel: "files"
-          });
-          changed = true;
-        }
-      }
-      if (changed) saveFolders(folders);
-    }
-
-    function populateFolderSelects(preferred = "") {
-      const folders = getFolders().sort((a, b) => a.path.localeCompare(b.path));
-      const quickSelect = document.getElementById("quickUploadFolder");
-      if (!folders.length) {
-        quickSelect.innerHTML = `<option value="Documents">Documents</option>`;
-        return;
-      }
-      quickSelect.innerHTML = folders
-        .map(f => `<option value="${escapeHtml(f.path)}">${escapeHtml(f.path)}</option>`)
-        .join("");
-      const pref = normalizePath(preferred);
-      if (pref && folders.some(f => f.path === pref)) {
-        quickSelect.value = pref;
-      }
-    }
-
-    // Backup & Restore helpers
-    function buildBackupPayload() {
-      return {
-        app: "Khushi Cloud",
-        version: 2,
-        createdAt: new Date().toISOString(),
-        userEmail,
-        darkTheme: localStorage.getItem(THEME_KEY) === "1",
-        folders: getFolders(),
-        filesSnapshot: allFiles
-      };
-    }
-
-    function getSavedBackups() {
+    function safeHttpUrl(raw) {
+      let s = String(raw || '').trim();
+      if (!s) return '';
+      if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
       try {
-        const list = JSON.parse(localStorage.getItem(BACKUPS_KEY) || "[]");
-        return Array.isArray(list) ? list : [];
+        const u = new URL(s);
+        if (u.protocol === 'http:' || u.protocol === 'https:') return u.href;
+      } catch {}
+      return '';
+    }
+
+    function getCurrentMonth() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function getTodayISO() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function shiftMonth(ym, delta) {
+      const [y, m] = ym.split('-').map(Number);
+      const d = new Date(y, m - 1 + delta, 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function formatMonthLabel(ym) {
+      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym;
+      const [y, m] = ym.split('-').map(Number);
+      return new Date(y, m - 1, 1).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+    }
+
+    function formatShortDate(val) {
+      try {
+        let d = null;
+        if (val && typeof val.toDate === 'function') d = val.toDate();
+        else if (typeof val === 'string') {
+          const parsed = new Date(val);
+          if (!isNaN(parsed)) d = parsed;
+        }
+        if (!d) return '';
+        return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
       } catch {
-        return [];
+        return '';
       }
     }
 
-    function setSavedBackups(list) {
-      localStorage.setItem(BACKUPS_KEY, JSON.stringify(list.slice(0, 10)));
+    // Format paid date BEFORE Paid label, e.g., "20 Dec · ✓ Paid"
+    function formatPaidBadge(isoDate) {
+      if (!isoDate) return '✓ Paid';
+      const parts = isoDate.split('-');
+      if (parts.length !== 3) return `${esc(isoDate)} · ✓ Paid`;
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      const shortDate = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+      return `${shortDate} · ✓ Paid`;
     }
 
-    function openBackupModal() {
-      document.getElementById("backupMsg").textContent = "";
-      renderBackupList();
-      document.getElementById("backupModal").classList.add("open");
+    function visible(colName, arr) {
+      return arr.filter((item) => !pendingDeletes.has(`${colName}:${item.id}`));
     }
 
-    function closeBackupModal() {
-      document.getElementById("backupModal").classList.remove("open");
+    function showToast(msg, duration = 2600) {
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      $('toastContainer').appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.2s ease';
+        setTimeout(() => el.remove(), 220);
+      }, duration);
     }
 
-    function createLocalBackup() {
-      const payload = buildBackupPayload();
-      const backups = getSavedBackups();
-      backups.unshift({
-        id: "bk_" + Date.now(),
-        createdAt: payload.createdAt,
-        folderCount: payload.folders.length,
-        fileCount: payload.filesSnapshot.length,
-        payload
+    async function copyToClipboard(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch {}
+        ta.remove();
+        return ok;
+      }
+    }
+
+    // Generic 30-second Undo Delete across all 4 Firestore collections
+    function scheduleDeleteWithUndo(colName, item, displayName) {
+      const key = `${colName}:${item.id}`;
+      if (pendingDeletes.has(key)) return;
+      const DURATION = 30;
+      let remaining = DURATION;
+
+      const toastEl = document.createElement('div');
+      toastEl.className = 'toast';
+      toastEl.innerHTML = `
+        <div class="undo-row">
+          <span class="undo-msg"><b>${esc(displayName)}</b> ডিলিট হয়েছে (${remaining}s)</span>
+          <button type="button" class="undo-btn">Undo</button>
+        </div>
+        <div class="undo-progress" style="width:100%"></div>
+      `;
+
+      const msgEl = toastEl.querySelector('.undo-msg');
+      const progressEl = toastEl.querySelector('.undo-progress');
+      const undoBtn = toastEl.querySelector('.undo-btn');
+      $('toastContainer').appendChild(toastEl);
+
+      requestAnimationFrame(() => {
+        progressEl.style.width = `${((remaining - 1) / DURATION) * 100}%`;
       });
-      setSavedBackups(backups);
-      document.getElementById("backupMsg").textContent = "ব্যাকআপ সেভ হয়েছে!";
-      renderBackupList();
+
+      const interval = setInterval(() => {
+        remaining -= 1;
+        if (remaining > 0) {
+          msgEl.innerHTML = `<b>${esc(displayName)}</b> ডিলিট হয়েছে (${remaining}s)`;
+          progressEl.style.width = `${((remaining - 1) / DURATION) * 100}%`;
+        }
+      }, 1000);
+
+      const timer = setTimeout(async () => {
+        clearInterval(interval);
+        pendingDeletes.delete(key);
+        toastEl.remove();
+        if (currentUser) {
+          try {
+            await deleteDoc(doc(db, 'users', currentUser.uid, colName, item.id));
+          } catch (err) {
+            console.error(err);
+            showToast('স্থায়ীভাবে ডিলিট করতে সমস্যা হয়েছে।');
+            renderAll();
+          }
+        }
+      }, DURATION * 1000);
+
+      undoBtn.addEventListener('click', () => {
+        clearTimeout(timer);
+        clearInterval(interval);
+        pendingDeletes.delete(key);
+        toastEl.remove();
+        renderAll();
+        showToast(`${displayName} ফিরিয়ে আনা হয়েছে!`, 2000);
+      });
+
+      pendingDeletes.set(key, { col: colName, id: item.id, timer, interval, toastEl });
+      renderAll();
     }
 
+    async function flushPendingDeletes() {
+      const tasks = [];
+      for (const [, entry] of pendingDeletes.entries()) {
+        clearTimeout(entry.timer);
+        clearInterval(entry.interval);
+        entry.toastEl.remove();
+        if (currentUser) {
+          tasks.push(deleteDoc(doc(db, 'users', currentUser.uid, entry.col, entry.id)).catch(() => {}));
+        }
+      }
+      pendingDeletes.clear();
+      await Promise.all(tasks);
+    }
+
+    // SVG icon snippets
+    const ICON_EDIT = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
+    const ICON_DEL = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>';
+    const ICON_PIN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>';
+    const ICON_EYE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+
+    // Renders
+    function renderHome() {
+      const cList = visible('consumers', consumers);
+      const thisMonth = getCurrentMonth();
+      const paidCount = cList.filter((c) => c.paidMonths && c.paidMonths[thisMonth]).length;
+      $('homeMonthSubtitle').textContent = `WBSEDCL · ${formatMonthLabel(thisMonth)}`;
+      $('homeTotalCount').textContent = cList.length;
+      $('homePendingCount').textContent = cList.length - paidCount;
+      $('homePaidCount').textContent = paidCount;
+
+      const nList = visible('notes', notes);
+      const pinnedCount = nList.filter((n) => n.pinned).length;
+      $('homeNotesCount').textContent = `${nList.length} নোট`;
+      $('homeNotesSub').textContent = pinnedCount > 0 ? `${pinnedCount} টি Pin করা আছে` : 'দরকারি লেখা ও পিন করা নোট';
+
+      $('homeVaultCount').textContent = `${visible('vault', vaultItems).length} টি`;
+      $('homeLinksCount').textContent = `${visible('links', quickLinks).length} লিংক`;
+    }
+
+    function renderConsumers() {
+      const all = visible('consumers', consumers);
+      const paidCount = all.filter((c) => c.paidMonths && c.paidMonths[selectedMonth]).length;
+      $('filterAllCount').textContent = all.length;
+      $('filterPendingCount').textContent = all.length - paidCount;
+      $('filterPaidCount').textContent = paidCount;
+
+      document.querySelectorAll('#electricScreen .pill-btn').forEach((btn) => {
+        const f = btn.dataset.filter;
+        btn.classList.remove('active', 'active-pending', 'active-paid');
+        if (f === currentFilter) {
+          btn.classList.add(f === 'pending' ? 'active-pending' : f === 'paid' ? 'active-paid' : 'active');
+        }
+      });
+
+      const q = $('searchInput').value.trim().toLowerCase();
+      const filtered = all
+        .filter((c) => {
+          const isPaid = Boolean(c.paidMonths && c.paidMonths[selectedMonth]);
+          if (currentFilter === 'pending' && isPaid) return false;
+          if (currentFilter === 'paid' && !isPaid) return false;
+          if (!q) return true;
+          return (
+            (c.name || '').toLowerCase().includes(q) ||
+            (c.consumerId || '').toLowerCase().includes(q) ||
+            (c.note || '').toLowerCase().includes(q)
+          );
+        })
+        .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+
+      const container = $('consumerList');
+      if (all.length === 0) {
+        container.innerHTML = `<div class="empty-state"><strong>এখনও কোনো কনজিউমার যোগ করা হয়নি</strong>উপরের <b>+ নতুন যোগ করুন</b> বাটনে ট্যাপ করো।</div>`;
+        return;
+      }
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state"><strong>কোনো মিল পাওয়া যায়নি</strong>অন্য ফিল্টার বা সার্চ শব্দ দিয়ে দেখো।</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((c) => {
+        const paidDate = c.paidMonths && c.paidMonths[selectedMonth];
+        const isPaid = Boolean(paidDate);
+        return `
+          <article class="consumer-card ${isPaid ? 'is-paid' : ''}">
+            <div class="card-head">
+              <div style="min-width:0;flex:1;">
+                <h3 class="card-name">${esc(c.name)}</h3>
+                <div class="card-id">${esc(c.consumerId)}</div>
+              </div>
+              <div class="card-tools">
+                <button type="button" class="mini-icon-btn" data-action="edit-consumer" data-id="${esc(c.id)}" aria-label="এডিট">${ICON_EDIT}</button>
+                <button type="button" class="mini-icon-btn danger" data-action="del-consumer" data-id="${esc(c.id)}" aria-label="ডিলিট">${ICON_DEL}</button>
+              </div>
+            </div>
+            <div class="card-meta">
+              ${c.note ? `<span class="note-pill">${esc(c.note)}</span>` : '<span></span>'}
+              <button type="button" class="paid-toggle ${isPaid ? 'paid' : ''}" data-action="toggle-paid" data-id="${esc(c.id)}">
+                ${isPaid ? formatPaidBadge(paidDate) : 'Pending · Mark Paid'}
+              </button>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-secondary" data-action="copy-consumer" data-id="${esc(c.id)}">Copy</button>
+              <button type="button" class="btn-primary" data-action="pay-consumer" data-id="${esc(c.id)}">Pay</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderNotes() {
+      const all = visible('notes', notes);
+      const q = $('noteSearchInput').value.trim().toLowerCase();
+      const filtered = all
+        .filter((n) => !q || (n.title || '').toLowerCase().includes(q) || (n.body || '').toLowerCase().includes(q))
+        .sort((a, b) => {
+          if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
+          const ta = a.updatedAt?.toMillis?.() || 0;
+          const tb = b.updatedAt?.toMillis?.() || 0;
+          return tb - ta;
+        });
+
+      const container = $('notesList');
+      if (all.length === 0) {
+        container.innerHTML = `<div class="empty-state"><strong>কোনো নোট সেভ করা নেই</strong>উপরের <b>+ নতুন নোট</b> বাটনে ট্যাপ করে প্রথম নোট লেখো।</div>`;
+        return;
+      }
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state"><strong>কোনো নোট মেলেনি</strong>অন্য শব্দ দিয়ে সার্চ করে দেখো।</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((n) => {
+        const dt = formatShortDate(n.updatedAt) || formatShortDate(n.createdAt) || esc(n.dateStr || '');
+        return `
+          <article class="consumer-card ${n.pinned ? 'is-pinned' : ''}">
+            <div class="card-head">
+              <div style="min-width:0;flex:1;">
+                ${n.pinned ? '<div class="pin-tag">Pinned</div>' : ''}
+                <h3 class="card-name">${esc(n.title)}</h3>
+              </div>
+              <div class="card-tools">
+                <button type="button" class="mini-icon-btn ${n.pinned ? 'pinned' : ''}" data-action="pin-note" data-id="${esc(n.id)}" title="Pin/Unpin">${ICON_PIN}</button>
+                <button type="button" class="mini-icon-btn" data-action="edit-note" data-id="${esc(n.id)}" title="এডিট">${ICON_EDIT}</button>
+                <button type="button" class="mini-icon-btn danger" data-action="del-note" data-id="${esc(n.id)}" title="ডিলিট">${ICON_DEL}</button>
+              </div>
+            </div>
+            ${n.body ? `<p class="note-body">${esc(n.body)}</p>` : ''}
+            <div class="card-meta">
+              <span class="date-text">${dt}</span>
+              <button type="button" class="btn-secondary" style="padding:6px 12px;font-size:12.5px;" data-action="copy-note" data-id="${esc(n.id)}">Copy</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderVault() {
+      const all = visible('vault', vaultItems);
+      document.querySelectorAll('#vaultCatChips .pill-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.vcat === currentVaultCat);
+      });
+
+      const q = $('vaultSearchInput').value.trim().toLowerCase();
+      const filtered = all
+        .filter((v) => {
+          if (currentVaultCat !== 'সব' && v.category !== currentVaultCat) return false;
+          if (!q) return true;
+          return (
+            (v.label || '').toLowerCase().includes(q) ||
+            (v.value || '').toLowerCase().includes(q) ||
+            (v.note || '').toLowerCase().includes(q) ||
+            (v.category || '').toLowerCase().includes(q)
+          );
+        })
+        .sort((a, b) => (a.label || '').localeCompare(b.label || ''));
+
+      const container = $('vaultList');
+      if (all.length === 0) {
+        container.innerHTML = `<div class="empty-state"><strong>ভল্টে এখনও কিছু সেভ নেই</strong>গাড়ি/মিটার নম্বর বা ইমার্জেন্সি কনট্যাক্ট যোগ করতে <b>+ নতুন যোগ করুন</b>-এ ট্যাপ করো।</div>`;
+        return;
+      }
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state"><strong>কোনো তথ্য মেলেনি</strong>অন্য ক্যাটাগরি বা সার্চ শব্দ দিয়ে দেখো।</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((v) => {
+        const isHidden = Boolean(v.masked) && !revealedVaultIds.has(v.id);
+        const valText = isHidden ? '••••••••••' : esc(v.value);
+        return `
+          <article class="consumer-card">
+            <div class="card-head">
+              <div style="min-width:0;flex:1;">
+                <h3 class="card-name">${esc(v.label)}</h3>
+                <div class="card-id">${valText}</div>
+              </div>
+              <div class="card-tools">
+                ${v.masked ? `<button type="button" class="mini-icon-btn" data-action="reveal-vault" data-id="${esc(v.id)}" title="দেখুন/লুকান">${ICON_EYE}</button>` : ''}
+                <button type="button" class="mini-icon-btn" data-action="edit-vault" data-id="${esc(v.id)}" title="এডিট">${ICON_EDIT}</button>
+                <button type="button" class="mini-icon-btn danger" data-action="del-vault" data-id="${esc(v.id)}" title="ডিলিট">${ICON_DEL}</button>
+              </div>
+            </div>
+            <div class="card-meta">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="note-pill">${esc(v.category || 'অন্যান্য')}</span>
+                ${v.note ? `<span class="note-pill">${esc(v.note)}</span>` : ''}
+              </div>
+              <button type="button" class="btn-secondary" style="padding:7px 14px;font-size:13px;" data-action="copy-vault" data-id="${esc(v.id)}">Copy</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderLinks() {
+      const all = visible('links', quickLinks);
+      const q = $('linkSearchInput').value.trim().toLowerCase();
+      const filtered = all
+        .filter((l) => !q || (l.title || '').toLowerCase().includes(q) || (l.url || '').toLowerCase().includes(q) || (l.category || '').toLowerCase().includes(q))
+        .sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+
+      const container = $('linksList');
+      if (all.length === 0) {
+        container.innerHTML = `<div class="empty-state"><strong>কোনো শর্টকাট লিংক নেই</strong>গ্যাস বুকিং বা সরকারি পোর্টালের লিংক সেভ করতে <b>+ নতুন লিংক</b>-এ ট্যাপ করো।</div>`;
+        return;
+      }
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state"><strong>কোনো লিংক মেলেনি</strong>অন্য শব্দ দিয়ে সার্চ করে দেখো।</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((l) => {
+        const href = safeHttpUrl(l.url);
+        return `
+          <article class="consumer-card">
+            <div class="card-head">
+              <div style="min-width:0;flex:1;">
+                <h3 class="card-name">${esc(l.title)}</h3>
+                <div class="link-url">${esc(href || l.url)}</div>
+              </div>
+              <div class="card-tools">
+                <button type="button" class="mini-icon-btn" data-action="edit-link" data-id="${esc(l.id)}" title="এডিট">${ICON_EDIT}</button>
+                <button type="button" class="mini-icon-btn danger" data-action="del-link" data-id="${esc(l.id)}" title="ডিলিট">${ICON_DEL}</button>
+              </div>
+            </div>
+            ${l.category ? `<div style="margin-top:8px;"><span class="note-pill">${esc(l.category)}</span></div>` : ''}
+            <div class="card-actions">
+              <button type="button" class="btn-secondary" data-action="copy-link" data-id="${esc(l.id)}">Copy</button>
+              ${href ? `<a class="btn-primary" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Open</a>` : `<button type="button" class="btn-primary" disabled>Invalid URL</button>`}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderHome();
+      renderConsumers();
+      renderNotes();
+      renderVault();
+      renderLinks();
+    }
+
+    // Screen Navigation
+    const SCREENS = {
+      home: 'homeScreen',
+      electric: 'electricScreen',
+      notes: 'notesScreen',
+      vault: 'vaultScreen',
+      links: 'linksScreen'
+    };
+
+    let currentScreen = 'home';
+    let backPressCount = 0;
+    let lastBackPressTime = 0;
+    let historyReady = false;
+
+    function initBackHistory() {
+      if (historyReady) return;
+      historyReady = true;
+      history.replaceState({ msType: 'guard', screen: 'home' }, '');
+      history.pushState({ msType: 'home', screen: 'home' }, '');
+    }
+
+    function applyScreenUI(name) {
+      currentScreen = name;
+      Object.entries(SCREENS).forEach(([k, id]) => {
+        $(id).classList.toggle('hidden', k !== name);
+      });
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function showScreen(name, fromPop = false) {
+      if (!fromPop) {
+        initBackHistory();
+      renderAll();
+        if (name === 'home') {
+          backPressCount = 0;
+          if (history.state && history.state.msType === 'sub') {
+            history.back();
+            return;
+          }
+        } else {
+          backPressCount = 0;
+          if (currentScreen === 'home') {
+            history.pushState({ msType: 'sub', screen: name }, '');
+          } else {
+            history.replaceState({ msType: 'sub', screen: name }, '');
+          }
+        }
+      }
+      applyScreenUI(name);
+    }
+
+    window.addEventListener('popstate', (e) => {
+      if (!historyReady || !currentUser) return;
+
+      // 1. If a modal is open, close it first and stay on current screen
+      const openModalEl = document.querySelector('.modal-backdrop:not(.hidden)');
+      if (openModalEl) {
+        openModalEl.classList.add('hidden');
+        history.pushState(
+          { msType: currentScreen === 'home' ? 'home' : 'sub', screen: currentScreen },
+          ''
+        );
+        return;
+      }
+
+      // 2. From any sub-tab, Back always returns to Home
+      if (currentScreen !== 'home') {
+        backPressCount = 0;
+        applyScreenUI('home');
+        if (e.state && e.state.msType === 'guard') {
+          history.pushState({ msType: 'home', screen: 'home' }, '');
+        }
+        return;
+      }
+
+      // 3. On Home screen, require 3 back presses within 2.5s to close app
+      const now = Date.now();
+      if (now - lastBackPressTime > 2500) {
+        backPressCount = 0;
+      }
+      backPressCount += 1;
+      lastBackPressTime = now;
+
+      if (backPressCount === 1) {
+        showToast('অ্যাপ বন্ধ করতে আর ২ বার ব্যাক করুন', 2200);
+        history.pushState({ msType: 'home', screen: 'home' }, '');
+      } else if (backPressCount === 2) {
+        showToast('অ্যাপ বন্ধ করতে আর ১ বার ব্যাক করুন', 2200);
+        history.pushState({ msType: 'home', screen: 'home' }, '');
+      } else {
+        backPressCount = 0;
+        history.back();
+      }
+    });
+
+    document.querySelectorAll('[data-nav]').forEach((btn) => {
+      btn.addEventListener('click', () => showScreen(btn.dataset.nav));
+    });
+    document.querySelectorAll('.back-home').forEach((btn) => {
+      btn.addEventListener('click', () => showScreen('home'));
+    });
+
+    // Modals
+    function openModal(id) { $(id).classList.remove('hidden'); }
+    function closeModal(id) { $(id).classList.add('hidden'); }
+    document.querySelectorAll('[data-close]').forEach((btn) => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+    document.querySelectorAll('.modal-backdrop').forEach((bd) => {
+      bd.addEventListener('click', (e) => { if (e.target === bd) bd.classList.add('hidden'); });
+    });
+
+    // Firebase Auth
+    setPersistence(auth, browserLocalPersistence).catch(() => {});
+
+    onAuthStateChanged(auth, (user) => {
+      $('loadingScreen').classList.add('hidden');
+      currentUser = user;
+      unsubscribers.forEach((u) => u());
+      unsubscribers = [];
+
+      if (!user) {
+        consumers = []; notes = []; vaultItems = []; quickLinks = [];
+        try { localStorage.removeItem(CACHE_KEY); } catch {}
+        $('appShell').classList.add('hidden');
+        $('loginScreen').classList.remove('hidden');
+        return;
+      }
+
+      $('loginScreen').classList.add('hidden');
+      $('appShell').classList.remove('hidden');
+      $('userEmailLabel').textContent = user.email || '';
+      $('monthSelector').value = selectedMonth;
+      initBackHistory();
+
+      const subscribe = (colName, setter) => {
+        const unsub = onSnapshot(
+          collection(db, 'users', user.uid, colName),
+          (snap) => {
+            setter(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
+            $('syncStatusText').textContent = 'Cloud Sync চালু';
+            renderAll();
+            saveLocalCache();
+          },
+          (err) => {
+            console.error(colName, err);
+            $('syncStatusText').textContent = 'সিঙ্ক সমস্যা হয়েছে';
+          }
+        );
+        unsubscribers.push(unsub);
+      };
+
+      subscribe('consumers', (v) => { consumers = v; });
+      subscribe('notes', (v) => { notes = v; });
+      subscribe('vault', (v) => { vaultItems = v; });
+      subscribe('links', (v) => { quickLinks = v; });
+    });
+
+    // Login
+    $('togglePwBtn').addEventListener('click', () => {
+      const inp = $('loginPassword');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    });
+
+    $('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = $('loginError');
+      const btn = $('loginSubmitBtn');
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.innerHTML = '<span>লগইন হচ্ছে...</span>';
+      try {
+        await signInWithEmailAndPassword(auth, $('loginEmail').value.trim(), $('loginPassword').value);
+      } catch (err) {
+        let msg = 'লগইন করা যায়নি। ইমেইল ও পাসওয়ার্ড আবার দেখুন।';
+        if (['auth/invalid-credential', 'auth/wrong-password', 'auth/user-not-found'].includes(err.code)) {
+          msg = 'ইমেইল বা পাসওয়ার্ড ভুল হয়েছে।';
+        } else if (err.code === 'auth/unauthorized-domain') {
+          msg = 'এই ডোমেইনটি Firebase Authorized domains-এ যোগ করা নেই।';
+        } else if (err.code === 'auth/too-many-requests') {
+          msg = 'অনেকবার ভুল চেষ্টা হয়েছে। কিছুক্ষণ পরে চেষ্টা করুন।';
+        }
+        errEl.textContent = msg;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>লগইন করুন</span>';
+      }
+    });
+
+    $('logoutBtn').addEventListener('click', async () => {
+      await flushPendingDeletes();
+      try { localStorage.removeItem(CACHE_KEY); } catch {}
+      await signOut(auth);
+      showScreen('home');
+    });
+
+    // Manual Cloud Sync (all 4 collections)
+    async function manualCloudSync() {
+      if (!currentUser) return;
+      const syncBtns = Array.from(document.querySelectorAll('.sync-trigger'));
+      syncBtns.forEach((b) => { b.classList.add('syncing'); b.disabled = true; });
+      $('syncStatusText').textContent = 'সিঙ্ক হচ্ছে...';
+      try {
+        await setDoc(
+          doc(db, 'users', currentUser.uid, 'meta', 'sync'),
+          {
+            lastSyncAt: serverTimestamp(),
+            counts: {
+              consumers: visible('consumers', consumers).length,
+              notes: visible('notes', notes).length,
+              vault: visible('vault', vaultItems).length,
+              links: visible('links', quickLinks).length
+            }
+          },
+          { merge: true }
+        );
+        const [cSnap, nSnap, vSnap, lSnap] = await Promise.all([
+          getDocsFromServer(collection(db, 'users', currentUser.uid, 'consumers')),
+          getDocsFromServer(collection(db, 'users', currentUser.uid, 'notes')),
+          getDocsFromServer(collection(db, 'users', currentUser.uid, 'vault')),
+          getDocsFromServer(collection(db, 'users', currentUser.uid, 'links'))
+        ]);
+        consumers = cSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        notes = nSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        vaultItems = vSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        quickLinks = lSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderAll();
+
+        const timeStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        $('syncStatusText').textContent = `সিঙ্ক সম্পন্ন · ${timeStr}`;
+        showToast('সব ডেটা ক্লাউডে সিঙ্ক ও সেভ হয়ে গেছে!');
+      } catch (err) {
+        console.error(err);
+        $('syncStatusText').textContent = 'সিঙ্ক ব্যর্থ হয়েছে';
+        showToast('সিঙ্ক করা যায়নি। ইন্টারনেট চেক করুন।');
+      } finally {
+        syncBtns.forEach((b) => { b.classList.remove('syncing'); b.disabled = false; });
+      }
+    }
+    document.querySelectorAll('.sync-trigger').forEach((b) => b.addEventListener('click', manualCloudSync));
+    document.querySelectorAll('.backup-trigger').forEach((b) => b.addEventListener('click', () => openModal('backupModal')));
+
+    // ELECTRIC BILLS events
+    $('monthSelector').addEventListener('change', (e) => {
+      if (e.target.value) { selectedMonth = e.target.value; renderConsumers(); }
+    });
+    $('prevMonthBtn').addEventListener('click', () => {
+      selectedMonth = shiftMonth(selectedMonth, -1); $('monthSelector').value = selectedMonth; renderConsumers();
+    });
+    $('nextMonthBtn').addEventListener('click', () => {
+      selectedMonth = shiftMonth(selectedMonth, 1); $('monthSelector').value = selectedMonth; renderConsumers();
+    });
+    document.querySelectorAll('#electricScreen .pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => { currentFilter = btn.dataset.filter; renderConsumers(); });
+    });
+    $('searchInput').addEventListener('input', renderConsumers);
+
+    $('addConsumerBtn').addEventListener('click', () => {
+      $('editDocId').value = '';
+      $('consumerModalTitle').textContent = 'নতুন কনজিউমার যোগ করুন';
+      $('consumerName').value = ''; $('consumerIdInput').value = ''; $('consumerNote').value = '';
+      openModal('consumerModal');
+    });
+
+    $('consumerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const docId = $('editDocId').value.trim();
+      const name = $('consumerName').value.trim();
+      const consumerId = $('consumerIdInput').value.trim();
+      const note = $('consumerNote').value.trim();
+      if (!name || !consumerId) return;
+      const btn = $('saveConsumerBtn'); btn.disabled = true; btn.textContent = 'সেভ হচ্ছে...';
+      try {
+        if (docId) {
+          await updateDoc(doc(db, 'users', currentUser.uid, 'consumers', docId), { name, consumerId, note, updatedAt: serverTimestamp() });
+          showToast('আপডেট হয়ে গেছে!');
+        } else {
+          await addDoc(collection(db, 'users', currentUser.uid, 'consumers'), { name, consumerId, note, paidMonths: {}, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+          showToast('নতুন কনজিউমার যোগ হয়েছে!');
+        }
+        closeModal('consumerModal');
+      } catch (err) { console.error(err); showToast('সেভ করা যায়নি।'); }
+      finally { btn.disabled = false; btn.textContent = 'সেভ করুন'; }
+    });
+
+    $('consumerList').addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn || !currentUser) return;
+      const item = consumers.find((c) => c.id === btn.dataset.id);
+      if (!item) return;
+      const act = btn.dataset.action;
+      if (act === 'copy-consumer') {
+        showToast((await copyToClipboard(item.consumerId)) ? `কপি হয়েছে: ${item.consumerId}` : 'কপি করা যায়নি।');
+      } else if (act === 'pay-consumer') {
+        currentPayId = item.consumerId;
+        $('payModalTitle').textContent = item.name;
+        $('payConsumerIdText').textContent = item.consumerId;
+        $('payCopiedBadge').classList.toggle('hidden', !(await copyToClipboard(item.consumerId)));
+        openModal('payModal');
+      } else if (act === 'edit-consumer') {
+        $('editDocId').value = item.id;
+        $('consumerModalTitle').textContent = 'কনজিউমার এডিট করুন';
+        $('consumerName').value = item.name || '';
+        $('consumerIdInput').value = item.consumerId || '';
+        $('consumerNote').value = item.note || '';
+        openModal('consumerModal');
+      } else if (act === 'del-consumer') {
+        scheduleDeleteWithUndo('consumers', item, item.name);
+      } else if (act === 'toggle-paid') {
+        const paidMonths = { ...(item.paidMonths || {}) };
+        if (paidMonths[selectedMonth]) delete paidMonths[selectedMonth];
+        else paidMonths[selectedMonth] = getTodayISO();
+        try {
+          await updateDoc(doc(db, 'users', currentUser.uid, 'consumers', item.id), { paidMonths, updatedAt: serverTimestamp() });
+          showToast(paidMonths[selectedMonth] ? `${formatPaidBadge(paidMonths[selectedMonth])} সেভ হয়েছে` : 'Pending হিসেবে মার্ক করা হয়েছে', 1800);
+        } catch { showToast('আপডেট করা যায়নি।'); }
+      }
+    });
+
+    $('payRecopyBtn').addEventListener('click', async () => {
+      const ok = await copyToClipboard(currentPayId);
+      $('payCopiedBadge').classList.toggle('hidden', !ok);
+      showToast(ok ? 'Consumer ID আবার কপি হয়েছে!' : 'কপি করা যায়নি।', 1800);
+    });
+
+    // NOTES events
+    $('noteSearchInput').addEventListener('input', renderNotes);
+    $('addNoteBtn').addEventListener('click', () => {
+      $('editNoteId').value = '';
+      $('noteModalTitle').textContent = 'নতুন নোট';
+      $('noteTitleInput').value = ''; $('noteBodyInput').value = ''; $('notePinnedInput').checked = false;
+      openModal('noteModal');
+    });
+    $('noteForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const docId = $('editNoteId').value.trim();
+      const title = $('noteTitleInput').value.trim();
+      const body = $('noteBodyInput').value.trim();
+      const pinned = $('notePinnedInput').checked;
+      if (!title) return;
+      const btn = $('saveNoteBtn'); btn.disabled = true; btn.textContent = 'সেভ হচ্ছে...';
+      try {
+        if (docId) {
+          await updateDoc(doc(db, 'users', currentUser.uid, 'notes', docId), { title, body, pinned, dateStr: getTodayISO(), updatedAt: serverTimestamp() });
+          showToast('নোট আপডেট হয়েছে!');
+        } else {
+          await addDoc(collection(db, 'users', currentUser.uid, 'notes'), { title, body, pinned, dateStr: getTodayISO(), createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+          showToast('নতুন নোট সেভ হয়েছে!');
+        }
+        closeModal('noteModal');
+      } catch (err) { console.error(err); showToast('নোট সেভ করা যায়নি।'); }
+      finally { btn.disabled = false; btn.textContent = 'সেভ করুন'; }
+    });
+    $('notesList').addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn || !currentUser) return;
+      const item = notes.find((n) => n.id === btn.dataset.id);
+      if (!item) return;
+      const act = btn.dataset.action;
+      if (act === 'copy-note') {
+        const txt = item.body ? `${item.title}\n${item.body}` : item.title;
+        showToast((await copyToClipboard(txt)) ? 'নোট কপি হয়েছে!' : 'কপি করা যায়নি।', 1800);
+      } else if (act === 'pin-note') {
+        try {
+          await updateDoc(doc(db, 'users', currentUser.uid, 'notes', item.id), { pinned: !item.pinned, updatedAt: serverTimestamp() });
+        } catch { showToast('Pin পরিবর্তন করা যায়নি।'); }
+      } else if (act === 'edit-note') {
+        $('editNoteId').value = item.id;
+        $('noteModalTitle').textContent = 'নোট এডিট করুন';
+        $('noteTitleInput').value = item.title || '';
+        $('noteBodyInput').value = item.body || '';
+        $('notePinnedInput').checked = Boolean(item.pinned);
+        openModal('noteModal');
+      } else if (act === 'del-note') {
+        scheduleDeleteWithUndo('notes', item, item.title);
+      }
+    });
+
+    // VAULT events
+    document.querySelectorAll('#vaultCatChips .pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => { currentVaultCat = btn.dataset.vcat; renderVault(); });
+    });
+    $('vaultSearchInput').addEventListener('input', renderVault);
+    $('addVaultBtn').addEventListener('click', () => {
+      $('editVaultId').value = '';
+      $('vaultModalTitle').textContent = 'নতুন জরুরি তথ্য';
+      $('vaultLabelInput').value = ''; $('vaultCategoryInput').value = 'গাড়ি';
+      $('vaultValueInput').value = ''; $('vaultNoteInput').value = ''; $('vaultMaskInput').checked = false;
+      openModal('vaultModal');
+    });
+    $('vaultForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const docId = $('editVaultId').value.trim();
+      const label = $('vaultLabelInput').value.trim();
+      const category = $('vaultCategoryInput').value;
+      const value = $('vaultValueInput').value.trim();
+      const note = $('vaultNoteInput').value.trim();
+      const masked = $('vaultMaskInput').checked;
+      if (!label || !value) return;
+      const btn = $('saveVaultBtn'); btn.disabled = true; btn.textContent = 'সেভ হচ্ছে...';
+      try {
+        if (docId) {
+          await updateDoc(doc(db, 'users', currentUser.uid, 'vault', docId), { label, category, value, note, masked, updatedAt: serverTimestamp() });
+          showToast('তথ্য আপডেট হয়েছে!');
+        } else {
+          await addDoc(collection(db, 'users', currentUser.uid, 'vault'), { label, category, value, note, masked, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+          showToast('নতুন তথ্য সেভ হয়েছে!');
+        }
+        closeModal('vaultModal');
+      } catch (err) { console.error(err); showToast('সেভ করা যায়নি।'); }
+      finally { btn.disabled = false; btn.textContent = 'সেভ করুন'; }
+    });
+    $('vaultList').addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn || !currentUser) return;
+      const item = vaultItems.find((v) => v.id === btn.dataset.id);
+      if (!item) return;
+      const act = btn.dataset.action;
+      if (act === 'copy-vault') {
+        showToast((await copyToClipboard(item.value)) ? `${item.label} কপি হয়েছে!` : 'কপি করা যায়নি।', 1800);
+      } else if (act === 'reveal-vault') {
+        if (revealedVaultIds.has(item.id)) revealedVaultIds.delete(item.id);
+        else revealedVaultIds.add(item.id);
+        renderVault();
+      } else if (act === 'edit-vault') {
+        $('editVaultId').value = item.id;
+        $('vaultModalTitle').textContent = 'তথ্য এডিট করুন';
+        $('vaultLabelInput').value = item.label || '';
+        $('vaultCategoryInput').value = item.category || 'অন্যান্য';
+        $('vaultValueInput').value = item.value || '';
+        $('vaultNoteInput').value = item.note || '';
+        $('vaultMaskInput').checked = Boolean(item.masked);
+        openModal('vaultModal');
+      } else if (act === 'del-vault') {
+        scheduleDeleteWithUndo('vault', item, item.label);
+      }
+    });
+
+    // QUICK LINKS events
+    $('linkSearchInput').addEventListener('input', renderLinks);
+    $('addLinkBtn').addEventListener('click', () => {
+      $('editLinkId').value = '';
+      $('linkModalTitle').textContent = 'নতুন পোর্টাল লিংক';
+      $('linkTitleInput').value = ''; $('linkUrlInput').value = ''; $('linkCategoryInput').value = '';
+      openModal('linkModal');
+    });
+    $('linkForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const docId = $('editLinkId').value.trim();
+      const title = $('linkTitleInput').value.trim();
+      const url = safeHttpUrl($('linkUrlInput').value);
+      const category = $('linkCategoryInput').value.trim();
+      if (!title || !url) { showToast('সঠিক http/https লিংক দিন।'); return; }
+      const btn = $('saveLinkBtn'); btn.disabled = true; btn.textContent = 'সেভ হচ্ছে...';
+      try {
+        if (docId) {
+          await updateDoc(doc(db, 'users', currentUser.uid, 'links', docId), { title, url, category, updatedAt: serverTimestamp() });
+          showToast('লিংক আপডেট হয়েছে!');
+        } else {
+          await addDoc(collection(db, 'users', currentUser.uid, 'links'), { title, url, category, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+          showToast('নতুন লিংক সেভ হয়েছে!');
+        }
+        closeModal('linkModal');
+      } catch (err) { console.error(err); showToast('লিংক সেভ করা যায়নি।'); }
+      finally { btn.disabled = false; btn.textContent = 'সেভ করুন'; }
+    });
+    $('linksList').addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn || !currentUser) return;
+      const item = quickLinks.find((l) => l.id === btn.dataset.id);
+      if (!item) return;
+      const act = btn.dataset.action;
+      if (act === 'copy-link') {
+        showToast((await copyToClipboard(item.url)) ? 'লিংক কপি হয়েছে!' : 'কপি করা যায়নি।', 1800);
+      } else if (act === 'edit-link') {
+        $('editLinkId').value = item.id;
+        $('linkModalTitle').textContent = 'লিংক এডিট করুন';
+        $('linkTitleInput').value = item.title || '';
+        $('linkUrlInput').value = item.url || '';
+        $('linkCategoryInput').value = item.category || '';
+        openModal('linkModal');
+      } else if (act === 'del-link') {
+        scheduleDeleteWithUndo('links', item, item.title);
+      }
+    });
+
+    // EXPORT / RESTORE JSON (v2 covers all 4 modules; backward compatible with v1)
     function exportBackupJson() {
-      const payload = buildBackupPayload();
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const payload = {
+        app: 'My Services',
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        consumers: visible('consumers', consumers).map(({ name, consumerId, note, paidMonths }) => ({
+          name: name || '', consumerId: consumerId || '', note: note || '', paidMonths: paidMonths || {}
+        })),
+        notes: visible('notes', notes).map(({ title, body, pinned, dateStr }) => ({
+          title: title || '', body: body || '', pinned: Boolean(pinned), dateStr: dateStr || getTodayISO()
+        })),
+        vault: visible('vault', vaultItems).map(({ label, category, value, note, masked }) => ({
+          label: label || '', category: category || 'অন্যান্য', value: value || '', note: note || '', masked: Boolean(masked)
+        })),
+        links: visible('links', quickLinks).map(({ title, url, category }) => ({
+          title: title || '', url: url || '', category: category || ''
+        }))
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
+      const a = document.createElement('a');
       a.href = url;
-      a.download = `khushi-cloud-backup-${stamp}.json`;
+      a.download = `my-services-backup-${getTodayISO()}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      document.getElementById("backupMsg").textContent = "JSON ব্যাকআপ ডাউনলোড শুরু হয়েছে।";
+      showToast('সম্পূর্ণ ব্যাকআপ JSON ডাউনলোড হয়েছে!');
     }
 
-    function applyBackupPayload(payload) {
-      if (!payload || !Array.isArray(payload.folders)) {
-        alert("সঠিক ব্যাকআপ ফাইল নয়।");
-        return;
-      }
-      saveFolders(payload.folders);
-      if (Array.isArray(payload.filesSnapshot)) {
-        allFiles = payload.filesSnapshot;
-      }
-      const isDark = !!payload.darkTheme;
-      document.body.classList.toggle("dark", isDark);
-      localStorage.setItem(THEME_KEY, isDark ? "1" : "0");
-      populateFolderSelects(currentFolderPath);
-      renderHome();
-      if (currentView === "folder") renderFolderViewContent();
-      document.getElementById("backupMsg").textContent = "ব্যাকআপ রিস্টোর সফল হয়েছে!";
-    }
+    $('homeExportBtn').addEventListener('click', exportBackupJson);
+    $('exportJsonBtn').addEventListener('click', exportBackupJson);
+    $('triggerRestoreBtn').addEventListener('click', () => $('restoreFileInput').click());
 
-    function restoreSavedBackup(id) {
-      const item = getSavedBackups().find(b => b.id === id);
-      if (!item || !item.payload) return;
-      if (!confirm("এই ব্যাকআপ থেকে ফোল্ডার ও স্ন্যাপশট রিস্টোর করতে চান?")) return;
-      applyBackupPayload(item.payload);
-    }
+    $('restoreFileInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      e.target.value = '';
+      if (!file || !currentUser) return;
+      try {
+        const data = JSON.parse(await file.text());
+        let added = 0;
 
-    function deleteSavedBackup(id) {
-      const updated = getSavedBackups().filter(b => b.id !== id);
-      setSavedBackups(updated);
-      renderBackupList();
-    }
-
-    function importBackupJson(input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result || "{}"));
-          applyBackupPayload(parsed);
-        } catch {
-          alert("JSON ফাইল পড়া যায়নি।");
-        }
-      };
-      reader.readAsText(file);
-      input.value = "";
-    }
-
-    function renderBackupList() {
-      const list = getSavedBackups();
-      const el = document.getElementById("backupList");
-      if (!list.length) {
-        el.innerHTML = `<p class="muted" style="margin:0;">কোনো সেভ করা ব্যাকআপ নেই।</p>`;
-        return;
-      }
-      el.innerHTML = list.map(b => {
-        const dt = new Date(b.createdAt).toLocaleString();
-        return `
-          <div class="backup-item">
-            <div>
-              <div style="font-size:13px;font-weight:700;">${escapeHtml(dt)}</div>
-              <div class="muted">${b.folderCount} folders • ${b.fileCount} files</div>
-            </div>
-            <div style="display:flex;gap:6px;">
-              <button class="link-btn" onclick="restoreSavedBackup('${escapeJsAttr(b.id)}')">Restore</button>
-              <button class="link-btn danger" onclick="deleteSavedBackup('${escapeJsAttr(b.id)}')">Del</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function openFirstAvailableFolder() {
-      const roots = getFolders().filter(f => !f.parent);
-      const target = currentFolderPath || (roots[0] && roots[0].path) || "Documents";
-      openFolder(target);
-    }
-
-    function openCreateFolderModal(parentPath = "") {
-      createFolderParentPath = normalizePath(parentPath);
-      const titleEl = document.getElementById("createFolderModalTitle");
-      const hintEl = document.getElementById("createFolderParentHint");
-      if (createFolderParentPath) {
-        titleEl.textContent = "নতুন সাব-ফোল্ডার";
-        hintEl.textContent = `ভেতরে তৈরি হবে: ${createFolderParentPath} / ...`;
-      } else {
-        titleEl.textContent = "নতুন ফোল্ডার";
-        hintEl.textContent = "হোম স্ক্রিনে নতুন ফোল্ডার তৈরি হবে।";
-      }
-      document.getElementById("folderModal").classList.add("open");
-      document.getElementById("newFolderInput").focus();
-    }
-
-    function closeFolderModal() {
-      document.getElementById("folderModal").classList.remove("open");
-    }
-
-    function addFolder() {
-      const input = document.getElementById("newFolderInput");
-      const color = document.getElementById("newFolderColor").value || "blue";
-      const rawName = input.value.replace(/[/\\]/g, " ").trim();
-      if (!rawName) return;
-
-      const fullPath = createFolderParentPath ? `${createFolderParentPath}/${rawName}` : rawName;
-      ensureFolderExists(fullPath, color);
-
-      input.value = "";
-      closeFolderModal();
-      populateFolderSelects(fullPath);
-      renderHome();
-      openFolder(fullPath);
-    }
-
-    // Long-press popup handlers
-    function startFolderPress(el, folderPath) {
-      clearTimeout(longPressTimer);
-      longPressTriggered = false;
-      el.classList.add("pressing");
-      longPressTimer = setTimeout(() => {
-        longPressTriggered = true;
-        el.classList.remove("pressing");
-        if (navigator.vibrate) navigator.vibrate(25);
-        openFolderActionModal(folderPath);
-      }, LONG_PRESS_MS);
-    }
-
-    function cancelFolderPress(el) {
-      clearTimeout(longPressTimer);
-      if (el) el.classList.remove("pressing");
-    }
-
-    function handleFolderClick(folderPath) {
-      if (longPressTriggered) {
-        longPressTriggered = false;
-        return;
-      }
-      openFolder(folderPath);
-    }
-
-    function openFolderActionModal(folderPath) {
-      selectedFolderPathForMenu = normalizePath(folderPath);
-      const count = countFilesRecursive(selectedFolderPathForMenu);
-      const subCount = getChildFolders(selectedFolderPathForMenu).length;
-      document.getElementById("actionFolderTitle").textContent = getFolderBaseName(selectedFolderPathForMenu);
-      document.getElementById("actionFolderMeta").textContent = `${selectedFolderPathForMenu} • ${subCount} টি সাব-ফোল্ডার • ${count} টি ফাইল`;
-      document.getElementById("folderActionModal").classList.add("open");
-    }
-
-    function closeFolderActionModal() {
-      document.getElementById("folderActionModal").classList.remove("open");
-    }
-
-    function openSelectedFolderFromMenu() {
-      const target = selectedFolderPathForMenu;
-      closeFolderActionModal();
-      if (target) openFolder(target);
-    }
-
-    function openCreateSubfolderFromMenu() {
-      const target = selectedFolderPathForMenu;
-      closeFolderActionModal();
-      if (target) openCreateFolderModal(target);
-    }
-
-    function openRenameFolderModal() {
-      const folders = getFolders();
-      const folderObj = folders.find(f => f.path === selectedFolderPathForMenu);
-      closeFolderActionModal();
-      document.getElementById("renameFolderInput").value = getFolderBaseName(selectedFolderPathForMenu) || "";
-      document.getElementById("renameFolderColor").value = (folderObj && folderObj.color) || "blue";
-      document.getElementById("renameFolderModal").classList.add("open");
-      document.getElementById("renameFolderInput").focus();
-    }
-
-    function closeRenameFolderModal() {
-      document.getElementById("renameFolderModal").classList.remove("open");
-    }
-
-    function saveRenameFolder() {
-      const oldPath = selectedFolderPathForMenu;
-      const newBaseName = document.getElementById("renameFolderInput").value.replace(/[/\\]/g, " ").trim();
-      const newColor = document.getElementById("renameFolderColor").value || "blue";
-      if (!oldPath || !newBaseName) return;
-
-      const parent = getParentPath(oldPath);
-      const newPath = parent ? `${parent}/${newBaseName}` : newBaseName;
-
-      const folders = getFolders();
-      const duplicate = folders.some(
-        f => f.path !== oldPath && f.path.toLowerCase() === newPath.toLowerCase()
-      );
-      if (duplicate) {
-        alert("এই নামে ইতিমধ্যে একটি ফোল্ডার আছে।");
-        return;
-      }
-
-      const oldPrefix = oldPath + "/";
-      const updatedFolders = folders.map(f => {
-        if (f.path === oldPath) {
-          return { ...f, path: newPath, name: newBaseName, parent, color: newColor };
-        }
-        if (f.path.startsWith(oldPrefix)) {
-          const nextPath = newPath + f.path.slice(oldPath.length);
-          return { ...f, path: nextPath, parent: getParentPath(nextPath), name: getFolderBaseName(nextPath) };
-        }
-        return f;
-      });
-      saveFolders(updatedFolders);
-
-      allFiles = allFiles.map(file => {
-        const fp = normalizePath(file.folder || "Documents");
-        if (fp === oldPath) return { ...file, folder: newPath };
-        if (fp.startsWith(oldPrefix)) return { ...file, folder: newPath + fp.slice(oldPath.length) };
-        return file;
-      });
-
-      if (currentFolderPath === oldPath) {
-        currentFolderPath = newPath;
-      } else if (currentFolderPath.startsWith(oldPrefix)) {
-        currentFolderPath = newPath + currentFolderPath.slice(oldPath.length);
-      }
-
-      closeRenameFolderModal();
-      populateFolderSelects(newPath);
-      renderHome();
-      if (currentView === "folder") renderFolderViewContent();
-    }
-
-    function deleteSelectedFolder() {
-      const target = selectedFolderPathForMenu;
-      if (!target) return;
-      const prefix = target + "/";
-      const subCount = getFolders().filter(f => f.path.startsWith(prefix)).length;
-      const fileCount = countFilesRecursive(target);
-      const msg = (subCount || fileCount)
-        ? `"${target}" ফোল্ডারটি ডিলিট করতে চান? (${subCount}টি সাব-ফোল্ডার ও ${fileCount}টি ফাইল লিস্ট থেকে সরিয়ে দেওয়া হবে)`
-        : `"${target}" ফোল্ডারটি ডিলিট করতে চান?`;
-      if (!confirm(msg)) return;
-
-      const folders = getFolders().filter(f => f.path !== target && !f.path.startsWith(prefix));
-      saveFolders(folders);
-
-      closeFolderActionModal();
-      populateFolderSelects();
-      if (currentFolderPath === target || currentFolderPath.startsWith(prefix)) {
-        const parent = getParentPath(target);
-        if (parent) {
-          showFolderView(parent, true);
-        } else {
-          goHome();
-        }
-      } else {
-        renderHome();
-        if (currentView === "folder") renderFolderViewContent();
-      }
-    }
-
-
-    function moveSelectedFolder(direction) {
-      const targetPath = selectedFolderPathForMenu;
-      if (!targetPath) return;
-      const all = getFolders();
-      const target = all.find(f => f.path === targetPath);
-      if (!target) return;
-
-      const siblings = all.filter(f => f.parent === target.parent);
-      const others = all.filter(f => f.parent !== target.parent);
-      const idx = siblings.findIndex(f => f.path === targetPath);
-      const newIdx = idx + direction;
-      if (idx === -1 || newIdx < 0 || newIdx >= siblings.length) return;
-
-      // Swap positions in siblings array
-      const temp = siblings[idx];
-      siblings[idx] = siblings[newIdx];
-      siblings[newIdx] = temp;
-
-      const reordered = [...others, ...siblings];
-      saveFolders(reordered);
-      populateFolderSelects(currentFolderPath);
-      renderHome();
-      if (currentView === "folder") renderFolderViewContent();
-    }
-
-    function toggleSearch() {
-      const wrap = document.getElementById("searchWrap");
-      wrap.classList.toggle("hidden");
-      if (!wrap.classList.contains("hidden")) {
-        document.getElementById("searchInput").focus();
-      }
-    }
-
-    function clearSearch() {
-      document.getElementById("searchInput").value = "";
-      renderHome();
-    }
-
-    function setFilter(filter) {
-      currentFilter = filter;
-      document.querySelectorAll(".filter-chip").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.filter === filter);
-      });
-      renderHome();
-      if (currentView === "folder") renderFolderViewContent();
-    }
-
-    function classifyFile(f) {
-      const mime = (f.mimeType || "").toLowerCase();
-      if (mime.startsWith("image/")) return "photos";
-      if (mime.startsWith("video/")) return "videos";
-      return "docs";
-    }
-
-    function getChildFolders(parentPath) {
-      const normParent = normalizePath(parentPath);
-      return getFolders().filter(f => f.parent === normParent);
-    }
-
-    function countFilesRecursive(folderPath) {
-      const norm = normalizePath(folderPath);
-      const prefix = norm + "/";
-      return allFiles.filter(f => {
-        const fp = normalizePath(f.folder || "Documents");
-        const inFolder = fp === norm || fp.startsWith(prefix);
-        if (!inFolder) return false;
-        if (currentFilter === "all") return true;
-        return classifyFile(f) === currentFilter;
-      }).length;
-    }
-
-    function folderSvg(colorKey) {
-      const c = COLOR_MAP[colorKey] || COLOR_MAP.blue;
-      return `
-        <svg class="folder-svg" viewBox="0 0 64 50" fill="none" aria-hidden="true">
-          <path d="M4 10C4 7.2 6.2 5 9 5H24L29 11H55C57.8 11 60 13.2 60 16V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V10Z" fill="${c.back}"/>
-          <path d="M2 18C2 15.8 3.8 14 6 14H58C60.2 14 62 15.8 62 18V41C62 43.8 59.8 46 57 46H7C4.2 46 2 43.8 2 41V18Z" fill="${c.front}"/>
-        </svg>
-      `;
-    }
-
-    function renderFolderCardHtml(f, isCompact = false) {
-      const fileCount = countFilesRecursive(f.path);
-      const subCount = getChildFolders(f.path).length;
-      const unit = currentFilter === "photos" ? "photos" : currentFilter === "videos" ? "videos" : (f.typeLabel || "files");
-      const metaParts = [`${fileCount.toLocaleString()} ${unit}`];
-      if (subCount > 0) metaParts.unshift(`${subCount} subfolder${subCount > 1 ? "s" : ""}`);
-      const safePath = escapeJsAttr(f.path);
-      return `
-        <div class="folder-card${isCompact ? " compact" : ""}"
-             onpointerdown="startFolderPress(this, '${safePath}')"
-             onpointerup="cancelFolderPress(this)"
-             onpointerleave="cancelFolderPress(this)"
-             onpointercancel="cancelFolderPress(this)"
-             oncontextmenu="event.preventDefault(); openFolderActionModal('${safePath}');"
-             onclick="handleFolderClick('${safePath}')">
-          ${folderSvg(f.color)}
-          <div class="folder-name">${escapeHtml(f.name)}</div>
-          <div class="folder-count">${escapeHtml(metaParts.join(" • "))}</div>
-        </div>
-      `;
-    }
-
-    function renderHome() {
-      const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const all = getFolders();
-      const foldersToShow = query
-        ? all.filter(f => f.path.toLowerCase().includes(query) || f.name.toLowerCase().includes(query))
-        : all.filter(f => !f.parent);
-
-      const grid = document.getElementById("folderGrid");
-      if (!foldersToShow.length) {
-        grid.innerHTML = `<div class="card" style="grid-column: 1 / -1;"><p class="muted" style="margin:0;">কোনো ফোল্ডার নেই। "+ Folder" চাপুন।</p></div>`;
-      } else {
-        grid.innerHTML = foldersToShow.map(f => renderFolderCardHtml(f, false)).join("");
-      }
-
-      const matchingFiles = allFiles.filter(f => {
-        const filterOk = currentFilter === "all" || classifyFile(f) === currentFilter;
-        const searchOk = !query || (f.name || "").toLowerCase().includes(query) || (f.folder || "").toLowerCase().includes(query);
-        return (currentFilter !== "all" || query) && filterOk && searchOk;
-      });
-
-      const card = document.getElementById("filteredFilesCard");
-      const list = document.getElementById("filteredFilesGrid");
-      if (matchingFiles.length) {
-        card.classList.remove("hidden");
-        document.getElementById("filteredTitle").textContent = `Files (${matchingFiles.length})`;
-        list.innerHTML = matchingFiles.map(renderFileCardHtml).join("");
-      } else {
-        card.classList.add("hidden");
-      }
-    }
-
-    function openFolder(folderPath) {
-      const norm = normalizePath(folderPath);
-      if (!norm) return;
-      ensureFolderExists(norm);
-      showFolderView(norm, true);
-    }
-
-    function goBackFolder() {
-      const parent = getParentPath(currentFolderPath);
-      if (parent) {
-        showFolderView(parent, true);
-      } else {
-        goHome();
-      }
-    }
-
-    function goHome() {
-      currentFolderPath = "";
-      showHomeView(true);
-    }
-
-    function showHomeView(pushHistory) {
-      currentView = "home";
-      document.getElementById("homeView").classList.remove("hidden");
-      document.getElementById("folderView").classList.add("hidden");
-      setActiveNav("navHome");
-      renderHome();
-      if (pushHistory) history.pushState({ view: "home" }, "", "#home");
-    }
-
-    function renderBreadcrumb() {
-      const bar = document.getElementById("breadcrumbBar");
-      const parts = normalizePath(currentFolderPath).split("/").filter(Boolean);
-      let html = `<button onclick="goHome()">← Home</button>`;
-      let acc = "";
-      parts.forEach((part, idx) => {
-        acc = acc ? `${acc}/${part}` : part;
-        html += `<span>/</span>`;
-        if (idx === parts.length - 1) {
-          html += `<span class="crumb-current">${escapeHtml(part)}</span>`;
-        } else {
-          html += `<button onclick="openFolder('${escapeJsAttr(acc)}')">${escapeHtml(part)}</button>`;
-        }
-      });
-      bar.innerHTML = html;
-    }
-
-    function renderFolderViewContent() {
-      renderBreadcrumb();
-      document.getElementById("folderUploadTitle").textContent = currentFolderPath;
-
-      const children = getChildFolders(currentFolderPath);
-      const subSection = document.getElementById("subfoldersSection");
-      const subGrid = document.getElementById("subfolderGrid");
-      if (children.length) {
-        subSection.classList.remove("hidden");
-        subGrid.innerHTML = children.map(f => renderFolderCardHtml(f, true)).join("");
-      } else {
-        subSection.classList.add("hidden");
-        subGrid.innerHTML = "";
-      }
-
-      renderFiles();
-    }
-
-    function showFolderView(folderPath, pushHistory) {
-      currentView = "folder";
-      currentFolderPath = normalizePath(folderPath);
-      document.getElementById("homeView").classList.add("hidden");
-      document.getElementById("folderView").classList.remove("hidden");
-      document.getElementById("folderUploadMsg").textContent = "";
-      document.getElementById("folderFileInput").value = "";
-      setActiveNav("navFolders");
-      renderFolderViewContent();
-      if (pushHistory) history.pushState({ view: "folder", folder: currentFolderPath }, "", `#folder-${encodeURIComponent(currentFolderPath)}`);
-    }
-
-    function focusFolderUpload() {
-      const roots = getFolders().filter(f => !f.parent);
-      const target = currentFolderPath || (roots[0] && roots[0].path) || "Documents";
-      showFolderView(target, true);
-      setActiveNav("navUpload");
-      document.getElementById("folderFileInput").focus();
-    }
-
-    function setActiveNav(id) {
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      const el = document.getElementById(id);
-      if (el) el.classList.add("active");
-    }
-
-    async function uploadFilesList(files, folder, msg, isFolder, inputToClear) {
-      if (!files.length) {
-        msg.textContent = "আগে এক বা একাধিক ফাইল সিলেক্ট করুন";
-        return;
-      }
-
-      const headers = await getAuthHeaders();
-      const concurrency = 3;
-      let nextIndex = 0;
-      let doneCount = 0;
-      let successCount = 0;
-      const failedNames = [];
-
-      msg.textContent = `${folder} ফোল্ডারে আপলোড হচ্ছে (0/${files.length})...`;
-
-      async function worker() {
-        while (nextIndex < files.length) {
-          const i = nextIndex++;
-          const file = files[i];
-          const fd = new FormData();
-          fd.append("file", file);
-          fd.append("folder", folder);
-
-          try {
-            const res = await fetch(`${WORKER_URL}/upload`, { method: "POST", headers, body: fd });
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok) {
-              failedNames.push(`${file.name} (${data.error || res.status})`);
-            } else {
-              successCount++;
-              ensureFolderExists(folder);
-            }
-          } catch (err) {
-            failedNames.push(`${file.name} (${err.message || "Network error"})`);
-          } finally {
-            doneCount++;
-            msg.textContent = `${folder} ফোল্ডারে আপলোড হচ্ছে (${doneCount}/${files.length})...`;
+        // Consumers
+        const cById = new Map(consumers.map((c) => [c.consumerId, c]));
+        for (const r of (Array.isArray(data.consumers) ? data.consumers : [])) {
+          const cid = String(r.consumerId || '').trim();
+          const name = String(r.name || '').trim();
+          if (!cid || !name) continue;
+          const match = cById.get(cid);
+          const incomingPaid = (r.paidMonths && typeof r.paidMonths === 'object') ? r.paidMonths : {};
+          if (match) {
+            await setDoc(doc(db, 'users', currentUser.uid, 'consumers', match.id), {
+              name, consumerId: cid, note: String(r.note || '').trim(),
+              paidMonths: { ...(match.paidMonths || {}), ...incomingPaid }, updatedAt: serverTimestamp()
+            }, { merge: true });
+          } else {
+            await addDoc(collection(db, 'users', currentUser.uid, 'consumers'), {
+              name, consumerId: cid, note: String(r.note || '').trim(),
+              paidMonths: incomingPaid, createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+            });
+            added++;
           }
         }
-      }
 
-      const workers = [];
-      for (let w = 0; w < Math.min(concurrency, files.length); w++) {
-        workers.push(worker());
-      }
-      await Promise.all(workers);
-
-      if (successCount > 0) {
-        msg.textContent = failedNames.length
-          ? `${successCount}/${files.length}টি ফাইল আপলোড হয়েছে। ব্যর্থ: ${failedNames.join(", ")}`
-          : `${successCount}টি ফাইল সফলভাবে আপলোড হয়েছে (${folder})!`;
-        if (inputToClear) inputToClear.value = "";
-        await fetchFiles();
-        syncFoldersFromWorker();
-        if (!isFolder) openFolder(folder);
-      } else {
-        msg.textContent = `আপলোড ব্যর্থ: ${failedNames.join(", ")}`;
-      }
-    }
-
-    async function uploadFile(source) {
-      const isFolder = source === "folder";
-      const input = document.getElementById(isFolder ? "folderFileInput" : "quickFileInput");
-      const folder = normalizePath(isFolder ? (currentFolderPath || "Documents") : (document.getElementById("quickUploadFolder").value || "Documents"));
-      const msg = document.getElementById(isFolder ? "folderUploadMsg" : "quickUploadMsg");
-      const files = Array.from(input.files || []);
-      await uploadFilesList(files, folder, msg, isFolder, input);
-    }
-
-    async function uploadFromCamera(source) {
-      const isFolder = source === "folder";
-      const input = document.getElementById(isFolder ? "folderCameraInput" : "quickCameraInput");
-      const folder = normalizePath(isFolder ? (currentFolderPath || "Documents") : (document.getElementById("quickUploadFolder").value || "Documents"));
-      const msg = document.getElementById(isFolder ? "folderUploadMsg" : "quickUploadMsg");
-      const files = Array.from(input.files || []);
-      if (!files.length) return;
-      await uploadFilesList(files, folder, msg, isFolder, input);
-    }
-
-    async function deleteFile(fileId, fileName) {
-      if (!fileId) return;
-      if (!confirm(`"${fileName}" ফাইলটি স্থায়ীভাবে ডিলিট করতে চান?`)) return;
-
-      const msg = document.getElementById("folderUploadMsg");
-      msg.textContent = "ডিলিট হচ্ছে...";
-      const headers = await getAuthHeaders();
-
-      const endpoints = [
-        { url: `${WORKER_URL}/delete/${encodeURIComponent(fileId)}`, method: "DELETE" },
-        { url: `${WORKER_URL}/file?file_id=${encodeURIComponent(fileId)}`, method: "DELETE" },
-        { url: `${WORKER_URL}/files/${encodeURIComponent(fileId)}`, method: "DELETE" }
-      ];
-
-      let deleted = false;
-      let lastError = "Delete failed";
-      for (const ep of endpoints) {
-        try {
-          const res = await fetch(ep.url, { method: ep.method, headers });
-          if (res.ok) { deleted = true; break; }
-          const data = await res.json().catch(() => ({}));
-          if (res.status !== 404 && res.status !== 405) {
-            lastError = data.error || `Delete failed (${res.status})`;
-            break;
-          }
-        } catch (err) {
-          lastError = err.message || "Network error";
+        // Notes
+        const nKeys = new Set(notes.map((n) => `${n.title}||${n.body}`));
+        for (const n of (Array.isArray(data.notes) ? data.notes : [])) {
+          const title = String(n.title || '').trim();
+          const body = String(n.body || '').trim();
+          if (!title || nKeys.has(`${title}||${body}`)) continue;
+          await addDoc(collection(db, 'users', currentUser.uid, 'notes'), {
+            title, body, pinned: Boolean(n.pinned), dateStr: String(n.dateStr || getTodayISO()),
+            createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+          });
+          added++;
         }
+
+        // Vault
+        const vKeys = new Set(vaultItems.map((v) => `${v.label}||${v.value}`));
+        for (const v of (Array.isArray(data.vault) ? data.vault : [])) {
+          const label = String(v.label || '').trim();
+          const value = String(v.value || '').trim();
+          if (!label || !value || vKeys.has(`${label}||${value}`)) continue;
+          await addDoc(collection(db, 'users', currentUser.uid, 'vault'), {
+            label, category: String(v.category || 'অন্যান্য'), value, note: String(v.note || '').trim(),
+            masked: Boolean(v.masked), createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+          });
+          added++;
+        }
+
+        // Links
+        const lKeys = new Set(quickLinks.map((l) => l.url));
+        for (const l of (Array.isArray(data.links) ? data.links : [])) {
+          const title = String(l.title || '').trim();
+          const url = safeHttpUrl(l.url);
+          if (!title || !url || lKeys.has(url)) continue;
+          await addDoc(collection(db, 'users', currentUser.uid, 'links'), {
+            title, url, category: String(l.category || '').trim(),
+            createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+          });
+          added++;
+        }
+
+        closeModal('backupModal');
+        showToast(`রিস্টোর সম্পন্ন! (${added} টি নতুন আইটেম যোগ হয়েছে)`, 3000);
+      } catch (err) {
+        console.error(err);
+        showToast('ফাইলটি সঠিক JSON ব্যাকআপ নয়।');
       }
-
-      if (!deleted) {
-        msg.textContent = `ডিলিট করা যায়নি: ${lastError}`;
-        alert(`ডিলিট করা যায়নি: ${lastError}`);
-        return;
-      }
-
-      allFiles = allFiles.filter(f => String(f.id) !== String(fileId));
-      msg.textContent = `"${fileName}" ডিলিট হয়েছে।`;
-      renderHome();
-      if (currentView === "folder") renderFolderViewContent();
-      fetchFiles().catch(() => {});
-    }
-
-    async function fetchFiles() {
-      const headers = await getAuthHeaders();
-      const res = await fetch(`${WORKER_URL}/files`, { headers });
-      if (!res.ok) return;
-      const data = await res.json();
-      allFiles = data.files || [];
-      allFiles.forEach(f => {
-        if (f.folder) ensureFolderExists(f.folder);
-      });
-      populateFolderSelects(currentFolderPath);
-      renderHome();
-      if (currentView === "folder") renderFolderViewContent();
-    }
-
-    function renderFileCardHtml(f) {
-      const isImg = (f.mimeType || "").startsWith("image/");
-      const previewUrl = `${WORKER_URL}/file?file_id=${encodeURIComponent(f.id)}`;
-      const dlUrl = `${WORKER_URL}/download/${encodeURIComponent(f.id)}`;
-      const safeName = escapeHtml(f.name);
-      const safeJsName = escapeJsAttr(f.name);
-      const safeId = escapeJsAttr(f.id);
-      return `
-        <div class="file-card">
-          ${isImg
-            ? `<img class="file-thumb" src="${previewUrl}" alt="${safeName}" onclick="openPreviewById('${safeId}')" />`
-            : `<div class="file-thumb" style="display:grid;place-items:center;color:#fff;font-weight:700;">${escapeHtml((f.mimeType || "FILE").split("/")[0].toUpperCase())}</div>`
-          }
-          <div class="file-meta">
-            <div class="file-name">${safeName}</div>
-            <div class="row">
-              ${isImg ? `<button class="link-btn" onclick="openPreviewById('${safeId}')">Preview</button>` : ""}
-              <a class="link-btn" href="${dlUrl}" target="_blank" rel="noopener">Download</a>
-              <button class="link-btn danger" onclick="deleteFile('${safeId}', '${safeJsName}')">Delete</button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderFiles() {
-      const folder = normalizePath(currentFolderPath || "Documents");
-      const grid = document.getElementById("filesGrid");
-      const filtered = allFiles.filter(f => {
-        const fp = normalizePath(f.folder || "Documents");
-        const filterOk = currentFilter === "all" || classifyFile(f) === currentFilter;
-        return fp === folder && filterOk;
-      });
-      if (!filtered.length) {
-        grid.innerHTML = `<p class="muted">এই ফোল্ডারে কোনো ফাইল নেই। উপরের বক্স থেকে ফাইল আপলোড করুন।</p>`;
-        return;
-      }
-      grid.innerHTML = filtered.map(renderFileCardHtml).join("");
-    }
-
-    let qlItems = [];
-    let qlIndex = 0;
-    let qlZoom = 1;
-    let qlExpanded = false;
-
-    function buildQuickLookItems(targetId) {
-      const folder = normalizePath(currentFolderPath || "");
-      const imgFiles = allFiles.filter(f => (f.mimeType || "").startsWith("image/"));
-      const scoped = currentView === "folder" && folder
-        ? imgFiles.filter(f => normalizePath(f.folder || "Documents") === folder)
-        : imgFiles;
-      const pool = scoped.length ? scoped : imgFiles;
-      qlItems = pool.map(f => ({
-        id: String(f.id),
-        name: f.name || "Image",
-        folder: f.folder || "Documents",
-        previewUrl: `${WORKER_URL}/file?file_id=${encodeURIComponent(f.id)}`,
-        downloadUrl: `${WORKER_URL}/download/${encodeURIComponent(f.id)}`
-      }));
-      const found = qlItems.findIndex(item => item.id === String(targetId));
-      qlIndex = found >= 0 ? found : 0;
-    }
-
-    function renderQuickLook() {
-      const current = qlItems[qlIndex];
-      if (!current) return;
-      qlZoom = 1;
-      const img = document.getElementById("previewImg");
-      img.src = current.previewUrl;
-      img.style.transform = "scale(1)";
-      img.classList.remove("zoomed");
-
-      document.getElementById("previewTitle").textContent = current.name;
-      document.getElementById("qlCounter").textContent = `${current.folder} • ${qlIndex + 1} / ${qlItems.length}`;
-      document.getElementById("qlZoomLabel").textContent = "100%";
-      document.getElementById("qlDownloadLink").href = current.downloadUrl;
-
-      const hasMany = qlItems.length > 1;
-      document.getElementById("qlPrevBtn").classList.toggle("hidden", !hasMany);
-      document.getElementById("qlNextBtn").classList.toggle("hidden", !hasMany);
-
-      const strip = document.getElementById("qlFilmstrip");
-      strip.innerHTML = qlItems.map((item, idx) => `
-        <img class="ql-thumb ${idx === qlIndex ? "active" : ""}"
-             src="${escapeJsAttr(item.previewUrl)}"
-             alt="${escapeHtml(item.name)}"
-             onclick="jumpQuickLook(${idx})" />
-      `).join("");
-
-      const activeThumb = strip.children[qlIndex];
-      if (activeThumb) activeThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-    }
-
-    function openPreviewById(fileId) {
-      buildQuickLookItems(fileId);
-      if (!qlItems.length) return;
-      renderQuickLook();
-      document.getElementById("previewModal").classList.add("open");
-    }
-
-    function openPreview(url, name) {
-      const match = allFiles.find(f => `${WORKER_URL}/file?file_id=${encodeURIComponent(f.id)}` === url);
-      if (match) {
-        openPreviewById(match.id);
-        return;
-      }
-      qlItems = [{ id: "single", name: name || "Image", folder: currentFolderPath || "Cloud", previewUrl: url, downloadUrl: url }];
-      qlIndex = 0;
-      renderQuickLook();
-      document.getElementById("previewModal").classList.add("open");
-    }
-
-    function navigateQuickLook(delta) {
-      if (!qlItems.length) return;
-      qlIndex = (qlIndex + delta + qlItems.length) % qlItems.length;
-      renderQuickLook();
-    }
-
-    function jumpQuickLook(idx) {
-      if (idx < 0 || idx >= qlItems.length) return;
-      qlIndex = idx;
-      renderQuickLook();
-    }
-
-    function stepQuickLookZoom(delta) {
-      qlZoom = Math.min(3, Math.max(0.5, Number((qlZoom + delta).toFixed(2))));
-      const img = document.getElementById("previewImg");
-      img.style.transform = `scale(${qlZoom})`;
-      img.classList.toggle("zoomed", qlZoom > 1);
-      document.getElementById("qlZoomLabel").textContent = `${Math.round(qlZoom * 100)}%`;
-    }
-
-    function resetQuickLookZoom() {
-      qlZoom = 1;
-      const img = document.getElementById("previewImg");
-      img.style.transform = "scale(1)";
-      img.classList.remove("zoomed");
-      document.getElementById("qlZoomLabel").textContent = "100%";
-    }
-
-    function toggleQuickLookZoom() {
-      if (qlZoom > 1) {
-        resetQuickLookZoom();
-      } else {
-        qlZoom = 2;
-        const img = document.getElementById("previewImg");
-        img.style.transform = "scale(2)";
-        img.classList.add("zoomed");
-        document.getElementById("qlZoomLabel").textContent = "200%";
-      }
-    }
-
-    function toggleQuickLookExpand() {
-      const win = document.querySelector(".ql-window");
-      if (!win) return;
-      qlExpanded = !qlExpanded;
-      win.style.width = qlExpanded ? "99vw" : "";
-      win.style.height = qlExpanded ? "96vh" : "";
-    }
-
-    function closeModal() {
-      qlExpanded = false;
-      const win = document.querySelector(".ql-window");
-      if (win) {
-        win.style.width = "";
-        win.style.height = "";
-      }
-      resetQuickLookZoom();
-      document.getElementById("previewModal").classList.remove("open");
-    }
-
-    document.addEventListener("keydown", (e) => {
-      const modal = document.getElementById("previewModal");
-      if (!modal || !modal.classList.contains("open")) return;
-      if (e.key === "Escape") closeModal();
-      else if (e.key === "ArrowLeft") navigateQuickLook(-1);
-      else if (e.key === "ArrowRight") navigateQuickLook(1);
-      else if (e.key === "+" || e.key === "=") stepQuickLookZoom(0.25);
-      else if (e.key === "-") stepQuickLookZoom(-0.25);
-      else if (e.key === "0") resetQuickLookZoom();
     });
 
-    (async function initSession() {
-      applySavedTheme();
-      const saved = loadSavedSession();
-      if (!saved || !saved.refreshToken) return;
-      idToken = saved.idToken || "";
-      refreshToken = saved.refreshToken;
-      tokenExpiry = saved.tokenExpiry || 0;
-      userEmail = saved.email || "";
-      enterAppUI();
-      if (await refreshIdTokenIfNeeded()) fetchFiles();
-      syncFoldersFromWorker();
-    })();
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
